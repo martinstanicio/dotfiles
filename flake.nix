@@ -2,6 +2,11 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -21,6 +26,7 @@
   outputs = {
     self,
     nixpkgs,
+    nixos-hardware,
     home-manager,
     noctalia-greeter,
     ...
@@ -30,6 +36,7 @@
       specialArgs = {inherit inputs;};
       modules = [
         ./configuration.nix
+        nixos-hardware.nixosModules.msi-gf63
         home-manager.nixosModules.home-manager
         noctalia-greeter.nixosModules.default
         {

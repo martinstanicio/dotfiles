@@ -35,7 +35,6 @@
       nixd
       ripgrep
       spotify
-      swaylock
       tealdeer
       tree
       vim
@@ -112,7 +111,10 @@
     xwayland.enable = true;
     noctalia-greeter = {
       enable = true;
-      greeter-args = "--session Niri --user martin";
+      settings = {
+        session.default = "niri";
+        user.default = "martin";
+      };
     };
   };
 

@@ -51,6 +51,7 @@ media = false
 [shell]
 font_family = "monospace"
 niri_overview_type_to_launch_enabled = true
+polkit_agent = true
 screen_time_enabled = true
 
 [shell.greeter_sync]

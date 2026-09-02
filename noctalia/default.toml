@@ -60,9 +60,6 @@ auto_sync = true
 [shell.launcher.providers.session]
 global = true
 
-[shell.screenshot]
-directory = "/home/martin/Pictures/Screenshots"
-
 [theme]
 mode = "dark"
 source = "wallpaper"

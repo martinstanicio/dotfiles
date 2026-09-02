@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     ./hardware-configuration.nix
   ];
@@ -6,10 +10,59 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "demersus";
+  environment = {
+    shellAliases = {
+      ls = "ls --color=auto";
+      ll = "ls -la";
+      la = "ls -A";
+    };
 
-  networking.networkmanager.enable = true;
-  networking.wireless.enable = true;
+    systemPackages = with pkgs; [
+      alacritty
+      alejandra
+      bat
+      brave
+      brightnessctl
+      btop
+      cowsay
+      ddcutil
+      fastfetch
+      fd
+      fzf
+      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+      nautilus
+      niri
+      nixd
+      ripgrep
+      spotify
+      swaylock
+      tealdeer
+      tree
+      vim
+      xclip
+      xwayland-satellite
+      yazi
+      zapzap
+      zoxide
+    ];
+  };
+
+  fonts = {
+    enableDefaultPackages = true;
+
+    packages = with pkgs; [
+      fira-sans
+      fira-code
+    ];
+    # ==
+    fontconfig = {
+      enable = true;
+      defaultFonts = {
+        monospace = ["Fira Code"];
+        sansSerif = ["Fira Sans"];
+      };
+    };
+  };
 
   hardware.bluetooth = {
     enable = true;
@@ -20,8 +73,6 @@
       };
     };
   };
-
-  time.timeZone = "America/Argentina/Buenos_Aires";
 
   i18n = {
     defaultLocale = "en_US.UTF-8";
@@ -35,51 +86,39 @@
     };
   };
 
-  services = {
-    desktopManager.plasma6.enable = true;
-    displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-    };
+  networking = {
+    hostName = "demersus";
+    networkmanager.enable = true;
   };
 
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
-  users.users.martin = {
-    isNormalUser = true;
-    extraGroups = ["wheel"];
-    packages = [];
-    shell = pkgs.fish;
-  };
+  security.pam.services.greetd.enableGnomeKeyring = true;
 
-  environment.systemPackages = with pkgs; [
-    alacritty
-    alejandra
-    bat
-    brave
-    btop
-    cowsay
-    fastfetch
-    keepassxc
-    nixd
-    spotify
-    tealdeer
-    tree
-    vim
-    vscode.fhs
-    xclip
-    zapzap
-  ];
-
-  programs.fish.enable = true;
-  programs.ssh.startAgent = true;
-
-  environment.shellAliases = {
-    ls = "ls --color=auto";
-    ll = "ls -la";
-    la = "ls -A";
+  services = {
+    gnome.gnome-keyring.enable = true;
+    power-profiles-daemon.enable = true;
+    upower.enable = true;
   };
 
   system.stateVersion = "26.05";
+
+  time.timeZone = "America/Argentina/Buenos_Aires";
+
+  programs = {
+    fish.enable = true;
+    niri.enable = true;
+    xwayland.enable = true;
+    noctalia-greeter = {
+      enable = true;
+      greeter-args = "--session Niri --user martin";
+    };
+  };
+
+  users.users.martin = {
+    isNormalUser = true;
+    extraGroups = ["wheel" "networkmanager"];
+    shell = pkgs.fish;
+  };
 }

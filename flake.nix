@@ -40,6 +40,7 @@
         home-manager.nixosModules.home-manager
         noctalia-greeter.nixosModules.default
         {
+          boot.kernelParams = nixpkgs.lib.mkForce [];
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;

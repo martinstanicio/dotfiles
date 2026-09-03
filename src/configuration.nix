@@ -4,7 +4,6 @@
   pkgs,
   username,
   homeDirectory,
-  hostname,
   ...
 }: {
   imports = [
@@ -17,6 +16,7 @@
     ./hardware
     ./i18n
     ./keepassxc
+    ./network
     ./niri
     ./noctalia
     ./noctalia/greeter
@@ -68,11 +68,6 @@
     };
   };
 
-  networking = {
-    hostName = hostname;
-    networkmanager.enable = true;
-  };
-
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
@@ -80,6 +75,6 @@
 
   users.users.${username} = {
     isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager"];
+    extraGroups = ["wheel"];
   };
 }

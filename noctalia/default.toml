@@ -66,7 +66,8 @@ source = "wallpaper"
 wallpaper_scheme = "vibrant"
 
 [theme.templates]
-builtin_ids = ["alacritty", "btop", "gtk3", "gtk4", "niri"]
+builtin_ids = ["alacritty", "btop", "gtk3", "gtk4", "niri", "qt"]
+community_ids = ["bat", "fastfetch", "fzf", "yazi"]
 
 [wallpaper]
 directory = "/home/martin/Pictures/Wallpapers"

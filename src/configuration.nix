@@ -10,6 +10,7 @@
   imports = [
     ./battery
     ./bluetooth
+    ./ddcci
     ./desktop/niri
     ./desktop/noctalia
     ./desktop/noctalia/greeter
@@ -42,7 +43,6 @@
     brightnessctl
     btop
     cowsay
-    ddcutil
     fastfetch
     fd
     fzf

@@ -215,6 +215,10 @@ output "eDP-1" {
     scale 1.1
 }
 
+output "HDMI-A-1" {
+    mode "1920x1080@74.986"
+}
+
 prefer-no-csd
 
 screenshot-path "~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png"

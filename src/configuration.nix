@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  name,
   username,
   homeDirectory,
   ...
@@ -74,6 +75,7 @@
 
   users.users.${username} = {
     isNormalUser = true;
+    description = name;
     extraGroups = ["wheel"];
   };
 }

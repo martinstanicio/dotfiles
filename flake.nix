@@ -28,27 +28,24 @@
     nixpkgs,
     nixos-hardware,
     home-manager,
-    noctalia-greeter,
     ...
-  } @ inputs: {
-    nixosConfigurations.demersus = nixpkgs.lib.nixosSystem {
+  } @ inputs: let
+    name = "Martín Stanicio";
+    email = "martuytimo@gmail.com";
+    username = "martin";
+    homeDirectory = "/home/${username}";
+    hostname = "demersus";
+  in {
+    nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {inherit inputs;};
+      specialArgs = {
+        inherit inputs;
+        inherit name email username homeDirectory hostname;
+      };
       modules = [
-        ./configuration.nix
+        ./src/configuration.nix
         nixos-hardware.nixosModules.msi-gf63
         home-manager.nixosModules.home-manager
-        noctalia-greeter.nixosModules.default
-        {
-          boot.kernelParams = nixpkgs.lib.mkForce [];
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = {inherit inputs;};
-            users.martin = import ./home.nix;
-            backupFileExtension = "backup";
-          };
-        }
       ];
     };
   };

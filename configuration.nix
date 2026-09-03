@@ -14,9 +14,6 @@ in {
 
   environment = {
     shellAliases = {
-      browser = "brave";
-      file-manager = "nautilus";
-      terminal = "alacritty";
       la = "ls -A";
       ll = "ls -la";
       ls = "ls --color=auto";

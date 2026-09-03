@@ -37,7 +37,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    alacritty
     bat
     brave
     brightnessctl
@@ -46,6 +45,7 @@
     fastfetch
     fd
     fzf
+    kitty
     nautilus
     ripgrep
     spotify

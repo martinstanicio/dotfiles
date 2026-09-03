@@ -1,7 +1,7 @@
 binds {
     Mod+B { spawn-sh "brave"; }
     Mod+E { spawn-sh "nautilus"; }
-    Mod+T { spawn-sh "alacritty"; }
+    Mod+T { spawn-sh "kitty"; }
 
     Mod+C     { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+S     { spawn-sh "noctalia msg panel-toggle control-center"; }

@@ -10,6 +10,6 @@
   ];
 
   home-manager.users.${username} = {config, ...}: {
-    home.file.".config/noctalia/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/src/noctalia/config.toml";
+    home.file.".config/noctalia/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/src/desktop/noctalia/config.toml";
   };
 }

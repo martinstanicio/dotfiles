@@ -12,6 +12,7 @@
     ./desktop/niri
     ./desktop/noctalia
     ./desktop/noctalia/greeter
+    ./dev/nix
     ./editor/vim
     ./editor/vscode
     ./fonts/fira
@@ -35,7 +36,6 @@
 
   environment.systemPackages = with pkgs; [
     alacritty
-    alejandra
     bat
     brave
     brightnessctl
@@ -46,7 +46,6 @@
     fd
     fzf
     nautilus
-    nixd
     ripgrep
     spotify
     tealdeer

@@ -106,7 +106,12 @@ in {
   time.timeZone = "America/Argentina/Buenos_Aires";
 
   programs = {
-    fish.enable = true;
+    fish = {
+      enable = true;
+      interactiveShellInit = ''
+        set fish_greeting
+      '';
+    };
     niri.enable = true;
     noctalia-greeter = {
       enable = true;

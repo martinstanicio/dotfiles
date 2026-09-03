@@ -37,7 +37,6 @@
       spotify
       tealdeer
       tree
-      vim
       xclip
       xwayland-satellite
       yazi
@@ -108,7 +107,6 @@
   programs = {
     fish.enable = true;
     niri.enable = true;
-    xwayland.enable = true;
     noctalia-greeter = {
       enable = true;
       settings = {
@@ -116,6 +114,11 @@
         user.default = "martin";
       };
     };
+    vim = {
+      enable = true;
+      defaultEditor = true;
+    };
+    xwayland.enable = true;
   };
 
   users.users.martin = {

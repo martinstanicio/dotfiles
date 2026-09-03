@@ -37,6 +37,15 @@ in {
 
     keepassxc.enable = true;
 
+    onlyoffice = {
+      enable = true;
+      settings = {
+        UITheme = "theme-contrast-dark";
+        editorWindowMode = true;
+        titlebar = "custom";
+      };
+    };
+
     ssh = {
       enable = true;
       settings."*" = {

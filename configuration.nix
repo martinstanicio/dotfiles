@@ -45,7 +45,6 @@ in {
       xclip
       xwayland-satellite
       yazi
-      zapzap
       zoxide
     ];
   };

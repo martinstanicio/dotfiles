@@ -222,6 +222,7 @@ screenshot-path "~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png"
 spawn-at-startup "dbus-update-activation-environment" "--all"
 spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets,pkcs11,ssh"
 spawn-at-startup "noctalia"
+spawn-at-startup "zapzap"
 
 window-rule {
     clip-to-geometry true

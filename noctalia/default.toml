@@ -6,7 +6,7 @@ enabled = true
 
 [bar.default]
 center = ["media", "volume"]
-end = ["tray", "notifications", "network", "battery", "clock", "date"]
+end = ["tray", "notifications", "network", "widget", "clock", "date"]
 margin_ends = 0
 padding = 12
 radius = 0
@@ -39,6 +39,10 @@ type = "power_profile"
 [desktop_widgets]
 enabled = false
 
+[hooks]
+battery_discharging = "powerprofilesctl set power-saver"
+battery_plugged = "powerprofilesctl set performance"
+
 [location]
 address = "Belén de Escobar, Buenos Aires"
 
@@ -47,6 +51,13 @@ enabled = false
 
 [osd.kinds]
 media = false
+
+[plugins]
+enabled = ["piero-93/battery-power-management"]
+
+[plugin_settings."piero-93/battery-power-management"]
+battery_device = "BAT1"
+show_balanced_icon = true
 
 [shell]
 font_family = "monospace"
@@ -120,6 +131,9 @@ scroll_up = "volume-down"
 
 [widget.wallpaper]
 enabled = false
+
+[widget.widget]
+type = "piero-93/battery-power-management:widget"
 
 [widget.workspaces]
 hide_when_empty = true

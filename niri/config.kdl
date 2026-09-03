@@ -1,71 +1,8 @@
-input {
-    keyboard {
-        xkb {}
-    }
-
-    touchpad {
-        tap
-        dwt
-        natural-scroll
-    }
-
-    focus-follows-mouse max-scroll-amount="0%"
-}
-
-output "eDP-1" {
-    // mode "1920x1080@144.003"
-    // mode "1920x1080@60.019"
-
-    scale 1.1
-}
-
-layout {
-    gaps 12
-
-    preset-column-widths {
-        proportion 0.33333
-        proportion 0.5
-        proportion 0.66667
-    }
-
-    default-column-width { proportion 1.0; }
-
-    focus-ring {
-        width 2
-        active-color "#7fc8ff"
-        inactive-color "#505050"
-    }
-
-    border {
-        off
-    }
-}
-
-spawn-at-startup "dbus-update-activation-environment" "--all"
-spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets,pkcs11,ssh"
-spawn-at-startup "noctalia"
-
-hotkey-overlay {
-    skip-at-startup
-}
-
-prefer-no-csd
-
-screenshot-path "~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png"
-
-window-rule {
-    geometry-corner-radius 4
-    clip-to-geometry true
-}
-
-layer-rule {
-  match namespace="^noctalia-backdrop"
-  place-within-backdrop true
-}
-
 binds {
-    Mod+T hotkey-overlay-title="Open Terminal" { spawn "alacritty"; }
-    
+    Mod+B { spawn "browser"; }
+    Mod+E { spawn "file-manager"; }
+    Mod+T { spawn "terminal"; }
+
     Mod+C     { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+S     { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+D     { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
@@ -226,4 +163,67 @@ gestures {
     }
 }
 
+hotkey-overlay {
+    skip-at-startup
+}
+
 include "noctalia.kdl"
+
+input {
+    focus-follows-mouse max-scroll-amount="0%"
+
+    keyboard {
+        xkb {}
+    }
+
+    touchpad {
+        dwt
+        natural-scroll
+        tap
+    }
+}
+
+layout {
+    border {
+        off
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        width 2
+    }
+
+    gaps 12
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+}
+
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}
+
+output "eDP-1" {
+    // mode "1920x1080@144.003"
+    // mode "1920x1080@60.019"
+
+    scale 1.1
+}
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png"
+
+spawn-at-startup "dbus-update-activation-environment" "--all"
+spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets,pkcs11,ssh"
+spawn-at-startup "noctalia"
+
+window-rule {
+    clip-to-geometry true
+    geometry-corner-radius 4
+}

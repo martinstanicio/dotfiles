@@ -2,7 +2,9 @@
   inputs,
   pkgs,
   ...
-}: {
+}: let
+  noctalia = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in {
   imports = [
     ./hardware-configuration.nix
   ];
@@ -12,9 +14,12 @@
 
   environment = {
     shellAliases = {
-      ls = "ls --color=auto";
-      ll = "ls -la";
+      browser = "brave";
+      file-manager = "nautilus";
+      terminal = "alacritty";
       la = "ls -A";
+      ll = "ls -la";
+      ls = "ls --color=auto";
     };
 
     systemPackages = with pkgs; [
@@ -29,10 +34,10 @@
       fastfetch
       fd
       fzf
-      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
       nautilus
       niri
       nixd
+      noctalia
       ripgrep
       spotify
       tealdeer

@@ -14,6 +14,10 @@
     settings = {
       user.default = username;
       session.default = lib.mkDefault "niri";
+      appearance = {
+        hide_logo = true;
+        scheme_selector_position = "hidden";
+      };
     };
   };
 

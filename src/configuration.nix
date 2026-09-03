@@ -9,6 +9,9 @@
   imports = [
     ./battery
     ./bluetooth
+    ./desktop/niri
+    ./desktop/noctalia
+    ./desktop/noctalia/greeter
     ./editor/vim
     ./editor/vscode
     ./fonts/fira
@@ -17,9 +20,6 @@
     ./i18n
     ./keepassxc
     ./network
-    ./niri
-    ./noctalia
-    ./noctalia/greeter
     ./onlyoffice
     ./shell/fish
     ./zapzap

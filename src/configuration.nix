@@ -22,6 +22,7 @@
     ./hardware
     ./i18n
     ./keepassxc
+    ./keyboard
     ./network
     ./onlyoffice
     ./shell/fish

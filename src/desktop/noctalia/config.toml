@@ -136,15 +136,6 @@ community_ids = ["bat", "fastfetch", "fzf", "yazi"]
 [wallpaper]
 directory = "/home/martin/Pictures/Wallpapers"
 
-[wallpaper.default]
-path = "/home/martin/Pictures/Wallpapers/cottages-river.png"
-
-[wallpaper.last]
-path = "/home/martin/Pictures/Wallpapers/cottages-river.png"
-
-[wallpaper.monitors.eDP-1]
-path = "/home/martin/Pictures/Wallpapers/cottages-river.png"
-
 [widget.bluetooth]
 enabled = false
 

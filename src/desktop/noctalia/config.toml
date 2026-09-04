@@ -48,7 +48,59 @@ battery_plugged = "powerprofilesctl set performance"
 address = "Belén de Escobar, Buenos Aires"
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
+widget_order = ["login-box@HDMI-A-1", "login-box@eDP-1", "clock"]
+
+[lockscreen_widgets.widget."login-box@HDMI-A-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 959.99993896484375
+cy = 898.0
+output = "HDMI-A-1"
+placement_height = 1080.0
+placement_width = 1920.0
+type = "login_box"
+
+[lockscreen_widgets.widget."login-box@HDMI-A-1".settings]
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
+[lockscreen_widgets.widget."login-box@eDP-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 872.5
+cy = 745.0
+output = "eDP-1"
+placement_height = 982.0
+placement_width = 1745.0
+type = "login_box"
+
+[lockscreen_widgets.widget."login-box@eDP-1".settings]
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = false
+show_media = true
+show_session_buttons = true
+show_unlock_hint = false
+show_weather = true
+
+[lockscreen_widgets.widget.clock]
+box_height = 128.0
+box_width = 296.0
+cx = 872.5
+cy = 411.0
+output = "eDP-1"
+placement_height = 982.0
+placement_width = 1745.0
+type = "clock"
+
+[lockscreen_widgets.widget.clock.settings]
+background = false
 
 [osd.kinds]
 media = false

@@ -19,6 +19,7 @@
     ./editor/vscode
     ./fonts/fira
     ./git
+    ./gtk
     ./hardware
     ./i18n
     ./keepassxc

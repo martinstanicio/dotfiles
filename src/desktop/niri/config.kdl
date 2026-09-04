@@ -7,6 +7,7 @@ binds {
     Mod+S     { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+D     { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
     Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+Alt+L { spawn-sh "noctalia msg session lock"; }
     Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
     Alt+Tab   { spawn-sh "noctalia msg window-switcher"; }
 

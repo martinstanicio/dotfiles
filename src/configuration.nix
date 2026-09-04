@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   name,
   username,
@@ -29,12 +28,9 @@
     ./zapzap
   ];
 
-  boot = {
-    kernelParams = lib.mkForce [];
-    loader = {
-      efi.canTouchEfiVariables = true;
-      systemd-boot.enable = true;
-    };
+  boot.loader = {
+    efi.canTouchEfiVariables = true;
+    systemd-boot.enable = true;
   };
 
   environment.systemPackages = with pkgs; [

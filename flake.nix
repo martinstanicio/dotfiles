@@ -44,7 +44,10 @@
       };
       modules = [
         ./src/configuration.nix
+
         nixos-hardware.nixosModules.msi-gf63
+        {boot.kernelParams = nixpkgs.lib.mkForce [];}
+
         home-manager.nixosModules.home-manager
       ];
     };

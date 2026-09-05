@@ -96,13 +96,34 @@
         "type": "github"
       }
     },
+    "nub": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788609355,
+        "narHash": "sha256-Crc2601wU3axEgWrDyutKPx0AheCqboiWBQuIvVP8fM=",
+        "owner": "nubjs",
+        "repo": "nub",
+        "rev": "c005160854f01d7575413c2788520f2f6a5f8c50",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nubjs",
+        "repo": "nub",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
-        "noctalia-greeter": "noctalia-greeter"
+        "noctalia-greeter": "noctalia-greeter",
+        "nub": "nub"
       }
     }
   },

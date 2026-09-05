@@ -2,7 +2,6 @@
   name,
   email,
   username,
-  homeDirectory,
   ...
 }: {
   imports = [
@@ -21,7 +20,7 @@
       push.autoSetupRemote = true;
     };
     signing = {
-      key = "${homeDirectory}/.ssh/id_ed25519.pub";
+      key = "~/.ssh/id_ed25519.pub";
       signByDefault = true;
     };
   };

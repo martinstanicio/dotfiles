@@ -106,7 +106,7 @@ background = false
 media = false
 
 [plugins]
-enabled = ["piero-93/battery-power-management"]
+enabled = ["oldirtty/color_picker", "piero-93/battery-power-management"]
 
 [plugin_settings."piero-93/battery-power-management"]
 battery_device = "BAT1"

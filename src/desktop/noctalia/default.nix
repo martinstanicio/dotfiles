@@ -7,6 +7,7 @@
 }: {
   environment.systemPackages = [
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.hyprpicker
   ];
 
   home-manager.users.${username} = {config, ...}: {

@@ -3,13 +3,16 @@ binds {
     Mod+E { spawn "nautilus"; }
     Mod+T { spawn "kitty"; }
 
-    Mod+C     { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+V     { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+S     { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+D     { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+Alt+L { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Comma { spawn "noctalia" "msg" "settings-toggle"; }
     Alt+Tab   { spawn "noctalia" "msg" "window-switcher"; }
+
+    Mod+Shift+C { spawn "noctalia" "msg" "panel-toggle" "oldirtty/color_picker:panel"; }
+    Mod+C       { spawn "noctalia" "msg" "plugin" "oldirtty/color_picker:service" "all" "pick"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
@@ -141,7 +144,7 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    Mod+V       { toggle-window-floating; }
+    Mod+N       { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
     Mod+W { toggle-column-tabbed-display; }

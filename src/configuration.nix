@@ -36,6 +36,7 @@
     ./network
     ./onlyoffice
     ./shell/fish
+    ./storage
     ./store-optimiser
     ./zapzap
   ];

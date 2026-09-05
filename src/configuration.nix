@@ -17,6 +17,7 @@
     ./editor/vim
     ./editor/vscode
     ./fonts/fira
+    ./garbage-collector
     ./git
     ./gtk
     ./hardware
@@ -26,12 +27,16 @@
     ./network
     ./onlyoffice
     ./shell/fish
+    ./store-optimiser
     ./zapzap
   ];
 
   boot.loader = {
     efi.canTouchEfiVariables = true;
-    systemd-boot.enable = true;
+    systemd-boot = {
+      configurationLimit = 10;
+      enable = true;
+    };
   };
 
   environment.systemPackages = with pkgs; [

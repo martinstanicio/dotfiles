@@ -60,6 +60,7 @@
     ffmpeg
     fzf
     kitty
+    ouch
     ripgrep
     spotify
     tealdeer

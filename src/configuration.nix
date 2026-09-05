@@ -14,6 +14,7 @@
     ./desktop/noctalia
     ./desktop/noctalia/greeter
     ./dev/nix
+    ./docker
     ./editor/vim
     ./editor/vscode
     ./fonts/fira

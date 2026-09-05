@@ -54,6 +54,7 @@
     cowsay
     fastfetch
     fd
+    ffmpeg
     fzf
     kitty
     ripgrep

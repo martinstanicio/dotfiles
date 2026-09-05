@@ -19,6 +19,9 @@
     ./editor/vscode
     ./file-manager/nautilus
     ./file-manager/yazi
+    ./flash-drives/exfat
+    ./flash-drives/ntfs
+    ./flash-drives/vfat
     ./fonts/fira
     ./garbage-collector
     ./git

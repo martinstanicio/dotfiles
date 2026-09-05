@@ -74,6 +74,11 @@
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
+  services = {
+    fwupd.enable = true;
+    fstrim.enable = true;
+  };
+
   system.stateVersion = "26.05";
 
   users.users.${username} = {

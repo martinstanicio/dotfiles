@@ -14,6 +14,7 @@
     ./desktop/niri
     ./desktop/noctalia
     ./desktop/noctalia/greeter
+    ./dev/cpp
     ./dev/nix
     ./dev/nub
     ./dev/uv

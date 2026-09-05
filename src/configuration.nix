@@ -17,6 +17,8 @@
     ./docker
     ./editor/vim
     ./editor/vscode
+    ./file-manager/nautilus
+    ./file-manager/yazi
     ./fonts/fira
     ./garbage-collector
     ./git
@@ -50,13 +52,11 @@
     fd
     fzf
     kitty
-    nautilus
     ripgrep
     spotify
     tealdeer
     tree
     xclip
-    yazi
     zoxide
   ];
 

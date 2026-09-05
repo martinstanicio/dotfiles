@@ -15,6 +15,7 @@
     ./desktop/noctalia
     ./desktop/noctalia/greeter
     ./dev/nix
+    ./dev/uv
     ./docker
     ./editor/vim
     ./editor/vscode

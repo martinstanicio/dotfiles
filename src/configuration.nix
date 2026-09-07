@@ -38,6 +38,7 @@
     ./keyboard
     ./network
     ./onlyoffice
+    ./rclone
     ./shell/fish
     ./storage
     ./store-optimiser

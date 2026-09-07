@@ -28,6 +28,7 @@
     ./flash-drives/ntfs
     ./flash-drives/vfat
     ./fonts/fira
+    ./freesmlauncher
     ./garbage-collector
     ./git
     ./gtk

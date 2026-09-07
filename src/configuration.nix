@@ -10,6 +10,7 @@
   imports = [
     ./battery
     ./bluetooth
+    ./clipboard
     ./ddcci
     ./desktop/niri
     ./desktop/noctalia
@@ -66,7 +67,6 @@
     spotify
     tealdeer
     tree
-    xclip
     zoxide
   ];
 

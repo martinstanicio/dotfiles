@@ -41,6 +41,7 @@
     ./piper
     ./rclone
     ./shell/fish
+    ./steam
     ./storage
     ./store-optimiser
     ./vesktop

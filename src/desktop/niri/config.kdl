@@ -236,3 +236,8 @@ window-rule {
     clip-to-geometry true
     geometry-corner-radius 4
 }
+
+window-rule {
+    match app-id="Spotify"
+    open-maximized true
+}

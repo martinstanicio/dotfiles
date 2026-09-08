@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ./freesmlauncher
+    ./heroic
     ./steam
   ];
 }

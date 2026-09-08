@@ -67,6 +67,7 @@
     fzf
     insomnia
     kitty
+    obsidian
     ouch
     ripgrep
     spotify

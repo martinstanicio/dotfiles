@@ -28,7 +28,7 @@
     ./flash-drives/ntfs
     ./flash-drives/vfat
     ./fonts/fira
-    ./freesmlauncher
+    ./gaming
     ./garbage-collector
     ./git
     ./gtk
@@ -41,7 +41,6 @@
     ./piper
     ./rclone
     ./shell/fish
-    ./steam
     ./storage
     ./store-optimiser
     ./vesktop

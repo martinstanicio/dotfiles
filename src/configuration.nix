@@ -64,6 +64,7 @@
     fd
     ffmpeg
     fzf
+    insomnia
     kitty
     ouch
     ripgrep

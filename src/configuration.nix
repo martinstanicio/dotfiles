@@ -57,7 +57,7 @@
 
   environment.systemPackages = with pkgs; [
     bat
-    brave
+    brave-origin
     brightnessctl
     btop
     cowsay

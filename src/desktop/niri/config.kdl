@@ -1,5 +1,5 @@
 binds {
-    Mod+B { spawn "brave"; }
+    Mod+B { spawn "brave-origin"; }
     Mod+E { spawn "nautilus"; }
     Mod+T { spawn "kitty"; }
 

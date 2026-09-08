@@ -43,6 +43,7 @@
     ./shell/fish
     ./storage
     ./store-optimiser
+    ./vesktop
     ./zapzap
   ];
 

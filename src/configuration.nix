@@ -38,6 +38,7 @@
     ./keyboard
     ./network
     ./onlyoffice
+    ./piper
     ./rclone
     ./shell/fish
     ./storage

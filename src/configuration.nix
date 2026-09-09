@@ -60,13 +60,16 @@
     brave-origin
     brightnessctl
     btop
+    celluloid
     cowsay
     fastfetch
     fd
     ffmpeg
     fzf
+    gnome-calculator
     insomnia
     kitty
+    loupe
     obsidian
     ouch
     ripgrep

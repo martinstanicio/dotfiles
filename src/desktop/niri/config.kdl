@@ -1,7 +1,10 @@
+
 binds {
     Mod+B { spawn "brave-origin"; }
     Mod+E { spawn "nautilus"; }
     Mod+T { spawn "kitty"; }
+
+    Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
 
     Mod+V     { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+S     { spawn "noctalia" "msg" "panel-toggle" "control-center"; }

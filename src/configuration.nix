@@ -40,6 +40,7 @@
     ./onlyoffice
     ./piper
     ./rclone
+    ./screen-mirroring
     ./shell/fish
     ./storage
     ./store-optimiser

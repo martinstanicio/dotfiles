@@ -11,6 +11,7 @@
     ./battery
     ./bluetooth
     ./clipboard
+    ./comma
     ./ddcci
     ./desktop/niri
     ./desktop/noctalia

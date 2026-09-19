@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   username,
   ...
 }: let
@@ -17,5 +18,10 @@ in {
     };
 
     gtk4.extraConfig."gtk-hint-font-metrics" = 1;
+
+    iconTheme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+    };
   };
 }

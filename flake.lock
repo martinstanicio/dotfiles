@@ -173,11 +173,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788609355,
-        "narHash": "sha256-Crc2601wU3axEgWrDyutKPx0AheCqboiWBQuIvVP8fM=",
+        "lastModified": 1789866381,
+        "narHash": "sha256-pcEOr74Jw6iqExEaeMDIbjGeO+DEFWyX2/sR9Aah3pA=",
         "owner": "nubjs",
         "repo": "nub",
-        "rev": "c005160854f01d7575413c2788520f2f6a5f8c50",
+        "rev": "2c2bcc057162307e85a73f4c9decf97336e59be8",
         "type": "github"
       },
       "original": {

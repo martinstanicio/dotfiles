@@ -46,7 +46,6 @@
     ...
   } @ inputs: let
     name = "Martín Stanicio";
-    email = "martuytimo@gmail.com";
     username = "martin";
     homeDirectory = "/home/${username}";
     hostname = "demersus";
@@ -55,7 +54,7 @@
       system = "x86_64-linux";
       specialArgs = {
         inherit inputs;
-        inherit name email username homeDirectory hostname;
+        inherit name username homeDirectory hostname;
       };
       modules = [
         ./src/configuration.nix

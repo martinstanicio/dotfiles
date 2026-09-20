@@ -1,6 +1,5 @@
 {
   name,
-  email,
   username,
   ...
 }: {
@@ -14,7 +13,7 @@
       init.defaultBranch = "main";
       user = {
         name = name;
-        email = email;
+        email = "57376220+martinstanicio@users.noreply.github.com";
       };
       gpg.format = "ssh";
       push.autoSetupRemote = true;

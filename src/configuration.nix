@@ -8,6 +8,7 @@
   ...
 }: {
   imports = [
+    ./bat
     ./battery
     ./bluetooth
     ./clipboard
@@ -58,7 +59,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    bat
     brave-origin
     brightnessctl
     btop

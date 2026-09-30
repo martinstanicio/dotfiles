@@ -22,8 +22,6 @@
     ./dev/nub
     ./dev/uv
     ./docker
-    ./editor/vim
-    ./editor/vscode
     ./file-manager/nautilus
     ./file-manager/yazi
     ./flash-drives/exfat
@@ -47,6 +45,8 @@
     ./storage
     ./store-optimiser
     ./vesktop
+    ./vim
+    ./vscode
     ./zapzap
   ];
 

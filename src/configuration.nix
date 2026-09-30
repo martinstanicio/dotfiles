@@ -8,6 +8,7 @@
   ...
 }: {
   imports = [
+    ./antigravity
     ./bat
     ./battery
     ./bluetooth

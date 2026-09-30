@@ -60,7 +60,10 @@
         ./src/configuration.nix
 
         nixos-hardware.nixosModules.msi-gf63
-        {boot.kernelParams = nixpkgs.lib.mkForce [];}
+        {
+          boot.kernelParams = nixpkgs.lib.mkForce [];
+          hardware.nvidia.primeBatterySaverSpecialisation = true;
+        }
 
         home-manager.nixosModules.home-manager
       ];

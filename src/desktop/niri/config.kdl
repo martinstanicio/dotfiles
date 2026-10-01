@@ -3,6 +3,7 @@ binds {
     Mod+B { spawn "brave-origin"; }
     Mod+E { spawn "nautilus"; }
     Mod+T { spawn "kitty"; }
+    Mod+Z { spawn "zapzap"; }
 
     Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
 

@@ -83,7 +83,7 @@
   ];
 
   home-manager = {
-    backupFileExtension = "backup";
+    backupFileExtension = "bak";
     useGlobalPkgs = true;
     useUserPackages = true;
 

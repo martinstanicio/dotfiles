@@ -231,6 +231,10 @@ output "HDMI-A-1" {
 
 prefer-no-csd
 
+recent-windows {
+    off
+}
+
 screenshot-path "~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png"
 
 spawn-at-startup "dbus-update-activation-environment" "--all"

@@ -48,6 +48,7 @@
     ./vesktop
     ./vim
     ./vscode
+    ./xdg
     ./zapzap
   ];
 

@@ -29,6 +29,7 @@
     ./flash-drives/ntfs
     ./flash-drives/vfat
     ./fonts/fira
+    ./gamemode
     ./gaming
     ./garbage-collector
     ./git

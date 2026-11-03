@@ -80,6 +80,7 @@
     ripgrep
     spotify
     tealdeer
+    texliveFull
     tree
     zoxide
   ];

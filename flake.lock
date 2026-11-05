@@ -21,6 +21,26 @@
         "type": "github"
       }
     },
+    "brave-browser-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793917222,
+        "narHash": "sha256-4rygrUarE8d+QcATL6SuT/62n57TDbw0PkWDI8jIqkA=",
+        "ref": "refs/heads/main",
+        "rev": "d03db5f694a668992e5d764b6c4a18baa2c572ee",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://codeberg.org/buckley310/brave-browser-nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/buckley310/brave-browser-nix"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -228,6 +248,7 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
+        "brave-browser-nix": "brave-browser-nix",
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
         "nix-index-database": "nix-index-database",

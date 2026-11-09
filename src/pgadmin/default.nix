@@ -1,0 +1,5 @@
+{pkgs, ...}: {
+  environment.systemPackages = with pkgs; [
+    pgadmin4-desktopmode
+  ];
+}

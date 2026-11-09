@@ -41,6 +41,7 @@
     ./keyboard
     ./network
     ./onlyoffice
+    ./pgadmin
     ./piper
     ./rclone
     ./screen-mirroring

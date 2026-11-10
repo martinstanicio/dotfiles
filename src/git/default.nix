@@ -15,6 +15,7 @@
     gd = "git diff";
     gcl = "git clone";
     gl = "git log --oneline";
+    gm = "git merge";
     gp = "git push";
     gs = "git status --short";
     gu = "git pull --rebase";

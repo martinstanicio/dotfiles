@@ -12,7 +12,6 @@
     ./bat
     ./battery
     ./bluetooth
-    ./brave/origin
     ./clipboard
     ./comma
     ./ddcci
@@ -64,6 +63,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    brave-origin
     brightnessctl
     btop
     celluloid

@@ -23,6 +23,7 @@
     ./dev/nub
     ./dev/uv
     ./docker
+    ./eza
     ./file-manager/nautilus
     ./file-manager/yazi
     ./flash-drives/exfat
@@ -38,7 +39,6 @@
     ./i18n
     ./keepassxc
     ./keyboard
-    ./lsd
     ./network
     ./onlyoffice
     ./pgadmin

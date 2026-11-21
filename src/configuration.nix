@@ -40,6 +40,7 @@
     ./keepassxc
     ./keyboard
     ./network
+    ./nh
     ./onlyoffice
     ./pgadmin
     ./piper
@@ -64,8 +65,6 @@
   };
 
   environment = {
-    shellAliases.nrs = "sudo nixos-rebuild switch --flake ~/dotfiles#${hostname}";
-
     systemPackages = with pkgs; [
       brave-origin
       brightnessctl

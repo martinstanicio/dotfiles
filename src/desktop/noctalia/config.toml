@@ -164,6 +164,7 @@ wallpaper_scheme = "m3-fruit-salad"
 [theme.templates]
 builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "niri", "qt"]
 community_ids = [
+    "antigravity",
     "bat",
     "discord",
     "fastfetch",

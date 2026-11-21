@@ -38,6 +38,7 @@
     ./i18n
     ./keepassxc
     ./keyboard
+    ./lsd
     ./network
     ./onlyoffice
     ./pgadmin
@@ -62,29 +63,33 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    brave-origin
-    brightnessctl
-    btop
-    celluloid
-    cowsay
-    fastfetch
-    fd
-    ffmpeg
-    fzf
-    gnome-calculator
-    insomnia
-    kitty
-    loupe
-    obsidian
-    ouch
-    ripgrep
-    spotify
-    tealdeer
-    texliveFull
-    tree
-    zoxide
-  ];
+  environment = {
+    shellAliases.nrs = "sudo nixos-rebuild switch --flake ~/dotfiles#${hostname}";
+
+    systemPackages = with pkgs; [
+      brave-origin
+      brightnessctl
+      btop
+      celluloid
+      cowsay
+      fastfetch
+      fd
+      ffmpeg
+      fzf
+      gnome-calculator
+      insomnia
+      kitty
+      loupe
+      obsidian
+      ouch
+      ripgrep
+      spotify
+      tealdeer
+      texliveFull
+      tree
+      zoxide
+    ];
+  };
 
   home-manager = {
     backupFileExtension = "bak";

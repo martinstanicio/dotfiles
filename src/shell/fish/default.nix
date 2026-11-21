@@ -3,8 +3,6 @@
   username,
   ...
 }: {
-  imports = [../.];
-
   home-manager.users.${username}.programs.yazi.enableFishIntegration = true;
 
   programs.fish = {

@@ -16,4 +16,8 @@
     niri.enable = true;
     xwayland.enable = true;
   };
+
+  systemd.user.tmpfiles.rules = [
+    "f ${homeDirectory}/.config/niri/noctalia.kdl 0644 - - -"
+  ];
 }

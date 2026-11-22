@@ -15,12 +15,3 @@
    ```
 
 3. Add the SSH key to your GitHub account (as an authentication and signing key)
-
-4. Create empty Noctalia theme to keep Niri config from failing when importing `noctalia.kdl`
-
-   ```bash
-   mkdir -p ~/.config/niri
-   touch ~/.config/niri/noctalia.kdl
-   ```
-
-   This file is updated when Noctalia first runs, but Niri will throw an error if it doesn't exist, keeping Noctalia from starting.

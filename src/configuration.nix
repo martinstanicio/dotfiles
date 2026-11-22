@@ -41,7 +41,6 @@
     ./network
     ./nh
     ./onlyoffice
-    ./pgadmin
     ./piper
     ./rclone
     ./screen-mirroring

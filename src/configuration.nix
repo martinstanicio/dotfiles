@@ -41,8 +41,6 @@
     ./network
     ./nh
     ./onlyoffice
-    ./piper
-    ./rclone
     ./screen-mirroring
     ./shell/fish
     ./storage
@@ -74,16 +72,13 @@
       ffmpeg
       fzf
       gnome-calculator
-      insomnia
       kitty
       loupe
-      obsidian
       ouch
       ripgrep
       spotify
       tealdeer
       texliveFull
-      tree
       zoxide
     ];
   };

@@ -18,6 +18,7 @@
         specialArgs = {inherit inputs;};
         modules = [
           {networking.hostName = hostname;}
+          ./hosts/common.nix
           ./hosts/${hostname}
         ];
       };

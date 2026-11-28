@@ -23,6 +23,10 @@
     ];
     useGlobalPkgs = lib.mkDefault true;
     useUserPackages = lib.mkDefault true;
+    users.martin.home = {
+      homeDirectory = "/home/martin";
+      username = "martin";
+    };
   };
 
   nix.settings.experimental-features = [
@@ -31,4 +35,11 @@
   ];
 
   system.stateVersion = lib.mkDefault "26.11";
+
+  users.users.martin = {
+    description = "Martin Stanicio";
+    extraGroups = ["wheel"];
+    initialPassword = "martin";
+    isNormalUser = true;
+  };
 }

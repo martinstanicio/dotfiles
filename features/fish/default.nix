@@ -1,29 +1,29 @@
-{lib, ...}: let
-  default = false;
-  description = "Enable fish (friendly interactive shell).";
-  type = lib.types.bool;
-in {
-  config.home-manager.sharedModules = [
-    ({
-      config,
-      osConfig,
-      ...
-    }: {
-      config = lib.mkIf config.features.fish.enable {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  config = lib.mkIf config.features.fish.enable {
+    home-manager.sharedModules = [
+      {
         programs.fish = {
           enable = true;
           interactiveShellInit = ''
             set fish_greeting
           '';
         };
-      };
+      }
+    ];
 
-      options.features.fish.enable = lib.mkOption {
-        default = osConfig.features.fish.enable;
-        inherit description type;
-      };
-    })
-  ];
+    programs.fish.enable = true;
 
-  options.features.fish.enable = lib.mkOption {inherit default description type;};
+    users.defaultUserShell = lib.mkDefault pkgs.fish;
+  };
+
+  options.features.fish.enable = lib.mkOption {
+    default = false;
+    description = "Enable fish (friendly interactive shell).";
+    type = lib.types.bool;
+  };
 }

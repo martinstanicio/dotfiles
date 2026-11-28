@@ -17,6 +17,7 @@
     bat.enable = lib.mkDefault true;
     eza.enable = lib.mkDefault true;
     fish.enable = lib.mkDefault true;
+    yazi.enable = lib.mkDefault true;
   };
 
   home-manager = {

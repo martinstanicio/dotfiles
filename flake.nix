@@ -24,6 +24,7 @@
         modules = [
           {networking.hostName = hostname;}
           home-manager.nixosModules.home-manager
+          (import-tree ./features)
           (import-tree ./users)
           ./hosts/common.nix
           ./hosts/${hostname}

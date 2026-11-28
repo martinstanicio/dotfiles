@@ -1,7 +1,19 @@
-{lib, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   boot.loader = {
     efi.canTouchEfiVariables = lib.mkDefault true;
     systemd-boot.enable = lib.mkDefault true;
+  };
+
+  home-manager = {
+    sharedModules = [
+      {home.stateVersion = lib.mkDefault config.system.stateVersion;}
+    ];
+    useGlobalPkgs = lib.mkDefault true;
+    useUserPackages = lib.mkDefault true;
   };
 
   nix.settings.experimental-features = [

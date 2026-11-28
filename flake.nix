@@ -1,10 +1,15 @@
 {
   inputs = {
+    home-manager = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/home-manager";
+    };
     import-tree.url = "github:denful/import-tree";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   };
 
   outputs = {
+    home-manager,
     import-tree,
     nixpkgs,
     ...
@@ -18,6 +23,7 @@
         specialArgs = {inherit inputs;};
         modules = [
           {networking.hostName = hostname;}
+          home-manager.nixosModules.home-manager
           (import-tree ./users)
           ./hosts/common.nix
           ./hosts/${hostname}

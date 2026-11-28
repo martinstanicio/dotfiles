@@ -1,0 +1,5 @@
+{...}: {
+  users = {
+    martin.enable = true;
+  };
+}

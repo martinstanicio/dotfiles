@@ -5,9 +5,9 @@
 }: {
   options.users.martin = {
     enable = lib.mkOption {
-      type = lib.types.bool;
       default = false;
       description = "Enable user martin.";
+      type = lib.types.bool;
     };
   };
 

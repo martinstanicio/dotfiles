@@ -8,6 +8,10 @@
     systemd-boot.enable = lib.mkDefault true;
   };
 
+  features = {
+    bat.enable = lib.mkDefault true;
+  };
+
   home-manager = {
     sharedModules = [
       {home.stateVersion = lib.mkDefault config.system.stateVersion;}

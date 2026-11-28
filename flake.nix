@@ -18,6 +18,7 @@
         specialArgs = {inherit inputs;};
         modules = [
           {networking.hostName = hostname;}
+          (import-tree ./users)
           ./hosts/common.nix
           ./hosts/${hostname}
         ];

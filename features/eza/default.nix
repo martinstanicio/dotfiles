@@ -8,6 +8,7 @@
       {
         programs.eza = {
           enable = true;
+          enableBashIntegration = config.features.bash.enable;
           enableFishIntegration = config.features.fish.enable;
           extraOptions = [
             "--classify"

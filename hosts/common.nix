@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   boot.loader = {
@@ -12,6 +13,7 @@
   };
 
   features = {
+    bash.enable = lib.mkDefault true;
     bat.enable = lib.mkDefault true;
     eza.enable = lib.mkDefault true;
     fish.enable = lib.mkDefault true;
@@ -36,10 +38,13 @@
 
   system.stateVersion = lib.mkDefault "26.11";
 
-  users.users.martin = {
-    description = "Martin Stanicio";
-    extraGroups = ["wheel"];
-    initialPassword = "martin";
-    isNormalUser = true;
+  users = {
+    defaultUserShell = pkgs.fish;
+    users.martin = {
+      description = "Martin Stanicio";
+      extraGroups = ["wheel"];
+      initialPassword = "martin";
+      isNormalUser = true;
+    };
   };
 }

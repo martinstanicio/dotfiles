@@ -118,10 +118,6 @@ in {
           directories = [
             ".local/state/nix"
             ".local/state/wireplumber"
-            {
-              directory = ".ssh";
-              mode = "0700";
-            }
             "Documents"
             "Downloads"
             "Pictures"

@@ -30,6 +30,7 @@ in {
     preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
       directories = [
         ".config/Code"
+        ".vscode-shared"
         ".vscode"
       ];
     });

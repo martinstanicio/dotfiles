@@ -1,3 +1,6 @@
 {...}: {
-  features.keepassxc.enable = true;
+  features = {
+    brave-origin.enable = true;
+    keepassxc.enable = true;
+  };
 }

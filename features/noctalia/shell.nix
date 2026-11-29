@@ -3,7 +3,11 @@
   inputs,
   lib,
   ...
-}: {
+}: let
+  normalUsers = builtins.attrNames (
+    lib.filterAttrs (_: user: user.isNormalUser) config.users.users
+  );
+in {
   imports = [
     inputs.noctalia.nixosModules.default
     {home-manager.sharedModules = [inputs.noctalia.homeModules.default];}
@@ -28,6 +32,13 @@
         };
       }
     ];
+
+    preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+      directories = [
+        ".local/share/noctalia"
+        ".local/state/noctalia"
+      ];
+    });
 
     programs.noctalia = {
       enable = true;

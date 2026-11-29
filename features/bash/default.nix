@@ -3,7 +3,11 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  normalUsers = builtins.attrNames (
+    lib.filterAttrs (_: user: user.isNormalUser) config.users.users
+  );
+in {
   config = lib.mkIf config.features.bash.enable {
     home-manager.sharedModules = [
       {
@@ -13,6 +17,12 @@
         };
       }
     ];
+
+    preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+      files = [
+        ".bash_history"
+      ];
+    });
 
     programs.bash.enable = true;
 

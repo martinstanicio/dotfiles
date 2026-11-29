@@ -9,6 +9,10 @@
   ];
 
   config = lib.mkIf config.features.noctalia-greeter.enable {
+    preservation.preserveAt."/persist".directories = [
+      "/var/lib/noctalia-greeter"
+    ];
+
     services.displayManager.noctalia-greeter = {
       enable = true;
       settings = {

@@ -3,7 +3,11 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  normalUsers = builtins.attrNames (
+    lib.filterAttrs (_: user: user.isNormalUser) config.users.users
+  );
+in {
   config = lib.mkIf config.features.fish.enable {
     home-manager.sharedModules = [
       {
@@ -15,6 +19,12 @@
         };
       }
     ];
+
+    preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+      directories = [
+        ".local/share/fish"
+      ];
+    });
 
     programs.fish.enable = true;
 

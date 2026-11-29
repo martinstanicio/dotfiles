@@ -17,6 +17,8 @@ in {
     };
   };
 
+  console.useXkbConfig = true;
+
   features = {
     bash.enable = lib.mkDefault true;
     bat.enable = lib.mkDefault true;
@@ -52,9 +54,9 @@ in {
   };
 
   i18n = {
-    defaultLocale = "en_US.UTF-8";
+    defaultLocale = lib.mkDefault "en_US.UTF-8";
 
-    extraLocaleSettings = {
+    extraLocaleSettings = lib.mkDefault {
       LC_MEASUREMENT = "es_AR.UTF-8";
       LC_MONETARY = "es_AR.UTF-8";
       LC_PAPER = "es_AR.UTF-8";
@@ -69,14 +71,21 @@ in {
 
   nixpkgs.config.allowUnfree = true;
 
-  services.displayManager.noctalia-greeter = {
-    passwordless-sync-users = [username];
-    settings.user.default = username;
+  services = {
+    displayManager.noctalia-greeter = {
+      passwordless-sync-users = [username];
+      settings.user.default = username;
+    };
+
+    xserver.xkb = lib.mkDefault {
+      layout = "us";
+      variant = "altgr-intl";
+    };
   };
 
   system.stateVersion = lib.mkDefault "26.11";
 
-  time.timeZone = "America/Argentina/Buenos_Aires";
+  time.timeZone = lib.mkDefault "America/Argentina/Buenos_Aires";
 
   users = {
     defaultUserShell = pkgs.fish;

@@ -26,9 +26,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/noctalia";
     };
+    noctalia-community-plugins = {
+      flake = false;
+      url = "github:noctalia-dev/community-plugins";
+    };
     noctalia-greeter = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/noctalia-greeter";
+    };
+    noctalia-official-plugins = {
+      flake = false;
+      url = "github:noctalia-dev/official-plugins";
     };
     preservation.url = "github:nix-community/preservation";
     umbriel = {

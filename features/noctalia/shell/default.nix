@@ -14,7 +14,11 @@ in {
   ];
 
   config = lib.mkIf config.features.noctalia-shell.enable {
-    features.ddcci.enable = lib.mkDefault true;
+    features = {
+      ddcci.enable = lib.mkDefault true;
+      noctalia-shell-battery-power-management.enable = lib.mkDefault true;
+      noctalia-shell-color-picker.enable = lib.mkDefault true;
+    };
 
     home-manager.sharedModules = [
       (hmArgs: {
@@ -28,13 +32,16 @@ in {
                 "media"
                 "volume"
               ];
-              end = [
-                "tray"
-                "notifications"
-                "network"
-                "widget"
-                "clock"
-                "date"
+              end = lib.mkMerge [
+                (lib.mkBefore [
+                  "tray"
+                  "notifications"
+                  "network"
+                ])
+                (lib.mkAfter [
+                  "clock"
+                  "date"
+                ])
               ];
               margin_ends = 0;
               padding = 12;
@@ -72,11 +79,30 @@ in {
               ];
             };
             desktop_widgets.enabled = false;
+            hooks = {
+              battery_discharging = "powerprofilesctl set power-saver";
+              battery_plugged = "powerprofilesctl set balanced";
+            };
             lockscreen = {
               fingerprint = false;
               transition = [];
             };
+            notification.history_retention_hours = 1;
             osd.kinds.media = false;
+            plugins.source = [
+              {
+                enabled = true;
+                kind = "path";
+                location = "${inputs.noctalia-official-plugins}";
+                name = "official";
+              }
+              {
+                enabled = true;
+                kind = "path";
+                location = "${inputs.noctalia-community-plugins}";
+                name = "community";
+              }
+            ];
             shell = {
               greeter_sync.auto_sync = true;
               launcher = {

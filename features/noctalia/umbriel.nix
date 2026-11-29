@@ -39,11 +39,11 @@
 
                 "Alt+Tab" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg window-switcher";
                 "Mod+Alt+L" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg session lock";
-                # "Mod+C" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
+                "Mod+C" = lib.mkIf (config.features.noctalia-shell.enable && config.features.noctalia-shell-color-picker.enable) "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
                 "Mod+Comma" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg settings-toggle";
                 "Mod+D" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center notifications";
                 "Mod+S" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center";
-                # "Mod+Shift+C" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
+                "Mod+Shift+C" = lib.mkIf (config.features.noctalia-shell.enable && config.features.noctalia-shell-color-picker.enable) "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
                 "Mod+Space" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle launcher";
                 "Mod+V" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle clipboard";
 

@@ -5,5 +5,6 @@
     network.enable = true;
     noctalia.enable = true;
     plymouth.enable = true;
+    vscode.enable = true;
   };
 }

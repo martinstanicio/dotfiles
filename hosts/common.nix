@@ -19,6 +19,7 @@
     eza.enable = lib.mkDefault true;
     fish.enable = lib.mkDefault true;
     fzf.enable = lib.mkDefault true;
+    starship.enable = lib.mkDefault true;
     tealdeer.enable = lib.mkDefault true;
     yazi.enable = lib.mkDefault true;
     zoxide.enable = lib.mkDefault true;

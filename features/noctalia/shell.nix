@@ -14,12 +14,19 @@ in {
   ];
 
   config = lib.mkIf config.features.noctalia-shell.enable {
+    features.ddcci.enable = lib.mkDefault true;
+
     home-manager.sharedModules = [
       {
         programs.noctalia = {
           enable = true;
           settings = {
             audio.enable_sounds = true;
+            brightness = {
+              enable_ddcutil = config.features.ddcci.enable;
+              minimum_brightness = 0.1;
+              sync_all_monitors = true;
+            };
             desktop_widget.enable = false;
             osd.kinds.media = false;
             shell.telemetry_enabled = false;

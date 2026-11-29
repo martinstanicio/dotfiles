@@ -6,11 +6,14 @@
   config = lib.mkIf config.features.starship.enable {
     home-manager.sharedModules = [
       {
-        programs.starship = {
-          enable = true;
-          enableBashIntegration = config.features.bash.enable;
-          enableFishIntegration = config.features.fish.enable;
-          presets = lib.mkIf (!config.features.fonts.enable) ["no-nerd-font"];
+        programs = {
+          noctalia.settings.theme.templates.community_ids = ["starship"];
+          starship = {
+            enable = true;
+            enableBashIntegration = config.features.bash.enable;
+            enableFishIntegration = config.features.fish.enable;
+            presets = lib.mkIf (!config.features.fonts.enable) ["no-nerd-font"];
+          };
         };
       }
     ];

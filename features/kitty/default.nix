@@ -6,12 +6,15 @@
   config = lib.mkIf config.features.kitty.enable {
     home-manager.sharedModules = [
       {
-        programs.kitty = {
-          enable = true;
-          shellIntegration = {
-            enableBashIntegration = config.features.bash.enable;
-            enableFishIntegration = config.features.fish.enable;
+        programs = {
+          kitty = {
+            enable = true;
+            shellIntegration = {
+              enableBashIntegration = config.features.bash.enable;
+              enableFishIntegration = config.features.fish.enable;
+            };
           };
+          noctalia.settings.theme.templates.builtin_ids = ["kitty"];
         };
       }
     ];

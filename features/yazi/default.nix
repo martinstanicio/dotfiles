@@ -7,17 +7,20 @@
   config = lib.mkIf config.features.yazi.enable {
     home-manager.sharedModules = [
       {
-        programs.yazi = {
-          enable = true;
-          enableBashIntegration = config.features.bash.enable;
-          enableFishIntegration = config.features.fish.enable;
-          extraPackages = with pkgs; [
-            glow
-            ouch
-          ];
-          settings.mgr = {
-            show_hidden = true;
-            sort_dir_first = true;
+        programs = {
+          noctalia.settings.theme.templates.community_ids = ["yazi"];
+          yazi = {
+            enable = true;
+            enableBashIntegration = config.features.bash.enable;
+            enableFishIntegration = config.features.fish.enable;
+            extraPackages = with pkgs; [
+              glow
+              ouch
+            ];
+            settings.mgr = {
+              show_hidden = true;
+              sort_dir_first = true;
+            };
           };
         };
       }

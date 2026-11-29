@@ -13,13 +13,16 @@ in {
 
     home-manager.sharedModules = [
       {
-        programs.vscode = {
-          argvSettings = {
-            enable-crash-reporter = false;
-            password-store = lib.mkIf config.features.gnome-keyring.enable "gnome-libsecret";
+        programs = {
+          noctalia.settings.theme.templates.community_ids = ["vscode"];
+          vscode = {
+            argvSettings = {
+              enable-crash-reporter = false;
+              password-store = lib.mkIf config.features.gnome-keyring.enable "gnome-libsecret";
+            };
+            enable = true;
+            package = pkgs.vscode.fhs;
           };
-          enable = true;
-          package = pkgs.vscode.fhs;
         };
       }
     ];

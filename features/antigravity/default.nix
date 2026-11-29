@@ -24,6 +24,7 @@ in {
     home-manager.sharedModules = [
       {
         home.packages = [package];
+        programs.noctalia.settings.theme.templates.community_ids = ["antigravity"];
       }
     ];
 

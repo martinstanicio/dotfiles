@@ -23,11 +23,10 @@ in {
       wantedBy = ["initrd.target"];
     };
 
-    disko.devices.disk.main.content.partitions.root.content.subvolumes."@persist" =
-      lib.mkIf config.features.disko.enable {
-        mountOptions = ["compress=zstd" "noatime"];
-        mountpoint = "/persist";
-      };
+    disko.devices.disk.main.content.partitions.root.content.subvolumes."@persist" = lib.mkIf config.features.disko.enable {
+      mountOptions = ["compress=zstd" "noatime"];
+      mountpoint = "/persist";
+    };
 
     fileSystems."/persist".neededForBoot = true;
 

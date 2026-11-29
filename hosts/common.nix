@@ -38,6 +38,8 @@
     "nix-command"
   ];
 
+  nixpkgs.config.allowUnfree = true;
+
   services.displayManager.noctalia-greeter = {
     passwordless-sync-users = ["martin"];
     settings.user.default = "martin";

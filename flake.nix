@@ -1,5 +1,9 @@
 {
   inputs = {
+    disko = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/disko";
+    };
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager";
@@ -22,6 +26,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/noctalia-greeter";
     };
+    preservation.url = "github:nix-community/preservation";
     umbriel = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/umbriel";

@@ -1,0 +1,5 @@
+{...}: {
+  features = {
+    network.enable = true;
+  };
+}

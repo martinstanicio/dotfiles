@@ -5,7 +5,27 @@
       url = "github:nix-community/home-manager";
     };
     import-tree.url = "github:denful/import-tree";
+    luciole = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/luciole";
+    };
+    nix-index-database = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/nix-index-database";
+    };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    noctalia = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia";
+    };
+    noctalia-greeter = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia-greeter";
+    };
+    umbriel = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/umbriel";
+    };
   };
 
   outputs = {

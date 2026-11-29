@@ -15,6 +15,7 @@
   features = {
     bash.enable = lib.mkDefault true;
     bat.enable = lib.mkDefault true;
+    comma.enable = lib.mkDefault true;
     eza.enable = lib.mkDefault true;
     fish.enable = lib.mkDefault true;
     yazi.enable = lib.mkDefault true;

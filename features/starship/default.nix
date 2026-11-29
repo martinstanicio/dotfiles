@@ -10,6 +10,7 @@
           enable = true;
           enableBashIntegration = config.features.bash.enable;
           enableFishIntegration = config.features.fish.enable;
+          presets = lib.mkIf (!config.features.fonts.enable) ["no-nerd-font"];
         };
       }
     ];

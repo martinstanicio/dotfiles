@@ -17,33 +17,132 @@ in {
     features.ddcci.enable = lib.mkDefault true;
 
     home-manager.sharedModules = [
-      {
+      (hmArgs: {
         programs.noctalia = {
           enable = true;
           settings = {
             audio.enable_sounds = true;
+            backdrop.enabled = true;
+            bar.default = {
+              center = [
+                "media"
+                "volume"
+              ];
+              end = [
+                "tray"
+                "notifications"
+                "network"
+                "widget"
+                "clock"
+                "date"
+              ];
+              margin_ends = 0;
+              padding = 12;
+              radius = 0;
+              shadow = false;
+              start = [
+                "session"
+                "control-center"
+                "launcher"
+                "workspaces"
+              ];
+              widget_spacing = 12;
+            };
+            battery.warning_threshold = 30;
             brightness = {
               enable_ddcutil = config.features.ddcci.enable;
               minimum_brightness = 0.1;
               sync_all_monitors = true;
             };
-            desktop_widget.enable = false;
+            calendar = {
+              account.personal_google = {
+                credential_source = "secret-service";
+                type = "google";
+              };
+              enabled = true;
+              reminders.enabled = false;
+            };
+            control_center = {
+              calendar.show_events_card = true;
+              shortcuts = [
+                {type = "wifi";}
+                {type = "bluetooth";}
+                {type = "notification";}
+                {type = "clipboard";}
+              ];
+            };
+            desktop_widgets.enabled = false;
+            lockscreen = {
+              fingerprint = false;
+              transition = [];
+            };
             osd.kinds.media = false;
-            shell.telemetry_enabled = false;
+            shell = {
+              greeter_sync.auto_sync = true;
+              launcher = {
+                categories = false;
+                compact = true;
+                layout = "simple";
+                providers.session.global = true;
+                show_app_origin_indicator = false;
+                track_usage = false;
+              };
+              telemetry_enabled = false;
+              window_switcher = {
+                current_workspace_only = true;
+                mru = true;
+                show_count = false;
+                style = "compact";
+              };
+            };
             theme = {
               mode = "dark";
               templates.enable_builtin_templates = true;
             };
+            wallpaper.directory = "${hmArgs.config.home.homeDirectory}/Pictures/Wallpapers";
+            weather.enabled = false;
+            widget = {
+              bluetooth.enabled = false;
+              brightness.enabled = false;
+              clipboard.enabled = false;
+              clock.tooltip_format = "{:%H:%M:%S UTC%z}";
+              date = {
+                format = "{:%d/%m/%y}";
+                tooltip_format = "{:%A %d, %B %Y}";
+              };
+              media = {
+                actions = {
+                  scroll_left = "media previous";
+                  scroll_right = "media next";
+                };
+                artist_first = true;
+                hide_album_art = true;
+                hide_when_no_media = true;
+                max_length = 800;
+                min_length = 0;
+                title_scroll = "on_hover";
+              };
+              network.show_label = false;
+              volume.actions = {
+                scroll_down = "volume-up";
+                scroll_left = "mic-volume-up";
+                scroll_right = "mic-volume-down";
+                scroll_up = "volume-down";
+              };
+              wallpaper.enabled = false;
+              workspaces.hide_when_empty = true;
+            };
           };
           systemd.enable = true;
         };
-      }
+      })
     ];
 
     preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
       directories = [
         ".local/share/noctalia"
         ".local/state/noctalia"
+        "Pictures/Wallpapers"
       ];
     });
 

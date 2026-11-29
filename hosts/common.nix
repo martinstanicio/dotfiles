@@ -3,7 +3,12 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  email = "57376220+martinstanicio@users.noreply.github.com";
+  initials = "ms";
+  name = "Martin Stanicio";
+  username = "martin";
+in {
   boot.loader = {
     efi.canTouchEfiVariables = lib.mkDefault true;
     systemd-boot = {
@@ -20,6 +25,7 @@
     fish.enable = lib.mkDefault true;
     fonts.enable = lib.mkDefault true;
     fzf.enable = lib.mkDefault true;
+    git.enable = lib.mkDefault true;
     starship.enable = lib.mkDefault true;
     tealdeer.enable = lib.mkDefault true;
     yazi.enable = lib.mkDefault true;
@@ -32,9 +38,16 @@
     ];
     useGlobalPkgs = lib.mkDefault true;
     useUserPackages = lib.mkDefault true;
-    users.martin.home = {
-      homeDirectory = "/home/martin";
-      username = "martin";
+    users.${username} = {
+      home = {
+        homeDirectory = "/home/${username}";
+        username = username;
+      };
+
+      programs.git.settings = {
+        "url \"git@github.com:${username}/\"".insteadOf = "${initials}:";
+        user = {inherit email name;};
+      };
     };
   };
 
@@ -46,8 +59,8 @@
   nixpkgs.config.allowUnfree = true;
 
   services.displayManager.noctalia-greeter = {
-    passwordless-sync-users = ["martin"];
-    settings.user.default = "martin";
+    passwordless-sync-users = [username];
+    settings.user.default = username;
   };
 
   system.stateVersion = lib.mkDefault "26.11";
@@ -55,9 +68,9 @@
   users = {
     defaultUserShell = pkgs.fish;
     users.martin = {
-      description = "Martin Stanicio";
+      description = name;
       extraGroups = ["wheel"];
-      initialPassword = "martin";
+      initialPassword = username;
       isNormalUser = true;
     };
   };

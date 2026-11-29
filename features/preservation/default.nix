@@ -94,7 +94,6 @@ in {
 
       preserveAt."/persist" = {
         directories = [
-          "/etc/NetworkManager/system-connections"
           "/var/lib/bluetooth"
           {
             directory = "/var/lib/nixos";

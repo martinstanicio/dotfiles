@@ -10,6 +10,8 @@
   ];
 
   config = lib.mkIf config.features.luciole.enable {
+    features.gnome-keyring.enable = lib.mkDefault true;
+
     home-manager.sharedModules = [
       {
         programs = {

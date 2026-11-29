@@ -13,6 +13,8 @@
       "/var/lib/noctalia-greeter"
     ];
 
+    security.pam.services.greetd.enableGnomeKeyring = config.features.gnome-keyring.enable;
+
     services.displayManager.noctalia-greeter = {
       enable = true;
       settings = {

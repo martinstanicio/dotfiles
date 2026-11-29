@@ -8,6 +8,8 @@
   );
 in {
   config = lib.mkIf config.features.network.enable {
+    features.gnome-keyring.enable = lib.mkDefault true;
+
     networking.networkmanager = {
       enable = true;
       wifi.powersave = true;

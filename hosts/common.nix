@@ -18,6 +18,7 @@
     comma.enable = lib.mkDefault true;
     eza.enable = lib.mkDefault true;
     fish.enable = lib.mkDefault true;
+    fonts.enable = lib.mkDefault true;
     fzf.enable = lib.mkDefault true;
     starship.enable = lib.mkDefault true;
     tealdeer.enable = lib.mkDefault true;

@@ -1,1 +1,3 @@
-{...}: {}
+{...}: {
+  features.keepassxc.enable = true;
+}

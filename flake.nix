@@ -1,5 +1,9 @@
 {
   inputs = {
+    antigravity-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:jacopone/antigravity-nix";
+    };
     disko = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/disko";

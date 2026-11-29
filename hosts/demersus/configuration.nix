@@ -1,5 +1,6 @@
 {...}: {
   features = {
+    antigravity.enable = true;
     brave-origin.enable = true;
     keepassxc.enable = true;
     kitty.enable = true;

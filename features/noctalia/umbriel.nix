@@ -37,57 +37,57 @@
                 "Mod+X" = lib.mkIf config.features.keepassxc.enable "spawn keepassxc";
                 # "Mod+Z" = lib.mkIf config.features.zapzap.enable "spawn zapzap";
 
-                "Alt+Tab" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg window-switcher";
-                "Mod+Alt+L" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg session lock";
-                # "Mod+C" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
-                "Mod+Comma" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg settings-toggle";
-                "Mod+D" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg panel-toggle control-center notifications";
-                "Mod+S" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg panel-toggle control-center";
-                # "Mod+Shift+C" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
-                "Mod+Space" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg panel-toggle launcher";
-                "Mod+V" = lib.mkIf config.features.noctalia-shell.enabled "spawn noctalia msg panel-toggle clipboard";
+                "Alt+Tab" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg window-switcher";
+                "Mod+Alt+L" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg session lock";
+                # "Mod+C" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
+                "Mod+Comma" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg settings-toggle";
+                "Mod+D" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center notifications";
+                "Mod+S" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center";
+                # "Mod+Shift+C" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
+                "Mod+Space" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle launcher";
+                "Mod+V" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle clipboard";
 
-                "XF86AudioLowerVolume" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioLowerVolume" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg volume-down";
                   allow_when_locked = true;
                 };
-                "XF86AudioMicMute" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioMicMute" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg mic-mute";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86AudioMute" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioMute" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg volume-mute";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86AudioNext" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioNext" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media next";
                   allow_when_locked = true;
                 };
-                "XF86AudioPlay" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioPlay" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media toggle";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86AudioPrev" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioPrev" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media previous";
                   allow_when_locked = true;
                 };
-                "XF86AudioRaiseVolume" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioRaiseVolume" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg volume-up";
                   allow_when_locked = true;
                 };
-                "XF86AudioStop" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86AudioStop" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media stop";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86MonBrightnessDown" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86MonBrightnessDown" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg brightness-down";
                   allow_when_locked = true;
                 };
-                "XF86MonBrightnessUp" = lib.mkIf config.features.noctalia-shell.enabled {
+                "XF86MonBrightnessUp" = lib.mkIf config.features.noctalia-shell.enable {
                   action = "spawn noctalia msg brightness-up";
                   allow_when_locked = true;
                 };

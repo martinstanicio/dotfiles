@@ -4,8 +4,6 @@
   ...
 }: {
   config = lib.mkIf config.features.git.enable {
-    features.ssh.enable = lib.mkDefault true;
-
     home-manager.sharedModules = [
       {
         home.shellAliases = {
@@ -31,7 +29,6 @@
               pushNonFastForward = false;
               statusHints = false;
             };
-            gpg.format = "ssh";
             init.defaultBranch = "main";
             log.abbrevCommit = true;
             pull.default = "current";
@@ -44,9 +41,14 @@
               branch = true;
               showStash = true;
             };
-            "url \"git@github.com:\"".insteadOf = "gh:";
+            url.${
+              if config.features.ssh.enable
+              then "git@github.com:"
+              else "https://github.com/"
+            }.insteadOf = "gh:";
           };
           signing = lib.mkIf config.features.ssh.enable {
+            format = "ssh";
             key = config.features.git.signingKey;
             signByDefault = true;
           };

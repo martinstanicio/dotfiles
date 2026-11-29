@@ -47,7 +47,11 @@ in {
       };
 
       programs.git.settings = {
-        "url \"git@github.com:${username}/\"".insteadOf = "${initials}:";
+        url.${
+          if config.features.ssh.enable
+          then "git@github.com:${username}/"
+          else "https://github.com/${username}/"
+        }.insteadOf = "${initials}:";
         user = {inherit email name;};
       };
     };

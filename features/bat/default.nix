@@ -14,13 +14,16 @@
           man = "batman";
         };
 
-        programs.bat = {
-          enable = true;
-          extraPackages = with pkgs.bat-extras; [
-            batdiff
-            batgrep
-            batman
-          ];
+        programs = {
+          bat = {
+            enable = true;
+            extraPackages = with pkgs.bat-extras; [
+              batdiff
+              batgrep
+              batman
+            ];
+          };
+          noctalia.settings.theme.templates.community_ids = ["bat"];
         };
       }
     ];

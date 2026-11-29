@@ -38,6 +38,11 @@
     "nix-command"
   ];
 
+  services.displayManager.noctalia-greeter = {
+    passwordless-sync-users = ["martin"];
+    settings.user.default = "martin";
+  };
+
   system.stateVersion = lib.mkDefault "26.11";
 
   users = {

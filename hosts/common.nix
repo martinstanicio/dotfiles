@@ -51,6 +51,17 @@ in {
     };
   };
 
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+
+    extraLocaleSettings = {
+      LC_MEASUREMENT = "es_AR.UTF-8";
+      LC_MONETARY = "es_AR.UTF-8";
+      LC_PAPER = "es_AR.UTF-8";
+      LC_TIME = "es_AR.UTF-8";
+    };
+  };
+
   nix.settings.experimental-features = [
     "flakes"
     "nix-command"
@@ -64,6 +75,8 @@ in {
   };
 
   system.stateVersion = lib.mkDefault "26.11";
+
+  time.timeZone = "America/Argentina/Buenos_Aires";
 
   users = {
     defaultUserShell = pkgs.fish;

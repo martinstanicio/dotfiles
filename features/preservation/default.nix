@@ -9,85 +9,27 @@
   );
 in {
   imports = [
-    inputs.disko.nixosModules.disko
     inputs.preservation.nixosModules.default
   ];
 
   config = lib.mkIf config.features.preservation.enable {
-    boot.initrd = {
-      supportedFilesystems = ["btrfs"];
-      systemd.services.rollback = {
-        after = ["dev-disk-by\\x2dpartlabel-disk\\x2dmain\\x2droot.device"];
-        before = ["sysroot.mount"];
-        description = "Rollback btrfs root subvolume to a clean state";
-        script = builtins.readFile ./rollback.sh;
-        serviceConfig.Type = "oneshot";
-        unitConfig.DefaultDependencies = "no";
-        wantedBy = ["initrd.target"];
+    boot.initrd.systemd.services.rollback = lib.mkIf config.features.disko.enable {
+      after = ["dev-disk-by\\x2dpartlabel-disk\\x2dmain\\x2droot.device"];
+      before = ["sysroot.mount"];
+      description = "Rollback btrfs root subvolume to a clean state";
+      script = builtins.readFile ./rollback.sh;
+      serviceConfig.Type = "oneshot";
+      unitConfig.DefaultDependencies = "no";
+      wantedBy = ["initrd.target"];
+    };
+
+    disko.devices.disk.main.content.partitions.root.content.subvolumes."@persist" =
+      lib.mkIf config.features.disko.enable {
+        mountOptions = ["compress=zstd" "noatime"];
+        mountpoint = "/persist";
       };
-    };
 
-    disko.devices = {
-      disk.main = {
-        content = {
-          partitions = {
-            ESP = {
-              content = {
-                format = "vfat";
-                mountOptions = ["umask=0077"];
-                mountpoint = "/boot";
-                type = "filesystem";
-              };
-              size = "1G";
-              type = "EF00";
-            };
-
-            swap = {
-              content = {
-                discardPolicy = "both";
-                resumeDevice = true;
-                type = "swap";
-              };
-              size = config.features.preservation.swapSize;
-            };
-
-            root = {
-              content = {
-                extraArgs = ["-f"];
-                subvolumes = {
-                  "@log" = {
-                    mountOptions = ["compress=zstd" "noatime"];
-                    mountpoint = "/var/log";
-                  };
-                  "@nix" = {
-                    mountOptions = ["compress=zstd" "noatime"];
-                    mountpoint = "/nix";
-                  };
-                  "@persist" = {
-                    mountOptions = ["compress=zstd" "noatime"];
-                    mountpoint = "/persist";
-                  };
-                  "@root" = {
-                    mountOptions = ["compress=zstd" "noatime"];
-                    mountpoint = "/";
-                  };
-                };
-                type = "btrfs";
-              };
-              size = "100%";
-            };
-          };
-          type = "gpt";
-        };
-        device = config.features.preservation.device;
-        type = "disk";
-      };
-    };
-
-    fileSystems = {
-      "/persist".neededForBoot = true;
-      "/var/log".neededForBoot = true;
-    };
+    fileSystems."/persist".neededForBoot = true;
 
     preservation = {
       enable = true;
@@ -131,21 +73,9 @@ in {
     ];
   };
 
-  options.features.preservation = {
-    device = lib.mkOption {
-      description = "Disk device path (preferably /dev/disk/by-id/...) for the disko btrfs layout.";
-      type = lib.types.str;
-    };
-
-    enable = lib.mkOption {
-      default = false;
-      description = "Enable preservation (declarative btrfs impermanence with disko and preservation).";
-      type = lib.types.bool;
-    };
-
-    swapSize = lib.mkOption {
-      description = "Size of the swap partition.";
-      type = lib.types.str;
-    };
+  options.features.preservation.enable = lib.mkOption {
+    default = false;
+    description = "Enable preservation (btrfs root rollback and declarative state persistence).";
+    type = lib.types.bool;
   };
 }

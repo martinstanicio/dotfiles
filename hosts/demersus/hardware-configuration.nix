@@ -16,10 +16,13 @@
     kernelModules = ["kvm-intel"];
   };
 
-  features.preservation = {
-    device = "/dev/disk/by-id/nvme-SAMSUNG_MZVL4512HBLU-00BTW_S73DNU1W221886";
-    enable = true;
-    swapSize = "16G";
+  features = {
+    disko = {
+      device = "/dev/disk/by-id/nvme-SAMSUNG_MZVL4512HBLU-00BTW_S73DNU1W221886";
+      enable = true;
+      swapSize = "16G";
+    };
+    preservation.enable = true;
   };
 
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

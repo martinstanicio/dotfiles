@@ -4,17 +4,15 @@
   pkgs,
   ...
 }: let
+  configurationLimit = 10;
   email = "57376220+martinstanicio@users.noreply.github.com";
   initials = "ms";
   name = "Martin Stanicio";
   username = "martin";
 in {
   boot.loader = {
-    efi.canTouchEfiVariables = lib.mkDefault true;
-    systemd-boot = {
-      configurationLimit = lib.mkDefault 10;
-      enable = lib.mkDefault true;
-    };
+    grub.configurationLimit = lib.mkDefault configurationLimit;
+    systemd-boot.configurationLimit = lib.mkDefault configurationLimit;
   };
 
   console.useXkbConfig = true;

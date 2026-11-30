@@ -17,6 +17,7 @@ in {
     preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
       directories = [
         ".config/keepassxc"
+        ".local/state/keepassxc"
       ];
     });
   };

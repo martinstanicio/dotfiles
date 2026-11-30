@@ -22,6 +22,7 @@ in {
     noctalia.enable = true;
     plymouth.enable = true;
     vscode.enable = true;
+    zapfast.enable = true;
   };
 
   home-manager.sharedModules = [

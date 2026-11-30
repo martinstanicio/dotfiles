@@ -38,7 +38,7 @@
                 "Mod+E" = lib.mkIf config.features.luciole.enable "spawn luciole";
                 "Mod+T" = lib.mkIf config.features.kitty.enable "spawn kitty";
                 "Mod+X" = lib.mkIf config.features.keepassxc.enable "spawn keepassxc";
-                # "Mod+Z" = lib.mkIf config.features.zapzap.enable "spawn zapzap";
+                "Mod+Z" = lib.mkIf config.features.zapfast.enable "spawn zapfast";
 
                 "Alt+Tab" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg window-switcher";
                 "Mod+Alt+L" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg session lock";

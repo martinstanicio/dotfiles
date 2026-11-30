@@ -19,7 +19,10 @@
             settings = {
               appearance.prefer_no_csd = true;
 
-              general.xwayland = true;
+              general = {
+                show_cheatsheet = false;
+                xwayland = true;
+              };
 
               input = {
                 focus.follows_mouse = "sloppy";

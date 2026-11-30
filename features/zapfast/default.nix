@@ -23,8 +23,8 @@ in {
 
     preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
       directories = [
+        ".cache/zapfast"
         ".config/zapfast"
-        ".local/share/zapfast"
         ".local/state/zapfast"
       ];
     });

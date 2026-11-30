@@ -90,7 +90,7 @@ in {
 
   users = {
     defaultUserShell = pkgs.fish;
-    users.martin = {
+    users.${username} = {
       description = name;
       extraGroups = ["wheel"];
       initialPassword = username;

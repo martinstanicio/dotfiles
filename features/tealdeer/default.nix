@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: let
   normalUsers = builtins.attrNames (
@@ -11,7 +10,11 @@ in {
   config = lib.mkIf config.features.tealdeer.enable {
     home-manager.sharedModules = [
       {
-        home.packages = [pkgs.tealdeer];
+        programs.tealdeer = {
+          enable = true;
+          enableAutoUpdates = true;
+          settings.updates.auto_update = true;
+        };
       }
     ];
 

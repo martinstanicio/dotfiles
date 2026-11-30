@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }: let
   normalUsers = builtins.attrNames (
@@ -27,6 +28,10 @@ in {
       mountOptions = ["compress=zstd" "noatime"];
       mountpoint = "/persist";
     };
+
+    environment.systemPackages = with pkgs; [
+      mkpasswd
+    ];
 
     fileSystems."/persist".neededForBoot = true;
 
@@ -70,11 +75,26 @@ in {
     systemd.suppressedSystemUnits = [
       "systemd-machine-id-commit.service"
     ];
+
+    users.mutableUsers = false;
   };
 
-  options.features.preservation.enable = lib.mkOption {
-    default = false;
-    description = "Enable preservation (btrfs root rollback and declarative state persistence).";
-    type = lib.types.bool;
+  options = {
+    features.preservation.enable = lib.mkOption {
+      default = false;
+      description = "Enable preservation (btrfs root rollback and declarative state persistence).";
+      type = lib.types.bool;
+    };
+
+    users.users = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule (user: {
+          config = lib.mkIf (config.features.preservation.enable && user.config.isNormalUser) {
+            hashedPasswordFile = lib.mkDefault "/persist/passwords/${user.config.name}";
+            initialPassword = lib.mkForce null;
+          };
+        })
+      );
+    };
   };
 }

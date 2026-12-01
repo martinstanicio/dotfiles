@@ -23,6 +23,7 @@ in
     network.enable = true;
     noctalia.enable = true;
     plymouth.enable = true;
+    spotify.enable = true;
     vscode.enable = true;
     zapfast.enable = true;
   };

@@ -18,10 +18,7 @@
               glow
               ouch
             ];
-            settings.mgr = {
-              show_hidden = true;
-              sort_dir_first = true;
-            };
+            settings.mgr.sort_dir_first = true;
           };
         };
       };

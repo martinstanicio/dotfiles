@@ -1,11 +1,12 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      pkgs,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        pkgs,
+        ...
+      }:
       lib.mkIf osConfig.features.noctalia-shell-battery-power-management.enable {
         programs.noctalia = {
           extraPackages = with pkgs; [
@@ -13,30 +14,29 @@
             upower
           ];
           settings = {
-            bar.default.end = ["widget"];
+            bar.default.end = [ "widget" ];
             plugin_settings."piero-93/battery-power-management" = {
               battery_device = "BAT1";
               show_balanced_icon = true;
             };
-            plugins.enabled = ["piero-93/battery-power-management"];
+            plugins.enabled = [ "piero-93/battery-power-management" ];
             widget.widget.type = "piero-93/battery-power-management:widget";
           };
         };
       };
 
-    nixos.default = {
-      config,
-      lib,
-      pkgs,
-      ...
-    }: let
-      normalUsers = builtins.attrNames (
-        lib.filterAttrs (_: user: user.isNormalUser) config.users.users
-      );
-    in {
-      config =
-        lib.mkIf config.features.noctalia-shell-battery-power-management.enable
-        {
+    nixos.default =
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
+      let
+        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+      in
+      {
+        config = lib.mkIf config.features.noctalia-shell-battery-power-management.enable {
           services = {
             power-profiles-daemon.enable = true;
             udev.extraRules = ''
@@ -49,11 +49,11 @@
           users.groups.battery_ctl.members = normalUsers;
         };
 
-      options.features.noctalia-shell-battery-power-management.enable = lib.mkOption {
-        default = false;
-        description = "Enable the battery-power-management plugin for Noctalia Shell.";
-        type = lib.types.bool;
+        options.features.noctalia-shell-battery-power-management.enable = lib.mkOption {
+          default = false;
+          description = "Enable the battery-power-management plugin for Noctalia Shell.";
+          type = lib.types.bool;
+        };
       };
-    };
   };
 }

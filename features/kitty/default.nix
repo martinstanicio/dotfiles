@@ -1,10 +1,11 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
       lib.mkIf osConfig.features.kitty.enable {
         programs = {
           kitty = {
@@ -14,11 +15,11 @@
               enableFishIntegration = osConfig.features.fish.enable;
             };
           };
-          noctalia.settings.theme.templates.builtin_ids = ["kitty"];
+          noctalia.settings.theme.templates.builtin_ids = [ "kitty" ];
         };
       };
 
-    nixos.default = {lib, ...}: {
+    nixos.default = { lib, ... }: {
       options.features.kitty.enable = lib.mkOption {
         default = false;
         description = "Enable Kitty (GPU-accelerated terminal emulator).";

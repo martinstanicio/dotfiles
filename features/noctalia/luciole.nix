@@ -1,43 +1,52 @@
-{inputs, ...}: {
-  flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      ...
-    }: {
-      imports = [
-        inputs.luciole.homeModules.default
-      ];
+{ inputs, ... }: {
+  flake-file.inputs.luciole = {
+    inputs.nixpkgs.follows = "nixpkgs";
+    url = "github:noctalia-dev/luciole";
+  };
 
-      config = lib.mkIf osConfig.features.luciole.enable {
-        programs = {
-          luciole.enable = true;
-          noctalia.settings.theme.templates.builtin_ids = ["luciole"];
+  flake.modules = {
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
+      {
+        imports = [
+          inputs.luciole.homeModules.default
+        ];
+
+        config = lib.mkIf osConfig.features.luciole.enable {
+          programs = {
+            luciole.enable = true;
+            noctalia.settings.theme.templates.builtin_ids = [ "luciole" ];
+          };
         };
       };
-    };
 
-    nixos.default = {
-      config,
-      lib,
-      ...
-    }: {
-      imports = [
-        inputs.luciole.nixosModules.default
-      ];
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      {
+        imports = [
+          inputs.luciole.nixosModules.default
+        ];
 
-      config = lib.mkIf config.features.luciole.enable {
-        features.gnome-keyring.enable = lib.mkDefault true;
+        config = lib.mkIf config.features.luciole.enable {
+          features.gnome-keyring.enable = lib.mkDefault true;
 
-        programs.luciole.enable = true;
-        services.gvfs.enable = true;
+          programs.luciole.enable = true;
+          services.gvfs.enable = true;
+        };
+
+        options.features.luciole.enable = lib.mkOption {
+          default = false;
+          description = "Enable Luciole (native Wayland file manager).";
+          type = lib.types.bool;
+        };
       };
-
-      options.features.luciole.enable = lib.mkOption {
-        default = false;
-        description = "Enable Luciole (native Wayland file manager).";
-        type = lib.types.bool;
-      };
-    };
   };
 }

@@ -1,0 +1,64 @@
+inputs:
+inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+  { config, ... }:
+  let
+    inherit (inputs)
+      flake-file
+      flake-parts
+      home-manager
+      import-tree
+      nixpkgs
+      ;
+
+    hosts = builtins.attrNames (
+      nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
+    );
+
+    mkHost =
+      hostname:
+      nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          {
+            home-manager.sharedModules = [ config.flake.modules.homeManager.default ];
+            networking.hostName = hostname;
+          }
+          home-manager.nixosModules.home-manager
+          config.flake.modules.nixos.default
+          ./hosts/common.nix
+          ./hosts/${hostname}
+        ];
+      };
+  in
+  {
+    flake.nixosConfigurations = nixpkgs.lib.genAttrs hosts mkHost;
+
+    flake-file = {
+      formatter = pkgs: pkgs.nixfmt-rs;
+      inputs = {
+        flake-file.url = "github:denful/flake-file";
+        flake-parts = {
+          inputs.nixpkgs-lib.follows = "nixpkgs";
+          url = "github:hercules-ci/flake-parts";
+        };
+        home-manager = {
+          inputs.nixpkgs.follows = "nixpkgs";
+          url = "github:nix-community/home-manager";
+        };
+        import-tree.url = "github:denful/import-tree";
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+      };
+    };
+
+    imports = [
+      flake-file.flakeModules.default
+      flake-parts.flakeModules.modules
+      (import-tree ./features)
+    ];
+
+    systems = [
+      "aarch64-linux"
+      "x86_64-linux"
+    ];
+  }
+)

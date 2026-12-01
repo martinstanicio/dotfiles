@@ -1,10 +1,11 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
       lib.mkIf osConfig.features.git.enable {
         home.shellAliases = {
           ga = "git add";
@@ -41,11 +42,8 @@
               branch = true;
               showStash = true;
             };
-            url.${
-              if osConfig.features.ssh.enable
-              then "git@github.com:"
-              else "https://github.com/"
-            }.insteadOf = "gh:";
+            url.${if osConfig.features.ssh.enable then "git@github.com:" else "https://github.com/"}.insteadOf =
+              "gh:";
           };
           signing = lib.mkIf osConfig.features.ssh.enable {
             format = "ssh";
@@ -55,28 +53,30 @@
         };
       };
 
-    nixos.default = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf config.features.git.enable {
-        features.ssh.enable = lib.mkDefault true;
-      };
-
-      options.features.git = {
-        enable = lib.mkOption {
-          default = false;
-          description = "Enable Git version control configuration.";
-          type = lib.types.bool;
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      {
+        config = lib.mkIf config.features.git.enable {
+          features.ssh.enable = lib.mkDefault true;
         };
 
-        signingKey = lib.mkOption {
-          default = "~/.ssh/id_ed25519.pub";
-          description = "Path to the SSH public key used for signing Git commits.";
-          type = lib.types.str;
+        options.features.git = {
+          enable = lib.mkOption {
+            default = false;
+            description = "Enable Git version control configuration.";
+            type = lib.types.bool;
+          };
+
+          signingKey = lib.mkOption {
+            default = "~/.ssh/id_ed25519.pub";
+            description = "Path to the SSH public key used for signing Git commits.";
+            type = lib.types.str;
+          };
         };
       };
-    };
   };
 }

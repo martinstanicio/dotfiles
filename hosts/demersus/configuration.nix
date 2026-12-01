@@ -1,4 +1,5 @@
-{...}: let
+{ ... }:
+let
   clock-settings = {
     background = false;
   };
@@ -11,7 +12,8 @@
     show_unlock_hint = false;
     show_weather = false;
   };
-in {
+in
+{
   features = {
     antigravity.enable = true;
     brave-origin.enable = true;

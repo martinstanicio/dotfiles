@@ -1,14 +1,15 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      pkgs,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        pkgs,
+        ...
+      }:
       lib.mkIf osConfig.features.yazi.enable {
         programs = {
-          noctalia.settings.theme.templates.community_ids = ["yazi"];
+          noctalia.settings.theme.templates.community_ids = [ "yazi" ];
           yazi = {
             enable = true;
             enableBashIntegration = osConfig.features.bash.enable;
@@ -25,7 +26,7 @@
         };
       };
 
-    nixos.default = {lib, ...}: {
+    nixos.default = { lib, ... }: {
       options.features.yazi.enable = lib.mkOption {
         default = false;
         description = "Enable yazi (blazing fast terminal file manager written in Rust).";

@@ -1,10 +1,11 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
       lib.mkIf osConfig.features.eza.enable {
         programs.eza = {
           enable = true;
@@ -19,7 +20,7 @@
         };
       };
 
-    nixos.default = {lib, ...}: {
+    nixos.default = { lib, ... }: {
       options.features.eza.enable = lib.mkOption {
         default = false;
         description = "Enable eza (a modern replacement for ls).";

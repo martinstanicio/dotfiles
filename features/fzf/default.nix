@@ -1,10 +1,11 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
       lib.mkIf osConfig.features.fzf.enable {
         programs.fzf = {
           enable = true;
@@ -13,7 +14,7 @@
         };
       };
 
-    nixos.default = {lib, ...}: {
+    nixos.default = { lib, ... }: {
       options.features.fzf.enable = lib.mkOption {
         default = false;
         description = "Enable fzf (command-line fuzzy finder).";

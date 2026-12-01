@@ -1,37 +1,39 @@
-{...}: {
+{ ... }: {
   flake.modules = {
-    homeManager.default = {
-      lib,
-      osConfig,
-      ...
-    }:
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
       lib.mkIf osConfig.features.keepassxc.enable {
         programs.keepassxc.enable = true;
       };
 
-    nixos.default = {
-      config,
-      lib,
-      ...
-    }: let
-      normalUsers = builtins.attrNames (
-        lib.filterAttrs (_: user: user.isNormalUser) config.users.users
-      );
-    in {
-      config = lib.mkIf config.features.keepassxc.enable {
-        preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-          directories = [
-            ".config/keepassxc"
-            ".local/state/keepassxc"
-          ];
-        });
-      };
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      let
+        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+      in
+      {
+        config = lib.mkIf config.features.keepassxc.enable {
+          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+            directories = [
+              ".config/keepassxc"
+              ".local/state/keepassxc"
+            ];
+          });
+        };
 
-      options.features.keepassxc.enable = lib.mkOption {
-        default = false;
-        description = "Enable KeePassXC (cross-platform password manager).";
-        type = lib.types.bool;
+        options.features.keepassxc.enable = lib.mkOption {
+          default = false;
+          description = "Enable KeePassXC (cross-platform password manager).";
+          type = lib.types.bool;
+        };
       };
-    };
   };
 }

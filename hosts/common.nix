@@ -3,13 +3,15 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   configurationLimit = 10;
   email = "57376220+martinstanicio@users.noreply.github.com";
   initials = "ms";
   name = "Martin Stanicio";
   username = "martin";
-in {
+in
+{
   boot.loader = {
     grub.configurationLimit = lib.mkDefault configurationLimit;
     systemd-boot.configurationLimit = lib.mkDefault configurationLimit;
@@ -33,7 +35,7 @@ in {
 
   home-manager = {
     sharedModules = [
-      {home.stateVersion = lib.mkDefault config.system.stateVersion;}
+      { home.stateVersion = lib.mkDefault config.system.stateVersion; }
     ];
     useGlobalPkgs = lib.mkDefault true;
     useUserPackages = lib.mkDefault true;
@@ -45,11 +47,13 @@ in {
 
       programs.git.settings = {
         url.${
-          if config.features.ssh.enable
-          then "git@github.com:${username}/"
-          else "https://github.com/${username}/"
-        }.insteadOf = "${initials}:";
-        user = {inherit email name;};
+          if config.features.ssh.enable then
+            "git@github.com:${username}/"
+          else
+            "https://github.com/${username}/"
+        }.insteadOf =
+          "${initials}:";
+        user = { inherit email name; };
       };
     };
   };
@@ -74,7 +78,7 @@ in {
 
   services = {
     displayManager.noctalia-greeter = {
-      passwordless-sync-users = [username];
+      passwordless-sync-users = [ username ];
       settings.user.default = username;
     };
 
@@ -92,7 +96,7 @@ in {
     defaultUserShell = pkgs.fish;
     users.${username} = {
       description = name;
-      extraGroups = ["wheel"];
+      extraGroups = [ "wheel" ];
       initialPassword = username;
       isNormalUser = true;
     };

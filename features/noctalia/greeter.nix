@@ -16,7 +16,7 @@
         inputs.noctalia-greeter.nixosModules.default
       ];
 
-      config = lib.mkIf config.features.noctalia-greeter.enable {
+      config = lib.mkIf config.features.noctalia.greeter.enable {
         preservation.preserveAt."/persist".directories = [
           "/var/lib/noctalia-greeter"
         ];
@@ -36,7 +36,7 @@
         };
       };
 
-      options.features.noctalia-greeter.enable = lib.mkOption {
+      options.features.noctalia.greeter.enable = lib.mkOption {
         default = false;
         description = "Enable Noctalia Greeter (minimal login greeter for greetd).";
         type = lib.types.bool;

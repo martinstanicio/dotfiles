@@ -7,7 +7,7 @@
         pkgs,
         ...
       }:
-      lib.mkIf osConfig.features.noctalia-shell-color-picker.enable {
+      lib.mkIf osConfig.features.noctalia.shell.color-picker.enable {
         programs.noctalia = {
           extraPackages = with pkgs; [
             grim
@@ -19,7 +19,7 @@
       };
 
     nixos.default = { lib, ... }: {
-      options.features.noctalia-shell-color-picker.enable = lib.mkOption {
+      options.features.noctalia.shell.color-picker.enable = lib.mkOption {
         default = false;
         description = "Enable the color_picker plugin for Noctalia Shell.";
         type = lib.types.bool;

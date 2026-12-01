@@ -7,7 +7,7 @@
         pkgs,
         ...
       }:
-      lib.mkIf osConfig.features.noctalia-shell-battery-power-management.enable {
+      lib.mkIf osConfig.features.noctalia.shell.battery-power-management.enable {
         programs.noctalia = {
           extraPackages = with pkgs; [
             power-profiles-daemon
@@ -36,7 +36,7 @@
         normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
       in
       {
-        config = lib.mkIf config.features.noctalia-shell-battery-power-management.enable {
+        config = lib.mkIf config.features.noctalia.shell.battery-power-management.enable {
           services = {
             power-profiles-daemon.enable = true;
             udev.extraRules = ''
@@ -49,7 +49,7 @@
           users.groups.battery_ctl.members = normalUsers;
         };
 
-        options.features.noctalia-shell-battery-power-management.enable = lib.mkOption {
+        options.features.noctalia.shell.battery-power-management.enable = lib.mkOption {
           default = false;
           description = "Enable the battery-power-management plugin for Noctalia Shell.";
           type = lib.types.bool;

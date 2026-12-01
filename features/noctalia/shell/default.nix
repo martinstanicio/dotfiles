@@ -26,7 +26,7 @@
           inputs.noctalia.homeModules.default
         ];
 
-        config = lib.mkIf osConfig.features.noctalia-shell.enable {
+        config = lib.mkIf osConfig.features.noctalia.shell.enable {
           programs.noctalia = {
             enable = true;
             settings = {
@@ -183,11 +183,13 @@
           inputs.noctalia.nixosModules.default
         ];
 
-        config = lib.mkIf config.features.noctalia-shell.enable {
+        config = lib.mkIf config.features.noctalia.shell.enable {
           features = {
             ddcci.enable = lib.mkDefault true;
-            noctalia-shell-battery-power-management.enable = lib.mkDefault true;
-            noctalia-shell-color-picker.enable = lib.mkDefault true;
+            noctalia.shell = {
+              battery-power-management.enable = lib.mkDefault true;
+              color-picker.enable = lib.mkDefault true;
+            };
           };
 
           preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
@@ -204,7 +206,7 @@
           };
         };
 
-        options.features.noctalia-shell.enable = lib.mkOption {
+        options.features.noctalia.shell.enable = lib.mkOption {
           default = false;
           description = "Enable Noctalia Shell (lightweight Wayland shell and bar).";
           type = lib.types.bool;

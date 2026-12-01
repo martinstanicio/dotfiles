@@ -7,10 +7,10 @@
     }:
     {
       config = lib.mkIf config.features.noctalia.enable {
-        features = {
+        features.noctalia = {
+          greeter.enable = lib.mkDefault true;
           luciole.enable = lib.mkDefault true;
-          noctalia-greeter.enable = lib.mkDefault true;
-          noctalia-shell.enable = lib.mkDefault true;
+          shell.enable = lib.mkDefault true;
           umbriel.enable = lib.mkDefault true;
         };
       };

@@ -16,7 +16,7 @@
           inputs.luciole.homeModules.default
         ];
 
-        config = lib.mkIf osConfig.features.luciole.enable {
+        config = lib.mkIf osConfig.features.noctalia.luciole.enable {
           programs = {
             luciole.enable = true;
             noctalia.settings.theme.templates.builtin_ids = [ "luciole" ];
@@ -35,14 +35,13 @@
           inputs.luciole.nixosModules.default
         ];
 
-        config = lib.mkIf config.features.luciole.enable {
+        config = lib.mkIf config.features.noctalia.luciole.enable {
           features.gnome-keyring.enable = lib.mkDefault true;
-
           programs.luciole.enable = true;
           services.gvfs.enable = true;
         };
 
-        options.features.luciole.enable = lib.mkOption {
+        options.features.noctalia.luciole.enable = lib.mkOption {
           default = false;
           description = "Enable Luciole (native Wayland file manager).";
           type = lib.types.bool;

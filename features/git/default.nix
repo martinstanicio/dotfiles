@@ -1,13 +1,11 @@
-{
-  config,
-  lib,
-  ...
-}: {
-  config = lib.mkIf config.features.git.enable {
-    features.ssh.enable = lib.mkDefault true;
-
-    home-manager.sharedModules = [
-      {
+{...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      ...
+    }:
+      lib.mkIf osConfig.features.git.enable {
         home.shellAliases = {
           ga = "git add";
           gb = "git branch";
@@ -44,32 +42,41 @@
               showStash = true;
             };
             url.${
-              if config.features.ssh.enable
+              if osConfig.features.ssh.enable
               then "git@github.com:"
               else "https://github.com/"
             }.insteadOf = "gh:";
           };
-          signing = lib.mkIf config.features.ssh.enable {
+          signing = lib.mkIf osConfig.features.ssh.enable {
             format = "ssh";
-            key = config.features.git.signingKey;
+            key = osConfig.features.git.signingKey;
             signByDefault = true;
           };
         };
-      }
-    ];
-  };
+      };
 
-  options.features.git = {
-    enable = lib.mkOption {
-      default = false;
-      description = "Enable Git version control configuration.";
-      type = lib.types.bool;
-    };
+    nixos.default = {
+      config,
+      lib,
+      ...
+    }: {
+      config = lib.mkIf config.features.git.enable {
+        features.ssh.enable = lib.mkDefault true;
+      };
 
-    signingKey = lib.mkOption {
-      default = "~/.ssh/id_ed25519.pub";
-      description = "Path to the SSH public key used for signing Git commits.";
-      type = lib.types.str;
+      options.features.git = {
+        enable = lib.mkOption {
+          default = false;
+          description = "Enable Git version control configuration.";
+          type = lib.types.bool;
+        };
+
+        signingKey = lib.mkOption {
+          default = "~/.ssh/id_ed25519.pub";
+          description = "Path to the SSH public key used for signing Git commits.";
+          type = lib.types.str;
+        };
+      };
     };
   };
 }

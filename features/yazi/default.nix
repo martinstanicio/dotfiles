@@ -1,18 +1,18 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  config = lib.mkIf config.features.yazi.enable {
-    home-manager.sharedModules = [
-      {
+{...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      pkgs,
+      ...
+    }:
+      lib.mkIf osConfig.features.yazi.enable {
         programs = {
           noctalia.settings.theme.templates.community_ids = ["yazi"];
           yazi = {
             enable = true;
-            enableBashIntegration = config.features.bash.enable;
-            enableFishIntegration = config.features.fish.enable;
+            enableBashIntegration = osConfig.features.bash.enable;
+            enableFishIntegration = osConfig.features.fish.enable;
             extraPackages = with pkgs; [
               glow
               ouch
@@ -23,13 +23,14 @@
             };
           };
         };
-      }
-    ];
-  };
+      };
 
-  options.features.yazi.enable = lib.mkOption {
-    default = false;
-    description = "Enable yazi (blazing fast terminal file manager written in Rust).";
-    type = lib.types.bool;
+    nixos.default = {lib, ...}: {
+      options.features.yazi.enable = lib.mkOption {
+        default = false;
+        description = "Enable yazi (blazing fast terminal file manager written in Rust).";
+        type = lib.types.bool;
+      };
+    };
   };
 }

@@ -1,15 +1,15 @@
-{
-  config,
-  lib,
-  ...
-}: {
-  config = lib.mkIf config.features.eza.enable {
-    home-manager.sharedModules = [
-      {
+{...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      ...
+    }:
+      lib.mkIf osConfig.features.eza.enable {
         programs.eza = {
           enable = true;
-          enableBashIntegration = config.features.bash.enable;
-          enableFishIntegration = config.features.fish.enable;
+          enableBashIntegration = osConfig.features.bash.enable;
+          enableFishIntegration = osConfig.features.fish.enable;
           extraOptions = [
             "--classify"
             "--group-directories-first"
@@ -17,13 +17,14 @@
           ];
           git = true;
         };
-      }
-    ];
-  };
+      };
 
-  options.features.eza.enable = lib.mkOption {
-    default = false;
-    description = "Enable eza (a modern replacement for ls).";
-    type = lib.types.bool;
+    nixos.default = {lib, ...}: {
+      options.features.eza.enable = lib.mkOption {
+        default = false;
+        description = "Enable eza (a modern replacement for ls).";
+        type = lib.types.bool;
+      };
+    };
   };
 }

@@ -8,6 +8,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/disko";
     };
+    flake-parts = {
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
+    };
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager";
@@ -46,27 +50,42 @@
   };
 
   outputs = {
+    flake-parts,
     home-manager,
     import-tree,
     nixpkgs,
     ...
-  } @ inputs: let
-    hosts = builtins.attrNames (
-      nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
-    );
+  } @ inputs:
+    flake-parts.lib.mkFlake {inherit inputs;} ({config, ...}: let
+      hosts = builtins.attrNames (
+        nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
+      );
 
-    mkHost = hostname:
-      nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          {networking.hostName = hostname;}
-          home-manager.nixosModules.home-manager
-          (import-tree ./features)
-          ./hosts/common.nix
-          ./hosts/${hostname}
-        ];
-      };
-  in {
-    nixosConfigurations = nixpkgs.lib.genAttrs hosts mkHost;
-  };
+      mkHost = hostname:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {inherit inputs;};
+          modules = [
+            {
+              home-manager.sharedModules = [config.flake.modules.homeManager.default];
+              networking.hostName = hostname;
+            }
+            config.flake.modules.nixos.default
+            home-manager.nixosModules.home-manager
+            ./hosts/common.nix
+            ./hosts/${hostname}
+          ];
+        };
+    in {
+      flake.nixosConfigurations = nixpkgs.lib.genAttrs hosts mkHost;
+
+      imports = [
+        flake-parts.flakeModules.modules
+        (import-tree ./features)
+      ];
+
+      systems = [
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+    });
 }

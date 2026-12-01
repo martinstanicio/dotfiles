@@ -1,12 +1,12 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  config = lib.mkIf config.features.bat.enable {
-    home-manager.sharedModules = [
-      {
+{...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      pkgs,
+      ...
+    }:
+      lib.mkIf osConfig.features.bat.enable {
         home.shellAliases = {
           cat = "bat";
           diff = "batdiff";
@@ -25,13 +25,14 @@
           };
           noctalia.settings.theme.templates.community_ids = ["bat"];
         };
-      }
-    ];
-  };
+      };
 
-  options.features.bat.enable = lib.mkOption {
-    default = false;
-    description = "Enable bat (a cat clone with syntax highlighting and git integration).";
-    type = lib.types.bool;
+    nixos.default = {lib, ...}: {
+      options.features.bat.enable = lib.mkOption {
+        default = false;
+        description = "Enable bat (a cat clone with syntax highlighting and git integration).";
+        type = lib.types.bool;
+      };
+    };
   };
 }

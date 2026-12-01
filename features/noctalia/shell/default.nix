@@ -1,27 +1,15 @@
-{
-  config,
-  inputs,
-  lib,
-  ...
-}: let
-  normalUsers = builtins.attrNames (
-    lib.filterAttrs (_: user: user.isNormalUser) config.users.users
-  );
-in {
-  imports = [
-    inputs.noctalia.nixosModules.default
-    {home-manager.sharedModules = [inputs.noctalia.homeModules.default];}
-  ];
+{inputs, ...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      ...
+    }: {
+      imports = [
+        inputs.noctalia.homeModules.default
+      ];
 
-  config = lib.mkIf config.features.noctalia-shell.enable {
-    features = {
-      ddcci.enable = lib.mkDefault true;
-      noctalia-shell-battery-power-management.enable = lib.mkDefault true;
-      noctalia-shell-color-picker.enable = lib.mkDefault true;
-    };
-
-    home-manager.sharedModules = [
-      (hmArgs: {
+      config = lib.mkIf osConfig.features.noctalia-shell.enable {
         programs.noctalia = {
           enable = true;
           settings = {
@@ -57,7 +45,7 @@ in {
             };
             battery.warning_threshold = 30;
             brightness = {
-              enable_ddcutil = config.features.ddcci.enable;
+              enable_ddcutil = osConfig.features.ddcci.enable;
               minimum_brightness = 0.1;
               sync_all_monitors = true;
             };
@@ -125,7 +113,7 @@ in {
               mode = "dark";
               templates.enable_builtin_templates = true;
             };
-            wallpaper.directory = "${hmArgs.config.home.homeDirectory}/Pictures/Wallpapers";
+            wallpaper.directory = "~/Pictures/Wallpapers";
             weather.enabled = false;
             widget = {
               bluetooth.enabled = false;
@@ -161,26 +149,48 @@ in {
           };
           systemd.enable = true;
         };
-      })
-    ];
-
-    preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-      directories = [
-        ".local/share/noctalia"
-        ".local/state/noctalia"
-        "Pictures/Wallpapers"
-      ];
-    });
-
-    programs.noctalia = {
-      enable = true;
-      recommendedServices.enable = true;
+      };
     };
-  };
 
-  options.features.noctalia-shell.enable = lib.mkOption {
-    default = false;
-    description = "Enable Noctalia Shell (lightweight Wayland shell and bar).";
-    type = lib.types.bool;
+    nixos.default = {
+      config,
+      lib,
+      ...
+    }: let
+      normalUsers = builtins.attrNames (
+        lib.filterAttrs (_: user: user.isNormalUser) config.users.users
+      );
+    in {
+      imports = [
+        inputs.noctalia.nixosModules.default
+      ];
+
+      config = lib.mkIf config.features.noctalia-shell.enable {
+        features = {
+          ddcci.enable = lib.mkDefault true;
+          noctalia-shell-battery-power-management.enable = lib.mkDefault true;
+          noctalia-shell-color-picker.enable = lib.mkDefault true;
+        };
+
+        preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+          directories = [
+            ".local/share/noctalia"
+            ".local/state/noctalia"
+            "Pictures/Wallpapers"
+          ];
+        });
+
+        programs.noctalia = {
+          enable = true;
+          recommendedServices.enable = true;
+        };
+      };
+
+      options.features.noctalia-shell.enable = lib.mkOption {
+        default = false;
+        description = "Enable Noctalia Shell (lightweight Wayland shell and bar).";
+        type = lib.types.bool;
+      };
+    };
   };
 }

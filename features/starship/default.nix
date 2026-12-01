@@ -1,27 +1,28 @@
-{
-  config,
-  lib,
-  ...
-}: {
-  config = lib.mkIf config.features.starship.enable {
-    home-manager.sharedModules = [
-      {
+{...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      ...
+    }:
+      lib.mkIf osConfig.features.starship.enable {
         programs = {
           noctalia.settings.theme.templates.community_ids = ["starship"];
           starship = {
             enable = true;
-            enableBashIntegration = config.features.bash.enable;
-            enableFishIntegration = config.features.fish.enable;
-            presets = lib.mkIf (!config.features.fonts.enable) ["plain-text-symbols"];
+            enableBashIntegration = osConfig.features.bash.enable;
+            enableFishIntegration = osConfig.features.fish.enable;
+            presets = lib.mkIf (!osConfig.features.fonts.enable) ["plain-text-symbols"];
           };
         };
-      }
-    ];
-  };
+      };
 
-  options.features.starship.enable = lib.mkOption {
-    default = false;
-    description = "Enable Starship (cross-shell prompt).";
-    type = lib.types.bool;
+    nixos.default = {lib, ...}: {
+      options.features.starship.enable = lib.mkOption {
+        default = false;
+        description = "Enable Starship (cross-shell prompt).";
+        type = lib.types.bool;
+      };
+    };
   };
 }

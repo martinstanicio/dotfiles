@@ -1,34 +1,41 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: let
-  normalUsers = builtins.attrNames (
-    lib.filterAttrs (_: user: user.isNormalUser) config.users.users
-  );
-in {
-  config = lib.mkIf config.features.brave-origin.enable {
-    features.gnome-keyring.enable = lib.mkDefault true;
-
-    home-manager.sharedModules = [
-      {
+{...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      pkgs,
+      ...
+    }:
+      lib.mkIf osConfig.features.brave-origin.enable {
         home.packages = with pkgs; [
           brave-origin
         ];
-      }
-    ];
+      };
 
-    preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-      directories = [
-        ".config/BraveSoftware"
-      ];
-    });
-  };
+    nixos.default = {
+      config,
+      lib,
+      ...
+    }: let
+      normalUsers = builtins.attrNames (
+        lib.filterAttrs (_: user: user.isNormalUser) config.users.users
+      );
+    in {
+      config = lib.mkIf config.features.brave-origin.enable {
+        features.gnome-keyring.enable = lib.mkDefault true;
 
-  options.features.brave-origin.enable = lib.mkOption {
-    default = false;
-    description = "Enable Brave Origin web browser.";
-    type = lib.types.bool;
+        preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+          directories = [
+            ".config/BraveSoftware"
+          ];
+        });
+      };
+
+      options.features.brave-origin.enable = lib.mkOption {
+        default = false;
+        description = "Enable Brave Origin web browser.";
+        type = lib.types.bool;
+      };
+    };
   };
 }

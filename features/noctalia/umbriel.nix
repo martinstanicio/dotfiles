@@ -1,17 +1,15 @@
-{
-  config,
-  inputs,
-  lib,
-  ...
-}: {
-  imports = [
-    inputs.umbriel.nixosModules.default
-    {home-manager.sharedModules = [inputs.umbriel.homeModules.default];}
-  ];
+{inputs, ...}: {
+  flake.modules = {
+    homeManager.default = {
+      lib,
+      osConfig,
+      ...
+    }: {
+      imports = [
+        inputs.umbriel.homeModules.default
+      ];
 
-  config = lib.mkIf config.features.umbriel.enable {
-    home-manager.sharedModules = [
-      {
+      config = lib.mkIf osConfig.features.umbriel.enable {
         programs = {
           noctalia.settings.theme.templates.builtin_ids = ["umbriel"];
           umbriel = {
@@ -34,63 +32,63 @@
               };
 
               keybinds = {
-                "Mod+B" = lib.mkIf config.features.brave-origin.enable "spawn brave-origin";
-                "Mod+E" = lib.mkIf config.features.luciole.enable "spawn luciole";
-                "Mod+T" = lib.mkIf config.features.kitty.enable "spawn kitty";
-                "Mod+X" = lib.mkIf config.features.keepassxc.enable "spawn keepassxc";
-                "Mod+Z" = lib.mkIf config.features.zapfast.enable "spawn zapfast";
+                "Mod+B" = lib.mkIf osConfig.features.brave-origin.enable "spawn brave-origin";
+                "Mod+E" = lib.mkIf osConfig.features.luciole.enable "spawn luciole";
+                "Mod+T" = lib.mkIf osConfig.features.kitty.enable "spawn kitty";
+                "Mod+X" = lib.mkIf osConfig.features.keepassxc.enable "spawn keepassxc";
+                "Mod+Z" = lib.mkIf osConfig.features.zapfast.enable "spawn zapfast";
 
-                "Alt+Tab" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg window-switcher";
-                "Mod+Alt+L" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg session lock";
-                "Mod+C" = lib.mkIf (config.features.noctalia-shell.enable && config.features.noctalia-shell-color-picker.enable) "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
-                "Mod+Comma" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg settings-toggle";
-                "Mod+D" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center notifications";
-                "Mod+S" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center";
-                "Mod+Shift+C" = lib.mkIf (config.features.noctalia-shell.enable && config.features.noctalia-shell-color-picker.enable) "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
-                "Mod+Space" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle launcher";
-                "Mod+V" = lib.mkIf config.features.noctalia-shell.enable "spawn noctalia msg panel-toggle clipboard";
+                "Alt+Tab" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg window-switcher";
+                "Mod+Alt+L" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg session lock";
+                "Mod+C" = lib.mkIf (osConfig.features.noctalia-shell.enable && osConfig.features.noctalia-shell-color-picker.enable) "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
+                "Mod+Comma" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg settings-toggle";
+                "Mod+D" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center notifications";
+                "Mod+S" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg panel-toggle control-center";
+                "Mod+Shift+C" = lib.mkIf (osConfig.features.noctalia-shell.enable && osConfig.features.noctalia-shell-color-picker.enable) "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
+                "Mod+Space" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg panel-toggle launcher";
+                "Mod+V" = lib.mkIf osConfig.features.noctalia-shell.enable "spawn noctalia msg panel-toggle clipboard";
 
-                "XF86AudioLowerVolume" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioLowerVolume" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg volume-down";
                   allow_when_locked = true;
                 };
-                "XF86AudioMicMute" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioMicMute" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg mic-mute";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86AudioMute" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioMute" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg volume-mute";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86AudioNext" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioNext" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media next";
                   allow_when_locked = true;
                 };
-                "XF86AudioPlay" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioPlay" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media toggle";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86AudioPrev" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioPrev" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media previous";
                   allow_when_locked = true;
                 };
-                "XF86AudioRaiseVolume" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioRaiseVolume" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg volume-up";
                   allow_when_locked = true;
                 };
-                "XF86AudioStop" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86AudioStop" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg media stop";
                   allow_when_locked = true;
                   repeat = false;
                 };
-                "XF86MonBrightnessDown" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86MonBrightnessDown" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg brightness-down";
                   allow_when_locked = true;
                 };
-                "XF86MonBrightnessUp" = lib.mkIf config.features.noctalia-shell.enable {
+                "XF86MonBrightnessUp" = lib.mkIf osConfig.features.noctalia-shell.enable {
                   action = "spawn noctalia msg brightness-up";
                   allow_when_locked = true;
                 };
@@ -253,7 +251,7 @@
               };
 
               window_rule = [
-                # (lib.mkIf config.features.spotify.enable {
+                # (lib.mkIf osConfig.features.spotify.enable {
                 #   default_maximize = true;
                 #   match.app_id = "^[Ss]potify$";
                 # })
@@ -261,15 +259,27 @@
             };
           };
         };
-      }
-    ];
+      };
+    };
 
-    programs.umbriel.enable = true;
-  };
+    nixos.default = {
+      config,
+      lib,
+      ...
+    }: {
+      imports = [
+        inputs.umbriel.nixosModules.default
+      ];
 
-  options.features.umbriel.enable = lib.mkOption {
-    default = false;
-    description = "Enable Umbriel (Wayland compositor built on wlroots).";
-    type = lib.types.bool;
+      config = lib.mkIf config.features.umbriel.enable {
+        programs.umbriel.enable = true;
+      };
+
+      options.features.umbriel.enable = lib.mkOption {
+        default = false;
+        description = "Enable Umbriel (Wayland compositor built on wlroots).";
+        type = lib.types.bool;
+      };
+    };
   };
 }

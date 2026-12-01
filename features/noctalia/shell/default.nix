@@ -66,14 +66,7 @@
                 minimum_brightness = 0.1;
                 sync_all_monitors = true;
               };
-              calendar = {
-                account.personal_google = {
-                  credential_source = "secret-service";
-                  type = "google";
-                };
-                enabled = true;
-                reminders.enabled = false;
-              };
+              calendar.reminders.enabled = false;
               control_center = {
                 calendar.show_events_card = true;
                 shortcuts = [

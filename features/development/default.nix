@@ -7,7 +7,10 @@
     }:
     {
       config = lib.mkIf config.features.development.enable {
-        features.development.tex.enable = lib.mkDefault true;
+        features.development = {
+          nix.enable = lib.mkDefault true;
+          tex.enable = lib.mkDefault true;
+        };
       };
 
       options.features.development.enable = lib.mkOption {

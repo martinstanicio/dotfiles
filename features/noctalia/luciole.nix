@@ -24,6 +24,22 @@
                 always_show_tab_bar = false;
                 drop_action = "move";
                 keybinds = {
+                  move_down = [
+                    "Down"
+                    "Alt+J"
+                  ];
+                  move_left = [
+                    "Left"
+                    "Alt+H"
+                  ];
+                  move_right = [
+                    "Right"
+                    "Alt+L"
+                  ];
+                  move_up = [
+                    "Up"
+                    "Alt+K"
+                  ];
                   toggle_preview = [
                     "F8"
                     "Ctrl+Alt+B"

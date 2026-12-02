@@ -7,6 +7,8 @@
         ...
       }:
       lib.mkIf osConfig.features.zoxide.enable {
+        home.shellAliases.cd = "z";
+
         programs.zoxide = {
           enable = true;
           enableBashIntegration = osConfig.features.bash.enable;

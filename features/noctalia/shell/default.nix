@@ -85,7 +85,10 @@
                 fingerprint = false;
                 transition = [ ];
               };
-              notification.history_retention_hours = 1;
+              notification = {
+                group_by_app = false;
+                history_retention_hours = 1;
+              };
               osd.kinds.media = false;
               plugins.source = [
                 {

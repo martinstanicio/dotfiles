@@ -7,7 +7,15 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.keepassxc.enable {
-        programs.keepassxc.enable = true;
+        programs = {
+          keepassxc.enable = true;
+          umbriel.settings.window_rule = [
+            {
+              block_capture = true;
+              match.app_id = "^org\\.keepassxc\\.KeePassXC$";
+            }
+          ];
+        };
       };
 
     nixos.default =

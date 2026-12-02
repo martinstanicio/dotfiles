@@ -20,6 +20,7 @@ in
   console.useXkbConfig = true;
 
   features = {
+    atuin.enable = lib.mkDefault true;
     bash.enable = lib.mkDefault true;
     bat.enable = lib.mkDefault true;
     comma.enable = lib.mkDefault true;

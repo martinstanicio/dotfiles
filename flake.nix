@@ -47,6 +47,10 @@
       url = "github:noctalia-dev/official-plugins";
       flake = false;
     };
+    nub = {
+      url = "github:nubjs/nub";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     preservation.url = "github:nix-community/preservation";
     umbriel = {
       url = "github:noctalia-dev/umbriel";

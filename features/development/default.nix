@@ -10,6 +10,7 @@
         features.development = {
           cpp.enable = lib.mkDefault true;
           nix.enable = lib.mkDefault true;
+          nub.enable = lib.mkDefault true;
           tex.enable = lib.mkDefault true;
           uv.enable = lib.mkDefault true;
         };

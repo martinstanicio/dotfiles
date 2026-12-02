@@ -257,6 +257,26 @@
         "type": "github"
       }
     },
+    "nub": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796179119,
+        "narHash": "sha256-UQHB1p2M8wLrIk4Tn4g4WTINlgBfgR8qsX/J02BlMDs=",
+        "owner": "nubjs",
+        "repo": "nub",
+        "rev": "3a59d166f0c2adb8e2270977220a8e10027530ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nubjs",
+        "repo": "nub",
+        "type": "github"
+      }
+    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -287,6 +307,7 @@
         "noctalia-community-plugins": "noctalia-community-plugins",
         "noctalia-greeter": "noctalia-greeter",
         "noctalia-official-plugins": "noctalia-official-plugins",
+        "nub": "nub",
         "preservation": "preservation",
         "umbriel": "umbriel"
       }

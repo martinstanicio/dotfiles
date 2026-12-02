@@ -7,16 +7,19 @@
         ...
       }:
       lib.mkIf osConfig.features.eza.enable {
-        programs.eza = {
-          enable = true;
-          enableBashIntegration = osConfig.features.bash.enable;
-          enableFishIntegration = osConfig.features.fish.enable;
-          extraOptions = [
-            "--classify"
-            "--group-directories-first"
-            "--no-quotes"
-          ];
-          git = true;
+        programs = {
+          eza = {
+            enable = true;
+            enableBashIntegration = osConfig.features.bash.enable;
+            enableFishIntegration = osConfig.features.fish.enable;
+            extraOptions = [
+              "--classify"
+              "--group-directories-first"
+              "--no-quotes"
+            ];
+            git = true;
+          };
+          noctalia.settings.theme.templates.builtin_ids = [ "eza" ];
         };
       };
 

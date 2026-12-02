@@ -18,7 +18,12 @@ _: {
 
       config = lib.mkIf config.features.noctalia.greeter.enable {
         preservation.preserveAt."/persist".directories = [
-          "/var/lib/noctalia-greeter"
+          {
+            directory = "/var/lib/noctalia-greeter";
+            group = "greeter";
+            mode = "0750";
+            user = "greeter";
+          }
         ];
 
         security.pam.services.greetd.enableGnomeKeyring = config.features.gnome-keyring.enable;

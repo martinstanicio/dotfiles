@@ -18,7 +18,36 @@
 
         config = lib.mkIf osConfig.features.noctalia.luciole.enable {
           programs = {
-            luciole.enable = true;
+            luciole = {
+              enable = true;
+              settings.browser = {
+                always_show_tab_bar = false;
+                drop_action = "move";
+                keybinds = {
+                  toggle_preview = [
+                    "F8"
+                    "Ctrl+Alt+B"
+                  ];
+                  toggle_sidebar = [
+                    "F9"
+                    "Ctrl+B"
+                  ];
+                };
+                operations_button = "busy";
+                remember_recent = false;
+                selection_gutters = false;
+                show_close_buttons = false;
+                show_new_folder_button = false;
+                show_parent_button = false;
+                show_preview = true;
+                show_recent = false;
+                show_sidebar_button = false;
+                show_type_column = false;
+                show_view_switch = false;
+                single_click_location_edit = true;
+                typing_mode = "typeahead";
+              };
+            };
             noctalia.settings.theme.templates.builtin_ids = [ "luciole" ];
           };
         };

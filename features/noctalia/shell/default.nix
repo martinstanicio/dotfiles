@@ -114,6 +114,7 @@
                   show_app_origin_indicator = false;
                   track_usage = false;
                 };
+                polkit_agent = true;
                 telemetry_enabled = false;
                 window_switcher = {
                   current_workspace_only = true;

@@ -1,4 +1,4 @@
-{ ... }: {
+_: {
   flake.modules = {
     homeManager.default =
       {
@@ -11,6 +11,7 @@
         home.packages = with pkgs; [
           nixd
           nixfmt-rs
+          statix
         ];
       };
 

@@ -1,4 +1,4 @@
-{ ... }:
+_:
 let
   clock-settings = {
     background = false;

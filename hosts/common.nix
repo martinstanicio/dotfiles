@@ -43,7 +43,7 @@ in
     users.${username} = {
       home = {
         homeDirectory = "/home/${username}";
-        username = username;
+        inherit username;
       };
 
       programs.git.settings = {

@@ -1,4 +1,4 @@
-{ ... }: {
+_: {
   flake-file.inputs.noctalia-greeter = {
     inputs.nixpkgs.follows = "nixpkgs";
     url = "github:noctalia-dev/noctalia-greeter";

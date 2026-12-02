@@ -76,6 +76,10 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
+  security.sudo.extraConfig = ''
+    Defaults lecture = never
+  '';
+
   services = {
     displayManager.noctalia-greeter = {
       passwordless-sync-users = [ username ];

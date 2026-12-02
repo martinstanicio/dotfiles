@@ -24,8 +24,20 @@
         lib,
         ...
       }:
+      let
+        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+      in
       {
         config = lib.mkIf config.features.development.nub.enable {
+          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+            directories = [
+              ".cache/nub"
+              ".config/nub"
+              ".local/bin"
+              ".local/share/nub"
+            ];
+          });
+
           programs.nix-ld.enable = true;
         };
 

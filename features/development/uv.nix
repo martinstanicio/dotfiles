@@ -19,8 +19,20 @@
         lib,
         ...
       }:
+      let
+        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+      in
       {
         config = lib.mkIf config.features.development.uv.enable {
+          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+            directories = [
+              ".cache/uv"
+              ".config/uv"
+              ".local/bin"
+              ".local/share/uv"
+            ];
+          });
+
           programs.nix-ld.enable = true;
         };
 

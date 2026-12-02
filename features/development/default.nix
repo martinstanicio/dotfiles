@@ -10,6 +10,7 @@
         features.development = {
           nix.enable = lib.mkDefault true;
           tex.enable = lib.mkDefault true;
+          uv.enable = lib.mkDefault true;
         };
       };
 

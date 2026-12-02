@@ -17,7 +17,7 @@
               "--group-directories-first"
               "--no-quotes"
             ];
-            git = true;
+            git = osConfig.features.git.enable;
           };
           noctalia.settings.theme.templates.builtin_ids = [ "eza" ];
         };

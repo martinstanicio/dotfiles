@@ -82,6 +82,8 @@ in
   '';
 
   services = {
+    avahi.enable = false;
+
     displayManager.noctalia-greeter = {
       passwordless-sync-users = [ username ];
       settings.user.default = username;

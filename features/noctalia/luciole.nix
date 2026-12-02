@@ -38,7 +38,15 @@
         config = lib.mkIf config.features.noctalia.luciole.enable {
           features.gnome-keyring.enable = lib.mkDefault true;
           programs.luciole.enable = true;
-          services.gvfs.enable = true;
+          security.polkit.enable = lib.mkDefault true;
+          services = {
+            avahi = {
+              enable = lib.mkDefault true;
+              nssmdns4 = lib.mkDefault true;
+            };
+            gvfs.enable = lib.mkDefault true;
+            udisks2.enable = lib.mkDefault true;
+          };
           xdg.portal = {
             config = lib.mkIf (!config.features.noctalia.umbriel.enable) {
               common."org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];

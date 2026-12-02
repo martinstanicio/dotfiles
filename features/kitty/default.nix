@@ -11,6 +11,7 @@
           kitty = {
             enable = true;
             enableGitIntegration = osConfig.features.git.enable;
+            settings.window_padding_width = 10;
             shellIntegration = {
               enableBashIntegration = osConfig.features.bash.enable;
               enableFishIntegration = osConfig.features.fish.enable;

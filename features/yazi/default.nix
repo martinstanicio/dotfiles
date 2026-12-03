@@ -25,16 +25,38 @@ _: {
               }
             ];
             plugins = {
-              inherit (pkgs.yaziPlugins) ouch;
+              git = lib.mkIf osConfig.features.git.enable {
+                package = pkgs.yaziPlugins.git;
+                setup = true;
+              };
+              ouch = pkgs.yaziPlugins.ouch;
+              starship = lib.mkIf osConfig.features.starship.enable {
+                package = pkgs.yaziPlugins.starship;
+                setup = true;
+              };
             };
             settings = {
               mgr.sort_dir_first = true;
-              plugin.prepend_previewers = [
-                {
-                  mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
-                  run = "ouch";
-                }
-              ];
+              plugin = {
+                prepend_fetchers = lib.mkIf osConfig.features.git.enable [
+                  {
+                    group = "git";
+                    run = "git";
+                    url = "*";
+                  }
+                  {
+                    group = "git";
+                    run = "git";
+                    url = "*/";
+                  }
+                ];
+                prepend_previewers = [
+                  {
+                    mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
+                    run = "ouch";
+                  }
+                ];
+              };
             };
           };
         };

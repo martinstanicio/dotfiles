@@ -11,6 +11,7 @@ _: {
           kitty = {
             enable = true;
             enableGitIntegration = osConfig.features.git.enable;
+            extraConfig = lib.mkIf osConfig.features.noctalia.shell.enable "include themes/noctalia.conf";
             settings.window_padding_width = 10;
             shellIntegration = {
               enableBashIntegration = osConfig.features.bash.enable;

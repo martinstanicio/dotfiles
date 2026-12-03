@@ -18,7 +18,29 @@ _: {
               glow
               ouch
             ];
-            settings.mgr.sort_dir_first = true;
+            keymap.mgr.prepend_keymap = [
+              {
+                desc = "Compress with ouch";
+                on = [ "C" ];
+                run = "plugin ouch";
+              }
+            ];
+            plugins = {
+              inherit (pkgs.yaziPlugins) glow ouch;
+            };
+            settings = {
+              mgr.sort_dir_first = true;
+              plugin.prepend_previewers = [
+                {
+                  run = "glow";
+                  url = "*.md";
+                }
+                {
+                  mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
+                  run = "ouch";
+                }
+              ];
+            };
           };
         };
       };

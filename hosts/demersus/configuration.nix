@@ -18,6 +18,7 @@ in
     antigravity.enable = true;
     brave-origin.enable = true;
     development.enable = true;
+    docker.enable = true;
     fonts.enable = true;
     keepassxc.enable = true;
     kitty.enable = true;

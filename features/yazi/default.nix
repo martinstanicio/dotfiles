@@ -15,7 +15,6 @@ _: {
             enableBashIntegration = osConfig.features.bash.enable;
             enableFishIntegration = osConfig.features.fish.enable;
             extraPackages = with pkgs; [
-              glow
               ouch
             ];
             keymap.mgr.prepend_keymap = [
@@ -26,15 +25,11 @@ _: {
               }
             ];
             plugins = {
-              inherit (pkgs.yaziPlugins) glow ouch;
+              inherit (pkgs.yaziPlugins) ouch;
             };
             settings = {
               mgr.sort_dir_first = true;
               plugin.prepend_previewers = [
-                {
-                  run = "glow";
-                  url = "*.md";
-                }
                 {
                   mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
                   run = "ouch";

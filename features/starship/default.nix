@@ -13,7 +13,6 @@ _: {
             enable = true;
             enableBashIntegration = osConfig.features.bash.enable;
             enableFishIntegration = osConfig.features.fish.enable;
-            presets = lib.mkIf (!osConfig.features.fonts.enable) [ "plain-text-symbols" ];
           };
         };
       };

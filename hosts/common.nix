@@ -70,10 +70,18 @@ in
     };
   };
 
-  nix.settings.experimental-features = [
+  nix = {
+    gc = {
+      automatic = lib.mkDefault true;
+      dates = lib.mkDefault "weekly";
+      options = lib.mkDefault "--delete-older-than 14d";
+    };
+
+    settings.experimental-features = [
     "flakes"
     "nix-command"
   ];
+  };
 
   nixpkgs.config.allowUnfree = true;
 

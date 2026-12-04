@@ -23,6 +23,7 @@ in
     gaming.enable = true;
     keepassxc.enable = true;
     kitty.enable = true;
+    localsend.enable = true;
     network.enable = true;
     noctalia.enable = true;
     onlyoffice.enable = true;

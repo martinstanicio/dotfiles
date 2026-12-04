@@ -34,6 +34,8 @@ in
     zoxide.enable = lib.mkDefault true;
   };
 
+  hardware.bluetooth.powerOnBoot = lib.mkDefault false;
+
   home-manager = {
     sharedModules = [
       { home.stateVersion = lib.mkDefault config.system.stateVersion; }

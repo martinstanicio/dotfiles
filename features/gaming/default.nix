@@ -7,7 +7,10 @@ _: {
     }:
     {
       config = lib.mkIf config.features.gaming.enable {
-        features.gaming.steam.enable = lib.mkDefault true;
+        features.gaming = {
+          heroic.enable = lib.mkDefault true;
+          steam.enable = lib.mkDefault true;
+        };
       };
 
       options.features.gaming.enable = lib.mkOption {

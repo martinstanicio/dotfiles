@@ -77,10 +77,15 @@ in
       options = lib.mkDefault "--delete-older-than 14d";
     };
 
+    optimise = {
+      automatic = lib.mkDefault true;
+      dates = lib.mkDefault "weekly";
+    };
+
     settings.experimental-features = [
-    "flakes"
-    "nix-command"
-  ];
+      "flakes"
+      "nix-command"
+    ];
   };
 
   nixpkgs.config.allowUnfree = true;

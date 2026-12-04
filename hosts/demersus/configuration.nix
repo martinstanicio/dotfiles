@@ -27,6 +27,7 @@ in
     plymouth.enable = true;
     rustdesk.enable = true;
     spotify.enable = true;
+    vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;
   };

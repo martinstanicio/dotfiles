@@ -1,0 +1,213 @@
+{ inputs, ... }: {
+  flake-file.inputs = {
+    noctalia = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia";
+    };
+    noctalia-community-plugins = {
+      flake = false;
+      url = "github:noctalia-dev/community-plugins";
+    };
+    noctalia-official-plugins = {
+      flake = false;
+      url = "github:noctalia-dev/official-plugins";
+    };
+  };
+
+  flake.modules = {
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        ...
+      }:
+      {
+        imports = [
+          inputs.noctalia.homeModules.default
+        ];
+
+        config = lib.mkIf osConfig.features.noctalia.shell.enable {
+          programs.noctalia = {
+            enable = true;
+            settings = {
+              audio.enable_sounds = true;
+              backdrop.enabled = true;
+              bar.default = {
+                center = [
+                  "media"
+                  "volume"
+                ];
+                end = lib.mkMerge [
+                  (lib.mkBefore [
+                    "tray"
+                    "notifications"
+                    "network"
+                  ])
+                  (lib.mkAfter [
+                    "clock"
+                    "date"
+                  ])
+                ];
+                margin_ends = 0;
+                padding = 12;
+                radius = 0;
+                shadow = false;
+                start = [
+                  "session"
+                  "control-center"
+                  "launcher"
+                  "workspaces"
+                ];
+                widget_spacing = 12;
+              };
+              battery.warning_threshold = 30;
+              brightness = {
+                enable_ddcutil = osConfig.features.ddcci.enable;
+                minimum_brightness = 0.1;
+                sync_all_monitors = true;
+              };
+              calendar.reminders.enabled = false;
+              control_center = {
+                calendar.show_events_card = true;
+                shortcuts = [
+                  { type = "wifi"; }
+                  { type = "bluetooth"; }
+                  { type = "notification"; }
+                  { type = "clipboard"; }
+                ];
+              };
+              desktop_widgets.enabled = false;
+              hooks = {
+                battery_discharging = "powerprofilesctl set power-saver";
+                battery_plugged = "powerprofilesctl set balanced";
+              };
+              lockscreen = {
+                fingerprint = false;
+                transition = [ ];
+              };
+              notification = {
+                group_by_app = false;
+                history_retention_hours = 1;
+              };
+              osd.kinds.media = false;
+              plugins.source = [
+                {
+                  enabled = true;
+                  kind = "path";
+                  location = "${inputs.noctalia-official-plugins}";
+                  name = "official";
+                }
+                {
+                  enabled = true;
+                  kind = "path";
+                  location = "${inputs.noctalia-community-plugins}";
+                  name = "community";
+                }
+              ];
+              shell = {
+                greeter_sync.auto_sync = true;
+                launcher = {
+                  categories = false;
+                  compact = true;
+                  layout = "simple";
+                  providers.session.global = true;
+                  show_app_origin_indicator = false;
+                  track_usage = false;
+                };
+                polkit_agent = true;
+                telemetry_enabled = false;
+                window_switcher = {
+                  current_workspace_only = true;
+                  mru = true;
+                  show_count = false;
+                  style = "compact";
+                };
+              };
+              theme = {
+                mode = "dark";
+                templates.enable_builtin_templates = true;
+              };
+              wallpaper.directory = "~/Pictures/Wallpapers";
+              weather.enabled = false;
+              widget = {
+                bluetooth.enabled = false;
+                brightness.enabled = false;
+                clipboard.enabled = false;
+                clock.tooltip_format = "{:%H:%M:%S UTC%z}";
+                date = {
+                  format = "{:%d/%m/%y}";
+                  tooltip_format = "{:%A %d, %B %Y}";
+                };
+                media = {
+                  actions = {
+                    scroll_left = "media previous";
+                    scroll_right = "media next";
+                  };
+                  artist_first = true;
+                  hide_album_art = true;
+                  hide_when_no_media = true;
+                  max_length = 800;
+                  min_length = 0;
+                  title_scroll = "on_hover";
+                };
+                network.show_label = false;
+                volume.actions = {
+                  scroll_down = "volume-up";
+                  scroll_left = "mic-volume-up";
+                  scroll_right = "mic-volume-down";
+                  scroll_up = "volume-down";
+                };
+                wallpaper.enabled = false;
+                workspaces.hide_when_empty = true;
+              };
+            };
+            systemd.enable = true;
+          };
+        };
+      };
+
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      let
+        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+      in
+      {
+        imports = [
+          inputs.noctalia.nixosModules.default
+        ];
+
+        config = lib.mkIf config.features.noctalia.shell.enable {
+          features = {
+            ddcci.enable = lib.mkDefault true;
+            noctalia.shell = {
+              battery-power-management.enable = lib.mkDefault true;
+              color-picker.enable = lib.mkDefault true;
+            };
+          };
+
+          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+            directories = [
+              ".local/share/noctalia"
+              ".local/state/noctalia"
+              "Pictures/Wallpapers"
+            ];
+          });
+
+          programs.noctalia = {
+            enable = true;
+            recommendedServices.enable = true;
+          };
+        };
+
+        options.features.noctalia.shell.enable = lib.mkOption {
+          default = false;
+          description = "Enable Noctalia Shell (lightweight Wayland shell and bar).";
+          type = lib.types.bool;
+        };
+      };
+  };
+}

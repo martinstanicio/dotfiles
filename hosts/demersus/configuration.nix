@@ -24,6 +24,7 @@ in
     kitty.enable = true;
     network.enable = true;
     noctalia.enable = true;
+    onlyoffice.enable = true;
     plymouth.enable = true;
     rustdesk.enable = true;
     spotify.enable = true;

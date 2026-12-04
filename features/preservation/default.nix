@@ -68,7 +68,10 @@ _: {
             ];
 
             users = lib.genAttrs normalUsers (_: {
-              commonMountOptions = [ "x-gvfs-hide" ];
+              commonMountOptions = [
+                "x-gvfs-hide"
+                "x-gvfs-trash"
+              ];
               directories = [
                 ".local/state/nix"
                 ".local/state/wireplumber"

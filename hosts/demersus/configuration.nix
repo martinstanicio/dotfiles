@@ -20,6 +20,7 @@ in
     development.enable = true;
     docker.enable = true;
     fonts.enable = true;
+    gaming.enable = true;
     keepassxc.enable = true;
     kitty.enable = true;
     network.enable = true;

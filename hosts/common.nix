@@ -123,4 +123,6 @@ in
       isNormalUser = true;
     };
   };
+
+  wsl.defaultUser = lib.mkDefault username;
 }

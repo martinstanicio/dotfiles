@@ -1,7 +1,7 @@
 { inputs, ... }: {
   flake-file.inputs.freesmlauncher = {
     inputs.nixpkgs.follows = "nixpkgs";
-    url = "github:FreesmTeam/FreesmLauncher";
+    url = "github:freesmteam/freesmlauncher";
   };
 
   flake.modules = {

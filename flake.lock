@@ -105,14 +105,14 @@
       "locked": {
         "lastModified": 1795097048,
         "narHash": "sha256-jnNqgOB4BLDQF7B4bsbkO34BISIhUHg9t7z/5+nh6Tw=",
-        "owner": "FreesmTeam",
-        "repo": "FreesmLauncher",
+        "owner": "freesmteam",
+        "repo": "freesmlauncher",
         "rev": "dedc3969b2ba726b5fbab3c7e57d84e1d13bd965",
         "type": "github"
       },
       "original": {
-        "owner": "FreesmTeam",
-        "repo": "FreesmLauncher",
+        "owner": "freesmteam",
+        "repo": "freesmlauncher",
         "type": "github"
       }
     },

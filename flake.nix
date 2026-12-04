@@ -18,7 +18,7 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     freesmlauncher = {
-      url = "github:FreesmTeam/FreesmLauncher";
+      url = "github:freesmteam/freesmlauncher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {

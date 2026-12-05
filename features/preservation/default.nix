@@ -79,6 +79,7 @@ _: {
                 "Downloads"
                 "Pictures"
                 "Projects"
+                "Videos"
               ];
             });
           };

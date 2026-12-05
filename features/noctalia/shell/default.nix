@@ -193,6 +193,7 @@
               battery-power-management.enable = lib.mkDefault false;
               battery-threshold.enable = lib.mkDefault true;
               color-picker.enable = lib.mkDefault true;
+              screen-recorder.enable = lib.mkDefault true;
             };
           };
 

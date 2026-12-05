@@ -115,6 +115,10 @@
                   track_usage = false;
                 };
                 polkit_agent = true;
+                screenshot = {
+                  annotate = true;
+                  directory = "~/Pictures/Screenshots";
+                };
                 telemetry_enabled = false;
                 window_switcher = {
                   current_workspace_only = true;
@@ -193,6 +197,7 @@
             directories = [
               ".local/share/noctalia"
               ".local/state/noctalia"
+              "Pictures/Screenshots"
               "Pictures/Wallpapers"
             ];
           });

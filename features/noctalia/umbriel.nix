@@ -49,7 +49,11 @@
                   ) "spawn kitty yazi";
                   "Mod+Z" = lib.mkIf osConfig.features.zapfast.enable "spawn zapfast";
 
+                  "Alt+Print" =
+                    lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg screenshot-window";
                   "Alt+Tab" = lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg window-switcher";
+                  "Ctrl+Print" =
+                    lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg screenshot-fullscreen";
                   "Mod+Alt+L" = lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg session lock";
                   "Mod+C" = lib.mkIf (
                     osConfig.features.noctalia.shell.enable && osConfig.features.noctalia.shell.color-picker.enable
@@ -66,6 +70,7 @@
                     lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg panel-toggle launcher";
                   "Mod+V" =
                     lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg panel-toggle clipboard";
+                  "Print" = lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg screenshot-region";
 
                   "XF86AudioLowerVolume" = lib.mkIf osConfig.features.noctalia.shell.enable {
                     action = "spawn noctalia msg volume-down";

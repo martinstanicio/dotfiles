@@ -13,6 +13,7 @@ _: {
             coreutils
           ];
           settings = {
+            bar.default.end = [ "battery" ];
             plugin_settings."damian-ds7/battery-threshold".panel_placement = "attached";
             plugins.enabled = [ "damian-ds7/battery-threshold" ];
             widget.battery.actions.right = "panel-toggle damian-ds7/battery-threshold:panel";

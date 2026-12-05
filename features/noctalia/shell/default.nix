@@ -42,7 +42,6 @@
                     "tray"
                     "notifications"
                     "network"
-                    "battery"
                   ])
                   (lib.mkAfter [
                     "clock"

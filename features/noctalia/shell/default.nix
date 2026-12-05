@@ -55,8 +55,6 @@
                 shadow = false;
                 start = [
                   "session"
-                  "control-center"
-                  "launcher"
                   "workspaces"
                 ];
                 widget_spacing = 12;
@@ -71,9 +69,6 @@
               control_center = {
                 calendar.show_events_card = true;
                 shortcuts = [
-                  { type = "wifi"; }
-                  { type = "bluetooth"; }
-                  { type = "notification"; }
                   { type = "clipboard"; }
                 ];
               };

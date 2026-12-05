@@ -31,7 +31,7 @@
             enable = true;
             settings = {
               audio.enable_sounds = true;
-              backdrop.enabled = true;
+              backdrop.enabled = lib.mkDefault true;
               bar.default = {
                 center = [
                   "privacy"

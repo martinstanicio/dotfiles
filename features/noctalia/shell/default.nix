@@ -182,7 +182,7 @@
               ambient-sounds.enable = lib.mkDefault true;
               battery-power-management.enable = lib.mkDefault false;
               battery-threshold.enable = lib.mkDefault true;
-              color-picker.enable = lib.mkDefault true;
+              color-picker.enable = lib.mkDefault false;
               screen-recorder.enable = lib.mkDefault true;
             };
           };

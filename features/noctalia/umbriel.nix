@@ -55,9 +55,12 @@
                   "Ctrl+Print" =
                     lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg screenshot-fullscreen";
                   "Mod+Alt+L" = lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg session lock";
-                  "Mod+C" = lib.mkIf (
-                    osConfig.features.noctalia.shell.enable && osConfig.features.noctalia.shell.color-picker.enable
-                  ) "spawn noctalia msg plugin oldirtty/color_picker:service all pick";
+                  "Mod+C" = lib.mkIf osConfig.features.noctalia.shell.enable (
+                    if osConfig.features.noctalia.shell.color-picker.enable then
+                      "spawn noctalia msg plugin oldirtty/color_picker:service all pick"
+                    else
+                      "spawn noctalia msg color-pick"
+                  );
                   "Mod+Comma" = lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg settings-toggle";
                   "Mod+D" =
                     lib.mkIf osConfig.features.noctalia.shell.enable "spawn noctalia msg panel-toggle control-center notifications";

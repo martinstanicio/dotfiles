@@ -34,14 +34,14 @@
               backdrop.enabled = true;
               bar.default = {
                 center = [
-                  "media"
-                  "volume"
+                  "privacy"
                 ];
                 end = lib.mkMerge [
                   (lib.mkBefore [
                     "tray"
                     "notifications"
                     "network"
+                    "volume"
                   ])
                   (lib.mkAfter [
                     "clock"
@@ -54,7 +54,7 @@
                 shadow = false;
                 start = [
                   "session"
-                  "workspaces"
+                  "media"
                 ];
                 widget_spacing = 12;
               };
@@ -129,9 +129,6 @@
               wallpaper.directory = "~/Pictures/Wallpapers";
               weather.enabled = false;
               widget = {
-                bluetooth.enabled = false;
-                brightness.enabled = false;
-                clipboard.enabled = false;
                 clock.tooltip_format = "{:%H:%M:%S UTC%z}";
                 date = {
                   format = "{:%d/%m/%y}";
@@ -150,14 +147,13 @@
                   title_scroll = "on_hover";
                 };
                 network.show_label = false;
+                privacy.hide_inactive = true;
                 volume.actions = {
                   scroll_down = "volume-up";
                   scroll_left = "mic-volume-up";
                   scroll_right = "mic-volume-down";
                   scroll_up = "volume-down";
                 };
-                wallpaper.enabled = false;
-                workspaces.hide_when_empty = true;
               };
             };
             systemd.enable = true;

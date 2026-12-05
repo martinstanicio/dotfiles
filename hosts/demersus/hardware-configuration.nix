@@ -2,6 +2,7 @@
   config,
   lib,
   modulesPath,
+  pkgs,
   ...
 }:
 {
@@ -31,7 +32,17 @@
     preservation.enable = true;
   };
 
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware = {
+    cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+    graphics.extraPackages = with pkgs; [
+      intel-media-driver
+      vpl-gpu-rt
+    ];
+    nvidia.prime = {
+      intelBusId = lib.mkDefault "PCI:0:2:0";
+      nvidiaBusId = lib.mkDefault "PCI:1:0:0";
+    };
+  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

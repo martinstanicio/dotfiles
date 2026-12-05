@@ -277,14 +277,6 @@
                   ];
                   scrolling.default_extent_fraction = 0.5;
                 };
-
-                window_rule = [
-                  (lib.mkIf osConfig.features.spotify.enable {
-                    default_maximize_to_edges = true;
-
-                    match.app_id = "^Spotify$";
-                  })
-                ];
               };
             };
           };

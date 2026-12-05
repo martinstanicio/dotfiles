@@ -11,6 +11,13 @@ _: {
         home.packages = with pkgs; [
           spotify
         ];
+
+        programs.umbriel.settings.window_rule = [
+          {
+            default_maximize_to_edges = true;
+            match.app_id = "^Spotify$";
+          }
+        ];
       };
 
     nixos.default =

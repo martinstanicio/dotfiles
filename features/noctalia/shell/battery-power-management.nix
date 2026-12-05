@@ -15,10 +15,7 @@ _: {
           ];
           settings = {
             bar.default.end = [ "widget" ];
-            plugin_settings."piero-93/battery-power-management" = {
-              battery_device = "BAT1";
-              show_balanced_icon = true;
-            };
+            plugin_settings."piero-93/battery-power-management".show_balanced_icon = true;
             plugins.enabled = [ "piero-93/battery-power-management" ];
             widget.widget.type = "piero-93/battery-power-management:widget";
           };

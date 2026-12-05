@@ -279,10 +279,11 @@
                 };
 
                 window_rule = [
-                  # (lib.mkIf osConfig.features.spotify.enable {
-                  #   default_maximize = true;
-                  #   match.app_id = "^[Ss]potify$";
-                  # })
+                  (lib.mkIf osConfig.features.spotify.enable {
+                    default_maximize_to_edges = true;
+
+                    match.app_id = "^Spotify$";
+                  })
                 ];
               };
             };

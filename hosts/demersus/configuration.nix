@@ -24,6 +24,7 @@ in
     keepassxc.enable = true;
     kitty.enable = true;
     localsend.enable = true;
+    mirror.enable = true;
     network.enable = true;
     noctalia.enable = true;
     onlyoffice.enable = true;

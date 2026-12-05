@@ -41,6 +41,7 @@
                 keybinds = {
                   "Mod+B" = lib.mkIf osConfig.features.brave-origin.enable "spawn brave-origin";
                   "Mod+E" = lib.mkIf osConfig.features.noctalia.luciole.enable "spawn luciole";
+                  "Mod+P" = lib.mkIf osConfig.features.mirror.enable "spawn wl-present mirror";
                   "Mod+T" = lib.mkIf osConfig.features.kitty.enable "spawn kitty";
                   "Mod+X" = lib.mkIf osConfig.features.keepassxc.enable "spawn keepassxc";
                   "Mod+Y" = lib.mkIf (

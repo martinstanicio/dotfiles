@@ -9,6 +9,7 @@ _: {
       enable = true;
       shell.battery-threshold.enable = false;
     };
+    vscode.enable = true;
   };
 
   home-manager.sharedModules = [

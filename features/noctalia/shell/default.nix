@@ -188,6 +188,7 @@
           features = {
             ddcci.enable = lib.mkDefault true;
             noctalia.shell = {
+              ambient-sounds.enable = lib.mkDefault true;
               battery-power-management.enable = lib.mkDefault true;
               color-picker.enable = lib.mkDefault true;
             };

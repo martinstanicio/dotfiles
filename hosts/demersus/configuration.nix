@@ -17,6 +17,7 @@ in
   features = {
     antigravity.enable = true;
     brave-origin.enable = true;
+    clipboard.enable = true;
     development.enable = true;
     docker.enable = true;
     fonts.enable = true;

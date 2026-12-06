@@ -35,6 +35,7 @@ in
     vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;
+    zen-browser.enable = true;
   };
 
   home-manager.sharedModules = [

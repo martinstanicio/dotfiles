@@ -43,7 +43,10 @@ in
   home-manager = {
     sharedModules = [
       {
-        home.stateVersion = lib.mkDefault config.system.stateVersion;
+        home = {
+          shellAliases.nrs = "sudo nixos-rebuild switch --flake";
+          stateVersion = lib.mkDefault config.system.stateVersion;
+        };
         programs.umbriel.settings.output."TMN MK22X7100 000000000000".mode = "1920x1080@74.986";
       }
     ];

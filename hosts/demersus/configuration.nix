@@ -24,7 +24,7 @@ _: {
     };
     onlyoffice.enable = true;
     plymouth.enable = true;
-    qemu.enable = true;
+    quickemu.enable = true;
     rustdesk.enable = true;
     spotify.enable = true;
     vesktop.enable = true;

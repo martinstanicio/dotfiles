@@ -61,7 +61,10 @@ _: {
       }:
       {
         config = lib.mkIf config.features.git.enable {
-          features.ssh.enable = lib.mkDefault true;
+          features = {
+            lazygit.enable = lib.mkDefault true;
+            ssh.enable = lib.mkDefault true;
+          };
         };
 
         options.features.git = {

@@ -21,6 +21,21 @@
         osConfig,
         ...
       }:
+      let
+        displays = osConfig.features.noctalia.shell.displays;
+        settings.lockscreen_widgets = {
+          clock.background = false;
+          login_box = {
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = false;
+            show_media = true;
+            show_session_buttons = true;
+            show_unlock_hint = false;
+            show_weather = false;
+          };
+        };
+      in
       {
         imports = [
           inputs.noctalia.homeModules.default
@@ -79,6 +94,42 @@
               lockscreen = {
                 fingerprint = false;
                 transition = [ ];
+              };
+              lockscreen_widgets = lib.mkIf (displays != { }) {
+                enabled = true;
+                schema_version = 2;
+                widget = lib.mkMerge (
+                  lib.mapAttrsToList (name: display: {
+                    "clock@${name}" = {
+                      box_height = 128.0;
+                      box_width = 296.0;
+                      cx = display.width / 2.0;
+                      cy = 276.0;
+                      inherit (display) output;
+                      placement_height = display.height;
+                      placement_width = display.width;
+                      settings = settings.lockscreen_widgets.clock;
+                      type = "clock";
+                    }
+                    // display.clock;
+
+                    "login_box@${name}" = {
+                      box_height = 196.0;
+                      box_width = 810.0;
+                      cx = display.width / 2.0;
+                      cy = display.height - 182.0;
+                      inherit (display) output;
+                      placement_height = display.height;
+                      placement_width = display.width;
+                      settings = settings.lockscreen_widgets.login_box;
+                      type = "login_box";
+                    }
+                    // display.login_box;
+                  }) displays
+                );
+                widget_order =
+                  (map (name: "clock@${name}") (builtins.attrNames displays))
+                  ++ (map (name: "login_box@${name}") (builtins.attrNames displays));
               };
               notification = {
                 group_by_app = false;
@@ -202,10 +253,51 @@
           };
         };
 
-        options.features.noctalia.shell.enable = lib.mkOption {
-          default = false;
-          description = "Enable Noctalia Shell (lightweight Wayland shell and bar).";
-          type = lib.types.bool;
+        options.features.noctalia.shell = {
+          enable = lib.mkOption {
+            default = false;
+            description = "Enable Noctalia Shell (lightweight Wayland shell and bar).";
+            type = lib.types.bool;
+          };
+
+          displays = lib.mkOption {
+            default = { };
+            description = "Per-display widget layouts generated for Noctalia Shell.";
+            type = lib.types.attrsOf (
+              lib.types.submodule (
+                { name, ... }:
+                {
+                  options = {
+                    output = lib.mkOption {
+                      default = name;
+                      description = "Noctalia output selector (connector name, make, model, description, or serial).";
+                      type = lib.types.str;
+                    };
+                    width = lib.mkOption {
+                      default = 1920.0;
+                      description = "Logical width of the output for widget placement.";
+                      type = lib.types.float;
+                    };
+                    height = lib.mkOption {
+                      default = 1080.0;
+                      description = "Logical height of the output for widget placement.";
+                      type = lib.types.float;
+                    };
+                    clock = lib.mkOption {
+                      default = { };
+                      description = "Overrides for the lockscreen clock widget on this display.";
+                      type = lib.types.attrs;
+                    };
+                    login_box = lib.mkOption {
+                      default = { };
+                      description = "Overrides for the lockscreen login_box widget on this display.";
+                      type = lib.types.attrs;
+                    };
+                  };
+                }
+              )
+            );
+          };
         };
       };
   };

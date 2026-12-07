@@ -28,6 +28,10 @@ in
     fish.enable = lib.mkDefault true;
     fzf.enable = lib.mkDefault true;
     git.enable = lib.mkDefault true;
+    noctalia.shell.displays."MK22X7100" = {
+      height = 1080.0;
+      width = 1920.0;
+    };
     starship.enable = lib.mkDefault true;
     tealdeer.enable = lib.mkDefault true;
     yazi.enable = lib.mkDefault true;
@@ -38,7 +42,10 @@ in
 
   home-manager = {
     sharedModules = [
-      { home.stateVersion = lib.mkDefault config.system.stateVersion; }
+      {
+        home.stateVersion = lib.mkDefault config.system.stateVersion;
+        programs.umbriel.settings.output."TMN MK22X7100 000000000000".mode = "1920x1080@74.986";
+      }
     ];
     useGlobalPkgs = lib.mkDefault true;
     useUserPackages = lib.mkDefault true;

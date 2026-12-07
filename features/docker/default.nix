@@ -10,6 +10,8 @@ _: {
     in
     {
       config = lib.mkIf config.features.docker.enable {
+        features.lazydocker.enable = lib.mkDefault true;
+
         preservation.preserveAt."/persist" = {
           directories = [
             "/var/lib/docker"

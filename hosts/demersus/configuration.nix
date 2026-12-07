@@ -33,6 +33,7 @@ in
     noctalia.enable = true;
     onlyoffice.enable = true;
     plymouth.enable = true;
+    qemu.enable = true;
     rustdesk.enable = true;
     spotify.enable = true;
     vesktop.enable = true;

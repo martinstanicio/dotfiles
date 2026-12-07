@@ -1,9 +1,6 @@
 _: {
   features = {
-    antigravity = {
-      app.enable = true;
-      cli.enable = true;
-    };
+    antigravity.app.enable = true;
     brave-origin.enable = true;
     clipboard.enable = true;
     development.enable = true;

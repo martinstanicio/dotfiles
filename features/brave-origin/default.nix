@@ -11,6 +11,8 @@ _: {
         home.packages = with pkgs; [
           brave-origin
         ];
+
+        programs.noctalia.settings.theme.templates.community_ids = [ "brave-origin" ];
       };
 
     nixos.default =

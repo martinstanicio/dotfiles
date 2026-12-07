@@ -19,7 +19,7 @@ _: {
             ];
             git = osConfig.features.git.enable;
           };
-          noctalia.settings.theme.templates.builtin_ids = [ "eza" ];
+          noctalia.settings.theme.templates.community_ids = [ "eza" ];
         };
       };
 

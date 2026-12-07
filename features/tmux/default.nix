@@ -7,10 +7,13 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.tmux.enable {
-        programs.tmux = {
-          enable = true;
-          mouse = true;
-          terminal = "tmux-256color";
+        programs = {
+          noctalia.settings.theme.templates.community_ids = [ "tmux" ];
+          tmux = {
+            enable = true;
+            mouse = true;
+            terminal = "tmux-256color";
+          };
         };
       };
 

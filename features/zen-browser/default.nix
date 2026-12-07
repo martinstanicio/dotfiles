@@ -20,7 +20,10 @@
         ];
 
         config = lib.mkIf osConfig.features.zen-browser.enable {
-          programs.zen-browser.enable = true;
+          programs = {
+            noctalia.settings.theme.templates.community_ids = [ "zen-browser" ];
+            zen-browser.enable = true;
+          };
         };
       };
 

@@ -13,7 +13,7 @@ _: {
             enableBashIntegration = osConfig.features.bash.enable;
             enableFishIntegration = osConfig.features.fish.enable;
           };
-          noctalia.settings.theme.templates.builtin_ids = [ "fzf" ];
+          noctalia.settings.theme.templates.community_ids = [ "fzf" ];
         };
       };
 

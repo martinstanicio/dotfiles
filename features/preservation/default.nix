@@ -79,6 +79,7 @@ _: {
                   (relativePath user.xdg.userDirs.download)
                   (relativePath user.xdg.userDirs.music)
                   (relativePath user.xdg.userDirs.pictures)
+                  (relativePath user.xdg.userDirs.projects)
                   (relativePath user.xdg.userDirs.publicShare)
                   (relativePath user.xdg.userDirs.templates)
                   (relativePath user.xdg.userDirs.videos)

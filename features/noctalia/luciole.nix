@@ -86,6 +86,14 @@
 
         config = lib.mkIf config.features.noctalia.luciole.enable {
           features.gnome-keyring.enable = lib.mkDefault true;
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.configHome}/gtk-3.0"
+              ];
+            }
+          );
           programs.luciole.enable = true;
           security.polkit.enable = lib.mkDefault true;
           services = {

@@ -24,6 +24,10 @@
                 always_show_tab_bar = false;
                 drop_action = "move";
                 keybinds = {
+                  edit_location = [
+                    "Ctrl+L"
+                    "Alt+D"
+                  ];
                   move_down = [
                     "Down"
                     "Alt+J"

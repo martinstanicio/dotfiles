@@ -7,6 +7,7 @@
 let
   configurationLimit = 10;
   email = "57376220+martinstanicio@users.noreply.github.com";
+  githubUsername = "martinstanicio";
   initials = "ms";
   name = "Martin Stanicio";
   username = "martin";
@@ -69,9 +70,9 @@ in
         programs.git.settings = {
           url.${
             if config.features.ssh.enable then
-              "git@github.com:${username}/"
+              "git@github.com:${githubUsername}/"
             else
-              "https://github.com/${username}/"
+              "https://github.com/${githubUsername}/"
           }.insteadOf =
             "${initials}:";
           user = { inherit email name; };

@@ -6,16 +6,14 @@ _: {
     keepassxc.enable = true;
     kitty.enable = true;
     network.enable = true;
-    noctalia = {
-      enable = true;
-      shell = {
-        battery-threshold.enable = false;
-        displays."0x024B" = {
-          height = 768.0;
-          width = 1366.0;
-        };
+    noctalia.shell = {
+      battery-threshold.enable = false;
+      displays."0x024B" = {
+        height = 768.0;
+        width = 1366.0;
       };
     };
+    sway.enable = true;
   };
 
   home-manager.sharedModules = [

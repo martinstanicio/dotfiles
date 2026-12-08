@@ -7,6 +7,7 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.lazygit.enable {
+        home.shellAliases.lg = "lazygit";
         programs = {
           lazygit = {
             enable = true;

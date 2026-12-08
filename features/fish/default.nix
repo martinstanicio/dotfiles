@@ -22,16 +22,16 @@ _: {
         pkgs,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.fish.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".local/share/fish"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.dataHome}/fish"
+              ];
+            }
+          );
 
           programs.fish.enable = true;
 

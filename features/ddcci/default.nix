@@ -6,9 +6,6 @@ _: {
       pkgs,
       ...
     }:
-    let
-      normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-    in
     {
       config = lib.mkIf config.features.ddcci.enable {
         environment.systemPackages = with pkgs; [
@@ -17,7 +14,7 @@ _: {
 
         hardware.i2c.enable = true;
 
-        users.groups.i2c.members = normalUsers;
+        users.groups.i2c.members = config.users.normalUsers;
       };
 
       options.features.ddcci.enable = lib.mkOption {

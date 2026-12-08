@@ -21,20 +21,20 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.zapfast.enable {
           features.gnome-keyring.enable = lib.mkDefault true;
 
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".cache/zapfast"
-              ".config/zapfast"
-              ".local/state/zapfast"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.cacheHome}/zapfast"
+                "${relativePath user.xdg.configHome}/zapfast"
+                "${relativePath user.xdg.stateHome}/zapfast"
+              ];
+            }
+          );
         };
 
         options.features.zapfast.enable = lib.mkOption {

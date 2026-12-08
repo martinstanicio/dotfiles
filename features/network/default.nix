@@ -5,9 +5,6 @@ _: {
       lib,
       ...
     }:
-    let
-      normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-    in
     {
       config = lib.mkIf config.features.network.enable {
         features.gnome-keyring.enable = lib.mkDefault true;
@@ -21,7 +18,7 @@ _: {
           "/etc/NetworkManager/system-connections"
         ];
 
-        users.groups.networkmanager.members = normalUsers;
+        users.groups.networkmanager.members = config.users.normalUsers;
       };
 
       options.features.network.enable = lib.mkOption {

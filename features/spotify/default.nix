@@ -26,17 +26,17 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.spotify.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".cache/spotify"
-              ".config/spotify"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.cacheHome}/spotify"
+                "${relativePath user.xdg.configHome}/spotify"
+              ];
+            }
+          );
         };
 
         options.features.spotify.enable = lib.mkOption {

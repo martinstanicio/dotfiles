@@ -24,18 +24,18 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.brave-origin.enable {
           features.gnome-keyring.enable = lib.mkDefault true;
 
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".config/BraveSoftware"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.configHome}/BraveSoftware"
+              ];
+            }
+          );
         };
 
         options.features.brave-origin.enable = lib.mkOption {

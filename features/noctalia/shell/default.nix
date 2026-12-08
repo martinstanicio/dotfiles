@@ -17,6 +17,7 @@
   flake.modules = {
     homeManager.default =
       {
+        config,
         lib,
         osConfig,
         ...
@@ -163,7 +164,7 @@
                 polkit_agent = true;
                 screenshot = {
                   annotate = true;
-                  directory = "~/Pictures/Screenshots";
+                  directory = "${config.xdg.userDirs.pictures}/Screenshots";
                 };
                 telemetry_enabled = false;
                 window_switcher = {
@@ -177,7 +178,7 @@
                 mode = "dark";
                 templates.enable_builtin_templates = true;
               };
-              wallpaper.directory = "~/Pictures/Wallpapers";
+              wallpaper.directory = "${config.xdg.userDirs.pictures}/Wallpapers";
               weather.enabled = false;
               widget = {
                 clock.tooltip_format = "{:%H:%M:%S UTC%z}";
@@ -218,9 +219,6 @@
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         imports = [
           inputs.noctalia.nixosModules.default
@@ -238,12 +236,15 @@
             };
           };
 
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".local/share/noctalia"
-              ".local/state/noctalia"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.dataHome}/noctalia"
+                "${relativePath user.xdg.stateHome}/noctalia"
+              ];
+            }
+          );
 
           programs.noctalia = {
             enable = true;

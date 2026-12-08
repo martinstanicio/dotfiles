@@ -23,17 +23,17 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.onlyoffice.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".config/onlyoffice"
-              ".local/share/onlyoffice"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.configHome}/onlyoffice"
+                "${relativePath user.xdg.dataHome}/onlyoffice"
+              ];
+            }
+          );
         };
 
         options.features.onlyoffice.enable = lib.mkOption {

@@ -5,16 +5,16 @@ _: {
       lib,
       ...
     }:
-    let
-      normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-    in
     {
       config = lib.mkIf config.features.localsend.enable {
-        preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-          directories = [
-            ".local/share/org.localsend.localsend_app"
-          ];
-        });
+        preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+          { relativePath, user, ... }:
+          {
+            directories = [
+              "${relativePath user.xdg.dataHome}/org.localsend.localsend_app"
+            ];
+          }
+        );
 
         programs.localsend.enable = true;
       };

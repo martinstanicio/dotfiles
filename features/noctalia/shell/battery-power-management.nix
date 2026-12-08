@@ -29,9 +29,6 @@ _: {
         pkgs,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.noctalia.shell.battery-power-management.enable {
           services = {
@@ -43,7 +40,7 @@ _: {
             upower.enable = true;
           };
 
-          users.groups.battery_ctl.members = normalUsers;
+          users.groups.battery_ctl.members = config.users.normalUsers;
         };
 
         options.features.noctalia.shell.battery-power-management.enable = lib.mkOption {

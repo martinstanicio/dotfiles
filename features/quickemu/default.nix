@@ -19,12 +19,9 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.quickemu.enable {
-          users.groups.kvm.members = normalUsers;
+          users.groups.kvm.members = config.users.normalUsers;
           virtualisation.spiceUSBRedirection.enable = true;
         };
         options.features.quickemu.enable = lib.mkOption {

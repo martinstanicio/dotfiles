@@ -23,17 +23,17 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.gaming.steam.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".local/share/Steam"
-              ".steam"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                ".steam"
+                "${relativePath user.xdg.dataHome}/Steam"
+              ];
+            }
+          );
 
           programs.steam.enable = true;
         };

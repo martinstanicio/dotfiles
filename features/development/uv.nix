@@ -19,19 +19,19 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.development.uv.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".cache/uv"
-              ".config/uv"
-              ".local/bin"
-              ".local/share/uv"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.binHome}"
+                "${relativePath user.xdg.cacheHome}/uv"
+                "${relativePath user.xdg.configHome}/uv"
+                "${relativePath user.xdg.dataHome}/uv"
+              ];
+            }
+          );
 
           programs.nix-ld.enable = true;
         };

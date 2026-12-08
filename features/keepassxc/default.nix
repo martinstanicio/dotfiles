@@ -24,17 +24,17 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.keepassxc.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".config/keepassxc"
-              ".local/state/keepassxc"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.configHome}/keepassxc"
+                "${relativePath user.xdg.stateHome}/keepassxc"
+              ];
+            }
+          );
         };
 
         options.features.keepassxc.enable = lib.mkOption {

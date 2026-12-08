@@ -2,6 +2,7 @@
   flake.modules = {
     homeManager.default =
       {
+        config,
         lib,
         osConfig,
         pkgs,
@@ -14,7 +15,7 @@
           if osConfig.features.brave-origin.enable then
             basePkg.override {
               browserPkg = pkgs.brave-origin;
-              browserProfileDir = "$HOME/.config/BraveSoftware/Brave-Origin";
+              browserProfileDir = "${config.xdg.configHome}/BraveSoftware/Brave-Origin";
             }
           else
             basePkg;
@@ -30,18 +31,18 @@
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.antigravity.ide.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".antigravity-ide"
-              ".config/Antigravity IDE"
-              ".gemini"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                ".antigravity-ide"
+                "${relativePath user.xdg.configHome}/Antigravity IDE"
+                ".gemini"
+              ];
+            }
+          );
         };
 
         options.features.antigravity.ide.enable = lib.mkOption {

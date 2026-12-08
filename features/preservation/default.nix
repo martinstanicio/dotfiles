@@ -9,9 +9,6 @@ _: {
       pkgs,
       ...
     }:
-    let
-      normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-    in
     {
       imports = [
         inputs.preservation.nixosModules.default
@@ -67,21 +64,28 @@ _: {
               }
             ];
 
-            users = lib.genAttrs normalUsers (_: {
-              commonMountOptions = [
-                "x-gvfs-hide"
-                "x-gvfs-trash"
-              ];
-              directories = [
-                ".local/state/nix"
-                ".local/state/wireplumber"
-                "Documents"
-                "Downloads"
-                "Pictures"
-                "Projects"
-                "Videos"
-              ];
-            });
+            users = config.features.preservation.perUser (
+              { relativePath, user, ... }:
+              {
+                commonMountOptions = [
+                  "x-gvfs-hide"
+                  "x-gvfs-trash"
+                ];
+                directories = [
+                  "${relativePath user.xdg.stateHome}/nix"
+                  "${relativePath user.xdg.stateHome}/wireplumber"
+                  (relativePath user.xdg.userDirs.desktop)
+                  (relativePath user.xdg.userDirs.documents)
+                  (relativePath user.xdg.userDirs.download)
+                  (relativePath user.xdg.userDirs.music)
+                  (relativePath user.xdg.userDirs.pictures)
+                  (relativePath user.xdg.userDirs.projects)
+                  (relativePath user.xdg.userDirs.publicShare)
+                  (relativePath user.xdg.userDirs.templates)
+                  (relativePath user.xdg.userDirs.videos)
+                ];
+              }
+            );
           };
         };
 
@@ -93,10 +97,30 @@ _: {
       };
 
       options = {
-        features.preservation.enable = lib.mkOption {
-          default = false;
-          description = "Enable preservation (btrfs root rollback and declarative state persistence).";
-          type = lib.types.bool;
+        features.preservation = {
+          enable = lib.mkOption {
+            default = false;
+            description = "Enable preservation (btrfs root rollback and declarative state persistence).";
+            type = lib.types.bool;
+          };
+
+          perUser = lib.mkOption {
+            default =
+              fn:
+              lib.genAttrs config.users.normalUsers (
+                username:
+                let
+                  user = config.home-manager.users.${username};
+                  relativePath = lib.removePrefix "${user.home.homeDirectory}/";
+                in
+                fn {
+                  inherit relativePath user username;
+                }
+              );
+            description = "Helper to generate per-user preservation config for all normal users.";
+            readOnly = true;
+            type = lib.types.functionTo (lib.types.attrsOf lib.types.anything);
+          };
         };
 
         users.users = lib.mkOption {

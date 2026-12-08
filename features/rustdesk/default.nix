@@ -19,17 +19,17 @@ _: {
         lib,
         ...
       }:
-      let
-        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-      in
       {
         config = lib.mkIf config.features.rustdesk.enable {
-          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
-            directories = [
-              ".config/rustdesk"
-              ".local/share/rustdesk"
-            ];
-          });
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.configHome}/rustdesk"
+                "${relativePath user.xdg.dataHome}/rustdesk"
+              ];
+            }
+          );
         };
 
         options.features.rustdesk.enable = lib.mkOption {

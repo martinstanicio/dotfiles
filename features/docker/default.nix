@@ -5,9 +5,6 @@ _: {
       lib,
       ...
     }:
-    let
-      normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-    in
     {
       config = lib.mkIf config.features.docker.enable {
         features.lazydocker.enable = lib.mkDefault true;
@@ -17,14 +14,14 @@ _: {
             "/var/lib/docker"
           ];
 
-          users = lib.genAttrs normalUsers (_: {
+          users = config.features.preservation.perUser (_: {
             directories = [
               ".docker"
             ];
           });
         };
 
-        users.groups.docker.members = normalUsers;
+        users.groups.docker.members = config.users.normalUsers;
 
         virtualisation.docker.enable = true;
       };

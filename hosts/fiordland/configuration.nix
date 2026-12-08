@@ -23,16 +23,9 @@ _: {
       programs = {
         noctalia.settings = {
           backdrop.enabled = false;
-          bar.default.compositor_blur = false;
-          lockscreen.blur_intensity = 0.0;
           shell = {
             animation.enabled = false;
             corner_radius_scale = 0.0;
-            panel = {
-              shadow = false;
-              transparency_mode = "solid";
-            };
-            popup_shadows = false;
           };
         };
 
@@ -44,12 +37,8 @@ _: {
               enabled = false;
             };
             corner_radius = 0;
-            shadow.enabled = false;
           };
-          overview = {
-            background_blur = false;
-            workspace_wallpaper = false;
-          };
+          overview.background_blur = false;
         };
       };
     }

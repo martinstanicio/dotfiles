@@ -7,7 +7,13 @@ _: {
     network.enable = true;
     noctalia = {
       enable = true;
-      shell.battery-threshold.enable = false;
+      shell = {
+        battery-threshold.enable = false;
+        displays."0x024B" = {
+          height = 768.0;
+          width = 1366.0;
+        };
+      };
     };
   };
 

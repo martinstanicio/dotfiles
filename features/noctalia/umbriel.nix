@@ -263,6 +263,10 @@
                   };
 
                   "Ctrl+Alt+Delete" = "session-quit";
+                  "F1" = {
+                    action = "cheatsheet-toggle";
+                    repeat = false;
+                  };
                   "Mod+Escape" = {
                     action = "shortcuts-inhibit-toggle";
                     allow_when_inhibited = true;

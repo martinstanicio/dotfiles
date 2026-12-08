@@ -18,8 +18,23 @@ _: {
       };
 
     nixos.default =
-      { lib, ... }:
       {
+        config,
+        lib,
+        ...
+      }:
+      let
+        normalUsers = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+      in
+      {
+        config = lib.mkIf config.features.lazygit.enable {
+          preservation.preserveAt."/persist".users = lib.genAttrs normalUsers (_: {
+            directories = [
+              ".local/state/lazygit"
+            ];
+          });
+        };
+
         options.features.lazygit.enable = lib.mkOption {
           default = false;
           description = "Enable lazygit (simple terminal UI for git commands).";

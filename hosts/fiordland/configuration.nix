@@ -14,6 +14,7 @@ _: {
       };
     };
     sway.enable = true;
+    swaylock.enable = true;
   };
 
   home-manager.sharedModules = [

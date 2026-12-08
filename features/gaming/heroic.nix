@@ -11,6 +11,8 @@ _: {
         home.packages = with pkgs; [
           heroic
         ];
+
+        programs.noctalia.settings.theme.templates.community_ids = [ "heroiclauncher" ];
       };
 
     nixos.default =

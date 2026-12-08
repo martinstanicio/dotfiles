@@ -25,7 +25,7 @@
             basePkg;
       in
       lib.mkIf osConfig.features.antigravity.app.enable {
-        home.packages = [ package ];
+        home.packages = [ package ] ++ lib.optional osConfig.features.noctalia.shell.enable pkgs.jq;
         programs.noctalia.settings.theme.templates.community_ids = [ "antigravity" ];
       };
 

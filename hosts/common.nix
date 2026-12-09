@@ -43,6 +43,8 @@ in
     hardware.bluetooth.powerOnBoot = lib.mkDefault false;
 
     home-manager = {
+      backupFileExtension = "backup";
+      overwriteBackup = true;
       sharedModules = [
         {
           home = {

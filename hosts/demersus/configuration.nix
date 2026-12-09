@@ -23,7 +23,7 @@ _: {
     plymouth.enable = true;
     quickemu.enable = true;
     rustdesk.enable = true;
-    spotify.enable = true;
+    spotifast.enable = true;
     vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;

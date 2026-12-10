@@ -22,6 +22,10 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
           {
             home-manager.sharedModules = [ config.flake.modules.homeManager.default ];
             networking.hostName = hostname;
+            nix = {
+              nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
+              registry.nixpkgs.flake = inputs.nixpkgs;
+            };
           }
           home-manager.nixosModules.home-manager
           config.flake.modules.nixos.default

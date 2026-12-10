@@ -284,12 +284,6 @@
                   ];
                   scrolling.default_extent_fraction = 0.5;
                 };
-
-                window_rule = [
-                  {
-                    default_maximize_to_edges = true;
-                  }
-                ];
               };
             };
           };

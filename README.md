@@ -16,7 +16,8 @@ mkpasswd -m yescrypt | sudo tee /persist/passwords/user > /dev/null
 sudo chmod 600 /persist/passwords/user
 ```
 
-*(On a fresh installer ISO without `mkpasswd`, replace `mkpasswd -m yescrypt` with `nix-shell -p mkpasswd --run "mkpasswd -m yescrypt"`.)*
+> [!tip]
+> On a system without `mkpasswd`, replace `mkpasswd -m yescrypt` with `nix-shell -p mkpasswd --run "mkpasswd -m yescrypt"`.
 
 Verify the file is non-empty and starts with `$y$`:
 
@@ -24,15 +25,45 @@ Verify the file is non-empty and starts with `$y$`:
 sudo head -c 4 /persist/passwords/user; echo
 ```
 
-### 2. Rebuild
+#### Changing passwords
+
+Re-run the `mkpasswd` command above to overwrite `/persist/passwords/user`, then rebuild (or reboot).
+
+### 2. Age key (sops-nix)
+
+Hosts with `features.sops.enable = true` decrypt secrets using a single `age` private key at `/var/lib/sops-nix/key.txt`.
+
+Copy your backed-up `age` private key into place before rebuilding:
+
+```bash
+sudo install -d -m 700 /var/lib/sops-nix
+sudo install -m 600 /path/to/key.txt /var/lib/sops-nix/key.txt
+```
+
+> [!warning]
+> On hosts with `features.preservation.enable = true`, place it under `/persist/var/lib/sops-nix/key.txt`, or `/mnt/persist/var/lib/sops-nix/key.txt` during a fresh install.
+
+Verify the public key matches `.sops.yaml`:
+
+```bash
+age-keygen -y /var/lib/sops-nix/key.txt
+```
+
+> [!tip]
+> On a system without `age`, run `nix-shell -p age --run "age-keygen -y /var/lib/sops-nix/key.txt"`.
+
+#### Editing secrets
+
+```bash
+sops secrets/common.yaml
+sops secrets/users/<user>.yaml
+```
+
+### 3. Rebuild
 
 ```bash
 sudo nixos-rebuild switch --flake .#<host>
 ```
-
-### Changing passwords later
-
-Re-run the `mkpasswd` command above to overwrite `/persist/passwords/user`, then rebuild (or reboot).
 
 ## Flake
 

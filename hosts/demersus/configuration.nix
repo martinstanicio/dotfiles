@@ -29,10 +29,4 @@ _: {
     zapfast.enable = true;
     zen-browser.enable = true;
   };
-
-  home-manager.sharedModules = [
-    {
-      programs.umbriel.settings.output."Chimei Innolux Corporation 0x1521 Unknown".vrr = "always";
-    }
-  ];
 }

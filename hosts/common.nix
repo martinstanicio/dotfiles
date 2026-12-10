@@ -34,6 +34,7 @@ in
         height = 1080.0;
         width = 1920.0;
       };
+      sops.enable = lib.mkDefault true;
       starship.enable = lib.mkDefault true;
       tealdeer.enable = lib.mkDefault true;
       yazi.enable = lib.mkDefault true;

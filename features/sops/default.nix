@@ -28,6 +28,7 @@ _: {
         preservation.preserveAt."/persist".directories = lib.mkIf config.features.preservation.enable [
           {
             directory = dirOf config.features.sops.ageKeyFile;
+            inInitrd = true;
             mode = "0700";
           }
         ];

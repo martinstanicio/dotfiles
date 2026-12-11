@@ -8,11 +8,14 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.brave-origin.enable {
-        home.packages = with pkgs; [
-          brave-origin
-        ];
+        home.packages =
+          with pkgs;
+          [
+            brave-origin
+          ]
+          ++ lib.optional osConfig.features.noctalia.shell.enable (python3.withPackages (ps: [ ps.pillow ]));
 
-        programs.noctalia.settings.theme.templates.community_ids = [ "chromium-based" ];
+        programs.noctalia.settings.theme.templates.community_ids = [ "brave-origin" ];
       };
 
     nixos.default =

@@ -34,7 +34,7 @@ _: {
             ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="BAT*", RUN+="${pkgs.coreutils}/bin/chgrp battery_ctl /sys$devpath/charge_control_end_threshold", RUN+="${pkgs.coreutils}/bin/chmod 0664 /sys$devpath/charge_control_end_threshold"
           '';
 
-          users.groups.battery_ctl.members = config.users.normalUsers;
+          users.groups.battery_ctl.members = config.users.enabledUsers;
         };
 
         options.features.noctalia.shell.battery-threshold.enable = lib.mkOption {

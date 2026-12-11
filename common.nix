@@ -6,11 +6,7 @@
 }:
 let
   configurationLimit = 10;
-  email = "57376220+martinstanicio@users.noreply.github.com";
-  githubUsername = "martinstanicio";
-  initials = "ms";
-  name = "Martin Stanicio";
-  username = "martin";
+  defaultUser = "martin";
 in
 {
   config = {
@@ -30,13 +26,17 @@ in
       fish.enable = lib.mkDefault true;
       fzf.enable = lib.mkDefault true;
       git.enable = lib.mkDefault true;
-      noctalia.shell.displays."MK22X7100" = {
-        height = 1080.0;
-        width = 1920.0;
+      noctalia = {
+        greeter.defaultUser = lib.mkDefault defaultUser;
+        shell.displays."MK22X7100" = {
+          height = 1080.0;
+          width = 1920.0;
+        };
       };
       sops.enable = lib.mkDefault true;
       starship.enable = lib.mkDefault true;
       tealdeer.enable = lib.mkDefault true;
+      wsl.defaultUser = lib.mkDefault defaultUser;
       yazi.enable = lib.mkDefault true;
       zoxide.enable = lib.mkDefault true;
     };
@@ -64,23 +64,6 @@ in
       ];
       useGlobalPkgs = lib.mkDefault true;
       useUserPackages = lib.mkDefault true;
-      users.${username} = {
-        home = {
-          homeDirectory = "/home/${username}";
-          inherit username;
-        };
-
-        programs.git.settings = {
-          url.${
-            if config.features.ssh.enable then
-              "git@github.com:${githubUsername}/"
-            else
-              "https://github.com/${githubUsername}/"
-          }.insteadOf =
-            "${initials}:";
-          user = { inherit email name; };
-        };
-      };
     };
 
     i18n = {
@@ -118,38 +101,21 @@ in
       Defaults lecture = never
     '';
 
-    services = {
-      displayManager.noctalia-greeter = {
-        passwordless-sync-users = [ username ];
-        settings.user.default = username;
-      };
-
-      xserver.xkb = lib.mkDefault {
-        layout = "us";
-        variant = "altgr-intl";
-      };
+    services.xserver.xkb = lib.mkDefault {
+      layout = "us";
+      variant = "altgr-intl";
     };
 
     system.stateVersion = lib.mkDefault "26.11";
 
     time.timeZone = lib.mkDefault "America/Argentina/Buenos_Aires";
 
-    users = {
-      defaultUserShell = pkgs.fish;
-      users.${username} = {
-        description = name;
-        extraGroups = [ "wheel" ];
-        initialPassword = username;
-        isNormalUser = true;
-      };
-    };
-
-    wsl.defaultUser = lib.mkDefault username;
+    users.defaultUserShell = pkgs.fish;
   };
 
-  options.users.normalUsers = lib.mkOption {
-    default = builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
-    description = "List of normal (non-system) user names.";
+  options.users.enabledUsers = lib.mkOption {
+    default = builtins.attrNames (lib.filterAttrs (_: user: user.enable) config.features.users);
+    description = "List of enabled users.";
     readOnly = true;
     type = lib.types.listOf lib.types.str;
   };

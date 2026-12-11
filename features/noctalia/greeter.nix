@@ -30,6 +30,7 @@ _: {
 
         services.displayManager.noctalia-greeter = {
           enable = true;
+          passwordless-sync-users = lib.mkDefault config.users.enabledUsers;
           settings = {
             appearance = {
               hide_logo = true;
@@ -37,14 +38,25 @@ _: {
               scheme_selector_position = "hidden";
             };
             session.default = lib.mkDefault "Umbriel";
+            user.default = lib.mkIf (config.features.noctalia.greeter.defaultUser != null) (
+              lib.mkDefault config.features.noctalia.greeter.defaultUser
+            );
           };
         };
       };
 
-      options.features.noctalia.greeter.enable = lib.mkOption {
-        default = false;
-        description = "Enable Noctalia Greeter (minimal login greeter for greetd).";
-        type = lib.types.bool;
+      options.features.noctalia.greeter = {
+        defaultUser = lib.mkOption {
+          default = null;
+          description = "Default user for Noctalia Greeter.";
+          type = lib.types.nullOr (lib.types.enum config.users.enabledUsers);
+        };
+
+        enable = lib.mkOption {
+          default = false;
+          description = "Enable Noctalia Greeter (minimal login greeter for greetd).";
+          type = lib.types.bool;
+        };
       };
     };
 }

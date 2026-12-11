@@ -21,7 +21,7 @@ _: {
       }:
       {
         config = lib.mkIf config.features.quickemu.enable {
-          users.groups.kvm.members = config.users.normalUsers;
+          users.groups.kvm.members = config.users.enabledUsers;
           virtualisation.spiceUSBRedirection.enable = true;
         };
         options.features.quickemu.enable = lib.mkOption {

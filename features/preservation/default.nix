@@ -107,7 +107,7 @@ _: {
           perUser = lib.mkOption {
             default =
               fn:
-              lib.genAttrs config.users.normalUsers (
+              lib.genAttrs config.users.enabledUsers (
                 username:
                 let
                   user = config.home-manager.users.${username};

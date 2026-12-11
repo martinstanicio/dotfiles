@@ -18,7 +18,7 @@ _: {
           "/etc/NetworkManager/system-connections"
         ];
 
-        users.groups.networkmanager.members = config.users.normalUsers;
+        users.groups.networkmanager.members = config.users.enabledUsers;
       };
 
       options.features.network.enable = lib.mkOption {

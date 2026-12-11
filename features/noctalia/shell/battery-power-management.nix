@@ -40,7 +40,7 @@ _: {
             upower.enable = true;
           };
 
-          users.groups.battery_ctl.members = config.users.normalUsers;
+          users.groups.battery_ctl.members = config.users.enabledUsers;
         };
 
         options.features.noctalia.shell.battery-power-management.enable = lib.mkOption {

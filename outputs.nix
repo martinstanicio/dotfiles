@@ -10,6 +10,10 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       nixpkgs
       ;
 
+    users = builtins.attrNames (
+      nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./users)
+    );
+
     hosts = builtins.attrNames (
       nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
     );
@@ -29,9 +33,10 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
           }
           home-manager.nixosModules.home-manager
           config.flake.modules.nixos.default
-          ./hosts/common.nix
+          ./common.nix
           ./hosts/${hostname}
-        ];
+        ]
+        ++ map (username: ./users/${username}) users;
       };
   in
   {

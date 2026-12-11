@@ -21,7 +21,7 @@ _: {
           });
         };
 
-        users.groups.docker.members = config.users.normalUsers;
+        users.groups.docker.members = config.users.enabledUsers;
 
         virtualisation.docker.enable = true;
       };

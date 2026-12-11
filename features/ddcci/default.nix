@@ -14,7 +14,7 @@ _: {
 
         hardware.i2c.enable = true;
 
-        users.groups.i2c.members = config.users.normalUsers;
+        users.groups.i2c.members = config.users.enabledUsers;
       };
 
       options.features.ddcci.enable = lib.mkOption {

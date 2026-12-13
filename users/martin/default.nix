@@ -14,7 +14,7 @@ in
   config = lib.mkIf config.features.users.${username}.enable {
     home-manager.users.${username} = {
       home = {
-        homeDirectory = "/home/${username}";
+        file.".ssh/id_ed25519.pub".source = ./id_ed25519.pub;
         inherit username;
       };
 
@@ -35,6 +35,14 @@ in
       extraGroups = [ "wheel" ];
       initialPassword = username;
       isNormalUser = true;
+    };
+
+    sops.secrets."${username}-ssh-private-key" = {
+      key = "ssh-private-key";
+      mode = "0600";
+      owner = username;
+      path = "${config.users.users.${username}.home}/.ssh/id_ed25519";
+      sopsFile = ./secrets.yaml;
     };
   };
 

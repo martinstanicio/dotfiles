@@ -35,7 +35,7 @@ _: {
 
         sops = {
           age.keyFile = config.features.sops.ageKeyFile;
-          defaultSopsFile = "${inputs.self}/secrets/common.yaml";
+          defaultSopsFile = "${inputs.self}/secrets.yaml";
         };
       };
 

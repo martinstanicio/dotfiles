@@ -1,4 +1,7 @@
-_: {
+{ config, ... }:
+{
+  environment.etc."ssh/ssh_host_ed25519_key.pub".source = ./ssh_host_ed25519_key.pub;
+
   features = {
     antigravity.app.enable = true;
     brave-origin.enable = true;
@@ -24,9 +27,17 @@ _: {
     quickemu.enable = true;
     rustdesk.enable = true;
     spotifast.enable = true;
+    sshd.enable = true;
     vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;
     zen-browser.enable = true;
+  };
+
+  sops.secrets.ssh-host-ed25519-key = {
+    key = "ssh-private-key";
+    mode = "0600";
+    path = config.features.sshd.hostKey;
+    sopsFile = ./secrets.yaml;
   };
 }

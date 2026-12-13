@@ -1,4 +1,7 @@
-_: {
+{ config, ... }:
+{
+  environment.etc."ssh/ssh_host_ed25519_key.pub".source = ./ssh_host_ed25519_key.pub;
+
   features = {
     brave-origin.enable = true;
     clipboard.enable = true;
@@ -16,6 +19,7 @@ _: {
         };
       };
     };
+    sshd.enable = true;
   };
 
   home-manager.sharedModules = [
@@ -43,4 +47,11 @@ _: {
       };
     }
   ];
+
+  sops.secrets.ssh-host-ed25519-key = {
+    key = "ssh-private-key";
+    mode = "0600";
+    path = config.features.sshd.hostKey;
+    sopsFile = ./secrets.yaml;
+  };
 }

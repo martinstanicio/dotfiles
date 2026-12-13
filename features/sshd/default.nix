@@ -15,6 +15,7 @@ _: {
               type = "ed25519";
             }
           ];
+          openFirewall = lib.mkDefault (!config.features.tailscale.enable);
           settings = {
             KbdInteractiveAuthentication = false;
             PasswordAuthentication = false;

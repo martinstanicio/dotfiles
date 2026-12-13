@@ -20,6 +20,7 @@
       };
     };
     sshd.enable = true;
+    tailscale.enable = true;
   };
 
   home-manager.sharedModules = [

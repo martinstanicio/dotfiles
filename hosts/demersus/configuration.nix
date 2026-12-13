@@ -28,6 +28,7 @@
     rustdesk.enable = true;
     spotifast.enable = true;
     sshd.enable = true;
+    tailscale.enable = true;
     vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;

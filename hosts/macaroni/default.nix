@@ -5,6 +5,7 @@
       nix.enable = true;
       nub.enable = true;
     };
+    sops.enable = false;
     wsl.enable = true;
   };
 

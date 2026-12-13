@@ -14,7 +14,9 @@ in
   config = lib.mkIf config.features.users.${username}.enable {
     home-manager.users.${username} = {
       home = {
-        file.".ssh/id_ed25519.pub".source = ./id_ed25519.pub;
+        file.".ssh/id_ed25519.pub" = lib.mkIf config.features.sops.enable {
+          source = ./id_ed25519.pub;
+        };
         inherit username;
       };
 
@@ -37,7 +39,7 @@ in
       isNormalUser = true;
     };
 
-    sops.secrets."${username}-ssh-private-key" = {
+    sops.secrets."${username}-ssh-private-key" = lib.mkIf config.features.sops.enable {
       key = "ssh-private-key";
       mode = "0600";
       owner = username;

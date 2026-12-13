@@ -20,15 +20,19 @@ in
         inherit username;
       };
 
-      programs.git.settings = {
-        url.${
-          if config.features.ssh.enable then
-            "git@github.com:${githubUsername}/"
-          else
-            "https://github.com/${githubUsername}/"
-        }.insteadOf =
-          "${initials}:";
-        user = { inherit email name; };
+      programs = {
+        git.settings = {
+          url.${
+            if config.features.ssh.enable then
+              "git@github.com:${githubUsername}/"
+            else
+              "https://github.com/${githubUsername}/"
+          }.insteadOf =
+            "${initials}:";
+          user = { inherit email name; };
+        };
+
+        vim.defaultEditor = true;
       };
     };
 

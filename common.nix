@@ -36,6 +36,7 @@ in
       sops.enable = lib.mkDefault true;
       starship.enable = lib.mkDefault true;
       tealdeer.enable = lib.mkDefault true;
+      vim.enable = lib.mkDefault true;
       wsl.defaultUser = lib.mkDefault defaultUser;
       yazi.enable = lib.mkDefault true;
       zoxide.enable = lib.mkDefault true;

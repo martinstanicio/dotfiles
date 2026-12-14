@@ -41,7 +41,12 @@ in
       extraGroups = [ "wheel" ];
       initialPassword = username;
       isNormalUser = true;
-      openssh.authorizedKeys.keyFiles = [ ./id_ed25519.pub ];
+      openssh.authorizedKeys = {
+        keyFiles = [ ./id_ed25519.pub ];
+        keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHuFXsRjS7vLNc9uBAGJp5hQtryVrenkSSgiXbUstHnM oppo-a78"
+        ];
+      };
     };
 
     sops.secrets."${username}-ssh-private-key" = lib.mkIf config.features.sops.enable {

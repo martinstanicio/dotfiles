@@ -7,7 +7,6 @@
     brave-origin.enable = true;
     clipboard.enable = true;
     development.enable = true;
-    docker.enable = true;
     fonts.enable = true;
     gaming.enable = true;
     keepassxc.enable = true;
@@ -24,6 +23,7 @@
     };
     onlyoffice.enable = true;
     plymouth.enable = true;
+    podman.enable = true;
     quickemu.enable = true;
     rustdesk.enable = true;
     spotifast.enable = true;

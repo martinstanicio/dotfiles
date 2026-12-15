@@ -21,6 +21,7 @@ in
       bash.enable = lib.mkDefault true;
       bat.enable = lib.mkDefault true;
       comma.enable = lib.mkDefault true;
+      direnv.enable = lib.mkDefault true;
       eza.enable = lib.mkDefault true;
       fastfetch.enable = lib.mkDefault true;
       fish.enable = lib.mkDefault true;

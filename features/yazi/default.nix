@@ -14,6 +14,7 @@ _: {
             enable = true;
             enableBashIntegration = osConfig.features.bash.enable;
             enableFishIntegration = osConfig.features.fish.enable;
+            enableNushellIntegration = osConfig.features.nushell.enable;
             extraPackages = with pkgs; [
               ouch
             ];

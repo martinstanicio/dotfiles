@@ -12,6 +12,7 @@ _: {
             enable = true;
             enableBashIntegration = osConfig.features.bash.enable;
             enableFishIntegration = osConfig.features.fish.enable;
+            enableNushellIntegration = osConfig.features.nushell.enable;
             extraOptions = [
               "--classify"
               "--group-directories-first"

@@ -33,6 +33,7 @@ in
           width = 1920.0;
         };
       };
+      nushell.enable = lib.mkDefault true;
       sops.enable = lib.mkDefault true;
       starship.enable = lib.mkDefault true;
       tealdeer.enable = lib.mkDefault true;

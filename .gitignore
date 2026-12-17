@@ -1,3 +1,4 @@
+.direnv/
 .nixd.json
 *.qcow2
 result

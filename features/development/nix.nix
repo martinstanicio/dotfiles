@@ -23,4 +23,14 @@ _: {
       };
     };
   };
+
+  perSystem =
+    { pkgs, ... }:
+    {
+      devShellPackages = with pkgs; [
+        nixd
+        nixfmt-rs
+        statix
+      ];
+    };
 }

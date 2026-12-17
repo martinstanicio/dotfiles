@@ -65,6 +65,20 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       (import-tree ./features)
     ];
 
+    perSystem =
+      { config, pkgs, ... }:
+      {
+        options.devShellPackages = nixpkgs.lib.mkOption {
+          type = nixpkgs.lib.types.listOf nixpkgs.lib.types.package;
+          default = [ ];
+          description = "Packages to include in the default devShell.";
+        };
+
+        config.devShells.default = pkgs.mkShell {
+          packages = config.devShellPackages;
+        };
+      };
+
     systems = [
       "aarch64-linux"
       "x86_64-linux"

@@ -1,67 +1,51 @@
 # Dotfiles
 
-NixOS & Home Manager configuration with `disko` and `preservation`.
+NixOS & Home Manager configuration managed with `clan-core`, `disko`, and `preservation`.
 
 ## Setup
 
-### 1. User password (preservation)
-
-Hosts with `features.preservation.enable = true` use `users.mutableUsers = false` and read each normal user's password hash from `/persist/passwords/user`.
-
-Create the hashed password file before rebuilding (or under `/mnt/persist/passwords/user` during a fresh install):
+Enter the devShell to get `clan` (`clan-cli`), `sops`, `age`, and Nix tooling:
 
 ```bash
-sudo install -d -m 700 /persist/passwords
-mkpasswd -m yescrypt | sudo tee /persist/passwords/user > /dev/null
-sudo chmod 600 /persist/passwords/user
+nix develop
 ```
 
-> [!tip]
-> On a system without `mkpasswd`, replace `mkpasswd -m yescrypt` with `nix-shell -p mkpasswd --run "mkpasswd -m yescrypt"`.
+### 1. Generate vars (passwords & machine secrets)
 
-Verify the file is non-empty and starts with `$y$`:
+User passwords (via `clan.core.vars.generators.password-martin`) and Clan-managed secrets are generated declaratively and encrypted with SOPS:
 
 ```bash
-sudo head -c 4 /persist/passwords/user; echo
+clan vars generate
 ```
 
-#### Changing passwords
-
-Re-run the `mkpasswd` command above to overwrite `/persist/passwords/user`, then rebuild (or reboot).
-
-### 2. Age key (sops-nix)
-
-Hosts with `features.sops.enable = true` decrypt secrets using a single `age` private key at `/var/lib/sops-nix/key.txt`.
-
-Copy your backed-up `age` private key into place before rebuilding:
+To regenerate a user password:
 
 ```bash
-sudo install -d -m 700 /var/lib/sops-nix
-sudo install -m 600 /path/to/key.txt /var/lib/sops-nix/key.txt
+clan vars generate --generator password-martin --regenerate
 ```
 
-> [!warning]
-> On hosts with `features.preservation.enable = true`, place it under `/persist/var/lib/sops-nix/key.txt`, or `/mnt/persist/var/lib/sops-nix/key.txt` during a fresh install.
+### 2. Legacy `sops-nix` secrets (optional)
 
-Verify the public key matches `.sops.yaml`:
-
-```bash
-age-keygen -y /var/lib/sops-nix/key.txt
-```
-
-> [!tip]
-> On a system without `age`, run `nix-shell -p age --run "age-keygen -y /var/lib/sops-nix/key.txt"`.
-
-#### Editing secrets
+Hosts with `features.sops.enable = true` still read existing `secrets.yaml` files using `/var/lib/sops-nix/key.txt` (persisted under `/persist/var/lib/sops-nix/key.txt` when `features.preservation.enable = true`).
 
 ```bash
 sops secrets/common.yaml
-sops secrets/users/<user>.yaml
+sops users/<user>/secrets.yaml
 ```
 
-### 3. Rebuild
+### 3. Install or Update
+
+Fresh install (runs `disko` + `nixos-anywhere` + injects `vars`):
 
 ```bash
+clan machines install <host> --target-host root@<ip>
+```
+
+Update an existing machine:
+
+```bash
+clan machines update <host>
+# or locally:
 sudo nixos-rebuild switch --flake .#<host>
 ```
 

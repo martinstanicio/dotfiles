@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -9,9 +10,25 @@ let
   initials = "ms";
   name = "Martin Stanicio";
   username = "martin";
+  useClanPassword = !config.features.wsl.enable;
 in
 {
   config = lib.mkIf config.features.users.${username}.enable {
+    clan.core.vars.generators."password-${username}" = lib.mkIf useClanPassword {
+      files.hash.secret = true;
+
+      prompts.password = {
+        description = "Password for user ${username}";
+        type = "hidden";
+      };
+
+      runtimeInputs = [ pkgs.mkpasswd ];
+
+      script = ''
+        mkpasswd -m yescrypt < "$prompts/password" > "$out/hash"
+      '';
+    };
+
     home-manager.users.${username} = {
       home = {
         file = {
@@ -44,7 +61,8 @@ in
     users.users.${username} = {
       description = name;
       extraGroups = [ "wheel" ];
-      initialPassword = username;
+      hashedPasswordFile = lib.mkIf useClanPassword config.clan.core.vars.generators."password-${username}".files.hash.path;
+      initialPassword = lib.mkIf (!useClanPassword) username;
       isNormalUser = true;
       openssh.authorizedKeys = {
         keyFiles = [ ./id_ed25519.pub ];

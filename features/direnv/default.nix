@@ -8,6 +8,7 @@ _: {
       }:
       lib.mkIf osConfig.features.direnv.enable {
         programs.direnv = {
+          config.global.hide_env_diff = true;
           enable = true;
           enableBashIntegration = osConfig.features.bash.enable;
           enableFishIntegration = osConfig.features.fish.enable;

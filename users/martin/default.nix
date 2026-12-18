@@ -14,8 +14,13 @@ in
   config = lib.mkIf config.features.users.${username}.enable {
     home-manager.users.${username} = {
       home = {
-        file.".ssh/id_ed25519.pub" = lib.mkIf config.features.sops.enable {
-          source = ./id_ed25519.pub;
+        file = {
+          ".ssh/allowed_signers".text = ''
+            ${email} namespaces="git" ${lib.trim (builtins.readFile ./id_ed25519.pub)}
+          '';
+          ".ssh/id_ed25519.pub" = lib.mkIf config.features.sops.enable {
+            source = ./id_ed25519.pub;
+          };
         };
         inherit username;
       };

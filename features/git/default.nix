@@ -30,6 +30,9 @@ _: {
               pushNonFastForward = false;
               statusHints = false;
             };
+            gpg.ssh = lib.mkIf osConfig.features.ssh.enable {
+              allowedSignersFile = osConfig.features.git.allowedSignersFile;
+            };
             init.defaultBranch = "main";
             log.abbrevCommit = true;
             pull.default = "current";
@@ -68,6 +71,12 @@ _: {
         };
 
         options.features.git = {
+          allowedSignersFile = lib.mkOption {
+            default = "~/.ssh/allowed_signers";
+            description = "Path to the SSH allowed signers file used for verifying Git signatures.";
+            type = lib.types.str;
+          };
+
           enable = lib.mkOption {
             default = false;
             description = "Enable Git version control configuration.";

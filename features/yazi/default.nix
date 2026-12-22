@@ -31,6 +31,7 @@ _: {
                 setup = true;
               };
               ouch = pkgs.yaziPlugins.ouch;
+              piper = pkgs.yaziPlugins.piper;
               starship = lib.mkIf osConfig.features.starship.enable {
                 package = pkgs.yaziPlugins.starship;
                 setup = true;
@@ -56,7 +57,15 @@ _: {
                     mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
                     run = "ouch";
                   }
-                ];
+                ]
+                ++ lib.optional osConfig.features.glow.enable {
+                  run =
+                    if osConfig.features.noctalia.shell.enable then
+                      ''piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/glow/noctalia.json" "$1"''
+                    else
+                      ''piper -- CLICOLOR_FORCE=1 glow -w=$w "$1"'';
+                  url = "*.md";
+                };
               };
             };
           };

@@ -20,6 +20,7 @@ in
     features = {
       bash.enable = lib.mkDefault true;
       bat.enable = lib.mkDefault true;
+      btop.enable = lib.mkDefault true;
       comma.enable = lib.mkDefault true;
       direnv.enable = lib.mkDefault true;
       eza.enable = lib.mkDefault true;

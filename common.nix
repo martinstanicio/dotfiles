@@ -28,6 +28,7 @@ in
       fish.enable = lib.mkDefault true;
       fzf.enable = lib.mkDefault true;
       git.enable = lib.mkDefault true;
+      glow.enable = lib.mkDefault true;
       noctalia = {
         greeter.defaultUser = lib.mkDefault defaultUser;
         shell.displays."MK22X7100" = {

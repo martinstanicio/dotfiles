@@ -59,6 +59,7 @@
       url = "github:nubjs/nub";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nuschtos-search.url = "github:NuschtOS/search";
     preservation.url = "github:nix-community/preservation";
     sops-nix = {
       url = "github:mic92/sops-nix";

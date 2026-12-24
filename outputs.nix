@@ -2,6 +2,7 @@ inputs:
 inputs.flake-parts.lib.mkFlake { inherit inputs; } (
   { config, ... }:
   let
+    selfConfig = config;
     inherit (inputs)
       flake-file
       flake-parts
@@ -56,6 +57,7 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
         };
         import-tree.url = "github:denful/import-tree";
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+        nuschtos-search.url = "github:NuschtOS/search";
       };
     };
 
@@ -66,7 +68,12 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
     ];
 
     perSystem =
-      { config, pkgs, ... }:
+      {
+        config,
+        pkgs,
+        system,
+        ...
+      }:
       {
         options.devShellPackages = nixpkgs.lib.mkOption {
           type = nixpkgs.lib.types.listOf nixpkgs.lib.types.package;
@@ -74,8 +81,59 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
           description = "Packages to include in the default devShell.";
         };
 
-        config.devShells.default = pkgs.mkShell {
-          packages = config.devShellPackages;
+        config = {
+          devShells.default = pkgs.mkShell {
+            packages = config.devShellPackages;
+          };
+
+          packages.docs =
+            let
+              eval = nixpkgs.lib.evalModules {
+                modules = [
+                  selfConfig.flake.modules.nixos.default
+                  ./common.nix
+                  {
+                    config._module.check = false;
+                    options._module.args = nixpkgs.lib.mkOption { internal = true; };
+                  }
+                ]
+                ++ map (username: ./users/${username}) users;
+                specialArgs = {
+                  inherit inputs pkgs;
+                  modulesPath = "${nixpkgs}/nixos/modules";
+                };
+              };
+              optionsJSON =
+                (pkgs.nixosOptionsDoc {
+                  inherit (eval) options;
+                  transformOptions =
+                    opt:
+                    if
+                      opt.loc != [ ]
+                      && builtins.elem (builtins.head opt.loc) [
+                        "features"
+                        "users"
+                      ]
+                      && builtins.any (d: nixpkgs.lib.hasPrefix (toString ./.) (toString d)) opt.declarations
+                    then
+                      opt
+                      // {
+                        declarations = map (
+                          d: nixpkgs.lib.removeSuffix ", via option flake.modules.nixos.default" (toString d)
+                        ) opt.declarations;
+                      }
+                    else
+                      opt // { visible = false; };
+                  warningsAreErrors = false;
+                }).optionsJSON
+                + "/share/doc/nixos/options.json";
+            in
+            inputs.nuschtos-search.packages.${system}.mkSearch {
+              inherit optionsJSON;
+              hashLocation = true;
+              title = "Dotfiles";
+              urlPrefix = "https://github.com/martinstanicio/dotfiles/blob/main/";
+            };
         };
       };
 

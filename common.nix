@@ -54,7 +54,11 @@ in
       sharedModules = [
         {
           home = {
-            shellAliases.nrs = "sudo nixos-rebuild switch --flake";
+            shellAliases = {
+              nrb = "sudo nixos-rebuild boot --flake";
+              nrs = "sudo nixos-rebuild switch --flake";
+              nrt = "sudo nixos-rebuild test --flake";
+            };
             stateVersion = lib.mkDefault config.system.stateVersion;
           };
           programs.umbriel.settings.output."TMN MK22X7100 000000000000".mode = "1920x1080@74.986";

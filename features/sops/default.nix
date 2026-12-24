@@ -20,6 +20,7 @@ _: {
       config = lib.mkIf config.features.sops.enable {
         environment.systemPackages = with pkgs; [
           age
+          mkpasswd
           sops
         ];
 
@@ -59,6 +60,7 @@ _: {
     {
       devShellPackages = with pkgs; [
         age
+        mkpasswd
         sops
       ];
     };

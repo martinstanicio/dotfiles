@@ -41,10 +41,28 @@ in
       };
     };
 
+    sops.secrets = lib.mkIf config.features.sops.enable {
+      "${username}-hashed-password" = {
+        key = "hashed-password";
+        neededForUsers = true;
+        sopsFile = ./secrets.yaml;
+      };
+      "${username}-ssh-private-key" = {
+        key = "ssh-private-key";
+        mode = "0600";
+        owner = username;
+        path = "${config.users.users.${username}.home}/.ssh/id_ed25519";
+        sopsFile = ./secrets.yaml;
+      };
+    };
+
     users.users.${username} = {
       description = name;
       extraGroups = [ "wheel" ];
-      initialPassword = username;
+      hashedPasswordFile =
+        lib.mkIf config.features.sops.enable
+          config.sops.secrets."${username}-hashed-password".path;
+      initialPassword = lib.mkIf (!config.features.sops.enable) username;
       isNormalUser = true;
       openssh.authorizedKeys = {
         keyFiles = [ ./id_ed25519.pub ];
@@ -52,14 +70,6 @@ in
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHuFXsRjS7vLNc9uBAGJp5hQtryVrenkSSgiXbUstHnM oppo-a78"
         ];
       };
-    };
-
-    sops.secrets."${username}-ssh-private-key" = lib.mkIf config.features.sops.enable {
-      key = "ssh-private-key";
-      mode = "0600";
-      owner = username;
-      path = "${config.users.users.${username}.home}/.ssh/id_ed25519";
-      sopsFile = ./secrets.yaml;
     };
   };
 

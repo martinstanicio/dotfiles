@@ -4,32 +4,7 @@ NixOS & Home Manager configuration with `disko` and `preservation`.
 
 ## Setup
 
-### 1. User password (preservation)
-
-Hosts with `features.preservation.enable = true` use `users.mutableUsers = false` and read each normal user's password hash from `/persist/passwords/user`.
-
-Create the hashed password file before rebuilding (or under `/mnt/persist/passwords/user` during a fresh install):
-
-```bash
-sudo install -d -m 700 /persist/passwords
-mkpasswd -m yescrypt | sudo tee /persist/passwords/user > /dev/null
-sudo chmod 600 /persist/passwords/user
-```
-
-> [!tip]
-> On a system without `mkpasswd`, replace `mkpasswd -m yescrypt` with `nix-shell -p mkpasswd --run "mkpasswd -m yescrypt"`.
-
-Verify the file is non-empty and starts with `$y$`:
-
-```bash
-sudo head -c 4 /persist/passwords/user; echo
-```
-
-#### Changing passwords
-
-Re-run the `mkpasswd` command above to overwrite `/persist/passwords/user`, then rebuild (or reboot).
-
-### 2. Age key (sops-nix)
+### Age key (sops-nix)
 
 Hosts with `features.sops.enable = true` decrypt secrets using a single `age` private key at `/var/lib/sops-nix/key.txt`.
 
@@ -55,11 +30,23 @@ age-keygen -y /var/lib/sops-nix/key.txt
 #### Editing secrets
 
 ```bash
-sops secrets/common.yaml
-sops secrets/users/<user>.yaml
+sudo SOPS_AGE_KEY_FILE=/var/lib/sops-nix/key.txt sops secrets.yaml
+sudo SOPS_AGE_KEY_FILE=/var/lib/sops-nix/key.txt sops users/<user>/secrets.yaml
 ```
 
-### 3. Rebuild
+#### Setting or changing user passwords
+
+Generate a `yescrypt` hash and store it under `hashed-password` in `users/<user>/secrets.yaml`:
+
+```bash
+mkpasswd -m yescrypt
+sudo SOPS_AGE_KEY_FILE=/var/lib/sops-nix/key.txt sops users/<user>/secrets.yaml
+```
+
+> [!note]
+> Hosts with `features.preservation.enable = true` and `features.sops.enable = false` fall back to reading the password hash from `/persist/passwords/<user>`.
+
+### Rebuild
 
 ```bash
 sudo nixos-rebuild switch --flake .#<host>

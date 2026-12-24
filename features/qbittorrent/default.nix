@@ -14,12 +14,30 @@ _: {
         programs.noctalia.settings.theme.templates.community_ids = [ "qbittorrent" ];
       };
 
-    nixos.default = { lib, ... }: {
-      options.features.qbittorrent.enable = lib.mkOption {
-        default = false;
-        description = "Enable qBittorrent (BitTorrent client).";
-        type = lib.types.bool;
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      {
+        config = lib.mkIf config.features.qbittorrent.enable {
+          preservation.preserveAt."/persist".users = config.features.preservation.perUser (
+            { relativePath, user, ... }:
+            {
+              directories = [
+                "${relativePath user.xdg.configHome}/qBittorrent"
+                "${relativePath user.xdg.dataHome}/qBittorrent"
+              ];
+            }
+          );
+        };
+
+        options.features.qbittorrent.enable = lib.mkOption {
+          default = false;
+          description = "Enable qBittorrent (BitTorrent client).";
+          type = lib.types.bool;
+        };
       };
-    };
   };
 }

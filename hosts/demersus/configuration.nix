@@ -6,6 +6,7 @@
     antigravity.app.enable = true;
     brave-origin.enable = true;
     clipboard.enable = true;
+    cursor.enable = true;
     development.enable = true;
     fonts.enable = true;
     gaming.enable = true;

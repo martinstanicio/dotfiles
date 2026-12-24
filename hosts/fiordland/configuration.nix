@@ -5,6 +5,7 @@
   features = {
     brave-origin.enable = true;
     clipboard.enable = true;
+    cursor.enable = true;
     fonts.enable = true;
     keepassxc.enable = true;
     kitty.enable = true;

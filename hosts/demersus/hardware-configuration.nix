@@ -37,9 +37,9 @@
     graphics = {
       enable = true;
       extraPackages = with pkgs; [
-      intel-media-driver
-      vpl-gpu-rt
-    ];
+        intel-media-driver
+        vpl-gpu-rt
+      ];
     };
     nvidia = {
       modesetting.enable = true;
@@ -62,5 +62,8 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services = {
+    thermald.enable = true;
+    xserver.videoDrivers = [ "nvidia" ];
+  };
 }

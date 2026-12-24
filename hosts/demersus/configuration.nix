@@ -22,6 +22,7 @@
       };
     };
     onlyoffice.enable = true;
+    piper.enable = true;
     plymouth.enable = true;
     podman.enable = true;
     quickemu.enable = true;

@@ -7,7 +7,6 @@
   flake.modules = {
     homeManager.default =
       {
-        config,
         lib,
         osConfig,
         pkgs,
@@ -19,14 +18,6 @@
         ];
 
         programs.noctalia.settings.theme.templates.community_ids = [ "prismlauncher" ];
-
-        systemd.user.tmpfiles.rules = lib.mkIf osConfig.features.noctalia.shell.enable [
-          "d ${config.xdg.dataHome}/FreesmLauncher/themes 0755 - - -"
-        ];
-
-        xdg.dataFile."PrismLauncher/themes" = lib.mkIf osConfig.features.noctalia.shell.enable {
-          source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.dataHome}/FreesmLauncher/themes";
-        };
       };
 
     nixos.default =

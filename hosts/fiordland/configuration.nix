@@ -50,6 +50,11 @@
     }
   ];
 
+  services.earlyoom = {
+    enable = true;
+    enableNotifications = true;
+  };
+
   sops.secrets.ssh-host-ed25519-key = {
     key = "ssh-private-key";
     mode = "0600";

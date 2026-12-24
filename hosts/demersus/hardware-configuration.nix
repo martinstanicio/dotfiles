@@ -66,4 +66,6 @@
     thermald.enable = true;
     xserver.videoDrivers = [ "nvidia" ];
   };
+
+  zramSwap.enable = true;
 }

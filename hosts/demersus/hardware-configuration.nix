@@ -34,15 +34,33 @@
 
   hardware = {
     cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-    graphics.extraPackages = with pkgs; [
+    graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
       intel-media-driver
       vpl-gpu-rt
     ];
-    nvidia.prime = {
-      intelBusId = lib.mkDefault "PCI:0:2:0";
-      nvidiaBusId = lib.mkDefault "PCI:1:0:0";
+    };
+    nvidia = {
+      modesetting.enable = true;
+      nvidiaSettings = false;
+      open = true;
+      powerManagement = {
+        enable = true;
+        finegrained = true;
+      };
+      prime = {
+        intelBusId = "PCI:0:2:0";
+        nvidiaBusId = "PCI:1:0:0";
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+      };
     };
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+
+  services.xserver.videoDrivers = [ "nvidia" ];
 }

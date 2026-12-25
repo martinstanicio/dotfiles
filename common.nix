@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -18,14 +17,12 @@ in
     console.useXkbConfig = true;
 
     features = {
-      bash.enable = lib.mkDefault true;
       bat.enable = lib.mkDefault true;
       btop.enable = lib.mkDefault true;
       comma.enable = lib.mkDefault true;
       direnv.enable = lib.mkDefault true;
       eza.enable = lib.mkDefault true;
       fastfetch.enable = lib.mkDefault true;
-      fish.enable = lib.mkDefault true;
       fzf.enable = lib.mkDefault true;
       git.enable = lib.mkDefault true;
       glow.enable = lib.mkDefault true;
@@ -36,7 +33,12 @@ in
           width = 1920.0;
         };
       };
-      nushell.enable = lib.mkDefault true;
+      shell = {
+        bash.enable = lib.mkDefault true;
+        default = lib.mkDefault "fish";
+        fish.enable = lib.mkDefault true;
+        nushell.enable = lib.mkDefault true;
+      };
       sops.enable = lib.mkDefault true;
       starship.enable = lib.mkDefault true;
       tealdeer.enable = lib.mkDefault true;
@@ -118,8 +120,6 @@ in
     system.stateVersion = lib.mkDefault "26.11";
 
     time.timeZone = lib.mkDefault "America/Argentina/Buenos_Aires";
-
-    users.defaultUserShell = pkgs.fish;
   };
 
   options.users.enabledUsers = lib.mkOption {

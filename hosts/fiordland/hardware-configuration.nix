@@ -36,5 +36,7 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
+  services.logind.settings.Login.HandleLidSwitchExternalPower = "lock";
+
   zramSwap.enable = true;
 }

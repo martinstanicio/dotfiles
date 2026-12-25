@@ -10,12 +10,13 @@
       }:
       let
         basePkg = inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-ide;
+        browser = osConfig.features.browser.resolved;
 
         package =
-          if osConfig.features.brave-origin.enable then
+          if browser.package != null && browser.chromiumProfileDir != null then
             basePkg.override {
-              browserPkg = pkgs.brave-origin;
-              browserProfileDir = "${config.xdg.configHome}/BraveSoftware/Brave-Origin";
+              browserPkg = browser.package;
+              browserProfileDir = "${config.xdg.configHome}/${browser.chromiumProfileDir}";
             }
           else
             basePkg;

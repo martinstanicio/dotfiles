@@ -12,6 +12,7 @@
         ...
       }:
       let
+        browser = osConfig.features.browser.resolved;
         terminal = osConfig.features.terminal.resolved;
       in
       {
@@ -42,7 +43,7 @@
                 };
 
                 keybinds = {
-                  "Mod+B" = lib.mkIf osConfig.features.brave-origin.enable "spawn brave-origin";
+                  "Mod+B" = lib.mkIf (browser.command != null) "spawn ${browser.command}";
                   "Mod+E" = lib.mkIf osConfig.features.noctalia.luciole.enable "spawn luciole";
                   "Mod+P" = lib.mkIf osConfig.features.mirror.enable "spawn wl-present mirror";
                   "Mod+T" = lib.mkIf (terminal.command != null) "spawn ${terminal.command}";

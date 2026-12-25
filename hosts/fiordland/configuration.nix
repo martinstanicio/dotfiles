@@ -3,7 +3,7 @@
   environment.etc."ssh/ssh_host_ed25519_key.pub".source = ./ssh_host_ed25519_key.pub;
 
   features = {
-    brave-origin.enable = true;
+    browser.default = "zen-browser";
     clipboard.enable = true;
     cursor.enable = true;
     fonts.enable = true;

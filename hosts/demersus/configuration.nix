@@ -4,7 +4,10 @@
 
   features = {
     antigravity.app.enable = true;
-    brave-origin.enable = true;
+    browser = {
+      default = "brave-origin";
+      zen-browser.enable = true;
+    };
     clipboard.enable = true;
     cursor.enable = true;
     development.enable = true;
@@ -34,7 +37,6 @@
     vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;
-    zen-browser.enable = true;
   };
 
   sops.secrets.ssh-host-ed25519-key = {

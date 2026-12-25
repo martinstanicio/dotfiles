@@ -1,4 +1,6 @@
 _: {
+  features.terminal.available = [ "kitty" ];
+
   flake.modules = {
     homeManager.default =
       {
@@ -6,7 +8,7 @@ _: {
         osConfig,
         ...
       }:
-      lib.mkIf osConfig.features.kitty.enable {
+      lib.mkIf osConfig.features.terminal.kitty.enable {
         programs = {
           kitty = {
             enable = true;
@@ -22,12 +24,28 @@ _: {
         };
       };
 
-    nixos.default = { lib, ... }: {
-      options.features.kitty.enable = lib.mkOption {
-        default = false;
-        description = "Enable Kitty (GPU-accelerated terminal emulator).";
-        type = lib.types.bool;
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      {
+        config = lib.mkIf (config.features.terminal.default == "kitty") {
+          features.terminal = {
+            kitty.enable = lib.mkDefault true;
+            resolved = {
+              command = "kitty";
+              execPrefix = "kitty";
+            };
+          };
+        };
+
+        options.features.terminal.kitty.enable = lib.mkOption {
+          default = false;
+          description = "Enable Kitty (GPU-accelerated terminal emulator).";
+          type = lib.types.bool;
+        };
       };
-    };
   };
 }

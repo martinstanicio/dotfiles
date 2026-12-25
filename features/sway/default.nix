@@ -9,6 +9,7 @@ _: {
       }:
       let
         mod = "Mod4";
+        terminal = osConfig.features.terminal.resolved;
       in
       lib.mkIf osConfig.features.sway.enable {
         programs.noctalia.settings.theme.templates.builtin_ids = [ "sway" ];
@@ -40,11 +41,11 @@ _: {
               "${mod}+b" = lib.mkIf osConfig.features.brave-origin.enable "exec brave-origin";
               "${mod}+e" = lib.mkIf osConfig.features.noctalia.luciole.enable "exec luciole";
               "${mod}+p" = lib.mkIf osConfig.features.mirror.enable "exec wl-present mirror";
-              "${mod}+t" = lib.mkIf osConfig.features.kitty.enable "exec kitty";
+              "${mod}+t" = lib.mkIf (terminal.command != null) "exec ${terminal.command}";
               "${mod}+x" = lib.mkIf osConfig.features.keepassxc.enable "exec keepassxc";
               "${mod}+y" = lib.mkIf (
-                osConfig.features.kitty.enable && osConfig.features.yazi.enable
-              ) "exec kitty yazi";
+                terminal.execPrefix != null && osConfig.features.yazi.enable
+              ) "exec ${terminal.execPrefix} yazi";
               "${mod}+z" = lib.mkIf osConfig.features.zapfast.enable "exec zapfast";
 
               "Mod1+Print" =
@@ -179,7 +180,7 @@ _: {
             };
 
             modifier = mod;
-            terminal = lib.mkIf osConfig.features.kitty.enable "kitty";
+            terminal = lib.mkIf (terminal.command != null) terminal.command;
 
             window = {
               border = 2;

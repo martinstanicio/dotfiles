@@ -11,7 +11,6 @@
     fonts.enable = true;
     gaming.enable = true;
     keepassxc.enable = true;
-    kitty.enable = true;
     localsend.enable = true;
     mirror.enable = true;
     network.enable = true;
@@ -31,6 +30,7 @@
     spotifast.enable = true;
     sshd.enable = true;
     tailscale.enable = true;
+    terminal.default = "kitty";
     vesktop.enable = true;
     vscode.enable = true;
     zapfast.enable = true;

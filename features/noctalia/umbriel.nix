@@ -11,6 +11,9 @@
         osConfig,
         ...
       }:
+      let
+        terminal = osConfig.features.terminal.resolved;
+      in
       {
         imports = [
           inputs.umbriel.homeModules.default
@@ -42,11 +45,11 @@
                   "Mod+B" = lib.mkIf osConfig.features.brave-origin.enable "spawn brave-origin";
                   "Mod+E" = lib.mkIf osConfig.features.noctalia.luciole.enable "spawn luciole";
                   "Mod+P" = lib.mkIf osConfig.features.mirror.enable "spawn wl-present mirror";
-                  "Mod+T" = lib.mkIf osConfig.features.kitty.enable "spawn kitty";
+                  "Mod+T" = lib.mkIf (terminal.command != null) "spawn ${terminal.command}";
                   "Mod+X" = lib.mkIf osConfig.features.keepassxc.enable "spawn keepassxc";
                   "Mod+Y" = lib.mkIf (
-                    osConfig.features.kitty.enable && osConfig.features.yazi.enable
-                  ) "spawn kitty yazi";
+                    terminal.execPrefix != null && osConfig.features.yazi.enable
+                  ) "spawn ${terminal.execPrefix} yazi";
                   "Mod+Z" = lib.mkIf osConfig.features.zapfast.enable "spawn zapfast";
 
                   "Alt+Print" =

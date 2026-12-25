@@ -8,7 +8,6 @@
     cursor.enable = true;
     fonts.enable = true;
     keepassxc.enable = true;
-    kitty.enable = true;
     network.enable = true;
     noctalia = {
       enable = true;
@@ -22,6 +21,7 @@
     };
     sshd.enable = true;
     tailscale.enable = true;
+    terminal.default = "kitty";
   };
 
   home-manager.sharedModules = [

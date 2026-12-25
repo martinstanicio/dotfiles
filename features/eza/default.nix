@@ -10,9 +10,6 @@ _: {
         programs = {
           eza = {
             enable = true;
-            enableBashIntegration = osConfig.features.bash.enable;
-            enableFishIntegration = osConfig.features.fish.enable;
-            enableNushellIntegration = false;
             extraOptions = [
               "--classify"
               "--group-directories-first"

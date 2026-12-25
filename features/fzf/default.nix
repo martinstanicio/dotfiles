@@ -8,12 +8,7 @@ _: {
       }:
       lib.mkIf osConfig.features.fzf.enable {
         programs = {
-          fzf = {
-            enable = true;
-            enableBashIntegration = osConfig.features.bash.enable;
-            enableFishIntegration = osConfig.features.fish.enable;
-            enableNushellIntegration = osConfig.features.nushell.enable;
-          };
+          fzf.enable = true;
           noctalia.settings.theme.templates.community_ids = [ "fzf" ];
         };
       };

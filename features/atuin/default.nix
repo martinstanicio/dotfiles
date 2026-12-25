@@ -10,9 +10,6 @@ _: {
         programs.atuin = {
           daemon.enable = true;
           enable = true;
-          enableBashIntegration = osConfig.features.bash.enable;
-          enableFishIntegration = osConfig.features.fish.enable;
-          enableNushellIntegration = osConfig.features.nushell.enable;
           forceOverwriteSettings = true;
           settings.update_check = false;
         };

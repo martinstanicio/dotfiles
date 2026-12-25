@@ -15,10 +15,6 @@ _: {
             enableGitIntegration = osConfig.features.git.enable;
             extraConfig = lib.mkIf osConfig.features.noctalia.shell.enable "include themes/noctalia.conf";
             settings.window_padding_width = 10;
-            shellIntegration = {
-              enableBashIntegration = osConfig.features.bash.enable;
-              enableFishIntegration = osConfig.features.fish.enable;
-            };
           };
           noctalia.settings.theme.templates.builtin_ids = [ "kitty" ];
         };

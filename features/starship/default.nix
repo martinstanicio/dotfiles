@@ -9,12 +9,7 @@ _: {
       lib.mkIf osConfig.features.starship.enable {
         programs = {
           noctalia.settings.theme.templates.community_ids = [ "starship" ];
-          starship = {
-            enable = true;
-            enableBashIntegration = osConfig.features.bash.enable;
-            enableFishIntegration = osConfig.features.fish.enable;
-            enableNushellIntegration = osConfig.features.nushell.enable;
-          };
+          starship.enable = true;
         };
       };
 

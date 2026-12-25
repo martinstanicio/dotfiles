@@ -11,9 +11,6 @@ _: {
         programs = {
           lazygit = {
             enable = true;
-            enableBashIntegration = osConfig.features.bash.enable;
-            enableFishIntegration = osConfig.features.fish.enable;
-            enableNushellIntegration = osConfig.features.nushell.enable;
             settings.update.method = "never";
           };
           noctalia.settings.theme.templates.community_ids = [ "lazygit" ];

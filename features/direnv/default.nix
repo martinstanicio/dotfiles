@@ -10,9 +10,6 @@ _: {
         programs.direnv = {
           config.global.hide_env_diff = true;
           enable = true;
-          enableBashIntegration = osConfig.features.bash.enable;
-          enableFishIntegration = osConfig.features.fish.enable;
-          enableNushellIntegration = osConfig.features.nushell.enable;
           nix-direnv.enable = true;
         };
       };

@@ -11,12 +11,15 @@ _: {
           ga = "git add";
           gb = "git branch";
           gc = "git commit";
+          gca = "git commit --amend --no-edit";
+          gcam = "git commit --amend --message";
           gcl = "git clone";
-          gcm = "git commit -m";
+          gcm = "git commit --message";
           gd = "git diff";
           gl = "git log --oneline";
           gm = "git merge";
           gp = "git push";
+          gpf = "git push --force";
           gs = "git status --short";
           gsw = "git switch";
           gu = "git pull --rebase";

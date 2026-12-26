@@ -24,7 +24,10 @@ _: {
           sops
         ];
 
-        features.sops.access-tokens.enable = lib.mkDefault true;
+        features.sops = {
+          access-tokens.enable = lib.mkDefault true;
+          nix-signing.enable = lib.mkDefault true;
+        };
 
         preservation.preserveAt."/persist".directories = lib.mkIf config.features.preservation.enable [
           {

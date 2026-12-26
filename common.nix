@@ -23,7 +23,6 @@ in
       direnv.enable = lib.mkDefault true;
       eza.enable = lib.mkDefault true;
       fastfetch.enable = lib.mkDefault true;
-      fzf.enable = lib.mkDefault true;
       git.enable = lib.mkDefault true;
       glow.enable = lib.mkDefault true;
       noctalia = {
@@ -42,6 +41,7 @@ in
       sops.enable = lib.mkDefault true;
       starship.enable = lib.mkDefault true;
       tealdeer.enable = lib.mkDefault true;
+      television.enable = lib.mkDefault true;
       vim.enable = lib.mkDefault true;
       wsl.defaultUser = lib.mkDefault defaultUser;
       yazi.enable = lib.mkDefault true;

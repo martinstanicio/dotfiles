@@ -9,9 +9,12 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.shell.bash.enable {
-        programs.bash = {
-          enable = true;
-          enableCompletion = true;
+        programs = {
+          bash = {
+            enable = true;
+            enableCompletion = true;
+          };
+          television.builtinChannels = [ "bash-history" ];
         };
       };
 

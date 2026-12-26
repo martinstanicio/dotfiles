@@ -1,35 +1,59 @@
 _: {
-  flake.modules.nixos.default =
-    {
-      config,
-      lib,
-      ...
-    }:
-    {
-      config = lib.mkIf config.features.docker.enable {
-        features.lazydocker.enable = lib.mkDefault true;
-
-        preservation.preserveAt."/persist" = {
-          directories = [
-            "/var/lib/docker"
+  flake.modules = {
+    homeManager.default =
+      {
+        lib,
+        osConfig,
+        pkgs,
+        ...
+      }:
+      lib.mkIf osConfig.features.docker.enable {
+        programs.television = {
+          builtinChannels = [
+            "docker-compose"
+            "docker-containers"
+            "docker-images"
+            "docker-networks"
+            "docker-volumes"
           ];
+          extraPackages = with pkgs; [
+            jq
+          ];
+        };
+      };
 
-          users = config.features.preservation.perUser (_: {
+    nixos.default =
+      {
+        config,
+        lib,
+        ...
+      }:
+      {
+        config = lib.mkIf config.features.docker.enable {
+          features.lazydocker.enable = lib.mkDefault true;
+
+          preservation.preserveAt."/persist" = {
             directories = [
-              ".docker"
+              "/var/lib/docker"
             ];
-          });
+
+            users = config.features.preservation.perUser (_: {
+              directories = [
+                ".docker"
+              ];
+            });
+          };
+
+          users.groups.docker.members = config.users.enabledUsers;
+
+          virtualisation.docker.enable = true;
         };
 
-        users.groups.docker.members = config.users.enabledUsers;
-
-        virtualisation.docker.enable = true;
+        options.features.docker.enable = lib.mkOption {
+          default = false;
+          description = "Enable Docker container runtime.";
+          type = lib.types.bool;
+        };
       };
-
-      options.features.docker.enable = lib.mkOption {
-        default = false;
-        description = "Enable Docker container runtime.";
-        type = lib.types.bool;
-      };
-    };
+  };
 }

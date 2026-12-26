@@ -9,9 +9,12 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.shell.nushell.enable {
-        programs.nushell = {
-          enable = true;
-          settings.show_banner = false;
+        programs = {
+          nushell = {
+            enable = true;
+            settings.show_banner = false;
+          };
+          television.builtinChannels = [ "nu-history" ];
         };
       };
 

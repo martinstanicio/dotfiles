@@ -9,6 +9,10 @@ _: {
       lib.mkIf osConfig.features.tmux.enable {
         programs = {
           noctalia.settings.theme.templates.community_ids = [ "tmux" ];
+          television.builtinChannels = [
+            "tmux-sessions"
+            "tmux-windows"
+          ];
           tmux = {
             enable = true;
             mouse = true;

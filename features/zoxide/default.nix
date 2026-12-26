@@ -9,7 +9,10 @@ _: {
       lib.mkIf osConfig.features.zoxide.enable {
         home.shellAliases.cd = "z";
 
-        programs.zoxide.enable = true;
+        programs = {
+          television.builtinChannels = [ "zoxide" ];
+          zoxide.enable = true;
+        };
       };
 
     nixos.default =

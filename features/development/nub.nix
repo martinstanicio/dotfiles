@@ -16,6 +16,17 @@
         home.packages = [
           inputs.nub.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
+
+        programs.television = {
+          builtinChannels = [
+            "node-packages"
+            "npm-packages"
+            "npm-scripts"
+          ];
+          extraPackages = with pkgs; [
+            jq
+          ];
+        };
       };
 
     nixos.default =

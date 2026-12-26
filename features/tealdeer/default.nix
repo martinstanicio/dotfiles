@@ -7,10 +7,13 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.tealdeer.enable {
-        programs.tealdeer = {
-          enable = true;
-          enableAutoUpdates = true;
-          settings.updates.auto_update = true;
+        programs = {
+          tealdeer = {
+            enable = true;
+            enableAutoUpdates = true;
+            settings.updates.auto_update = true;
+          };
+          television.builtinChannels = [ "tldr" ];
         };
       };
 

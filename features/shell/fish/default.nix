@@ -9,11 +9,14 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.shell.fish.enable {
-        programs.fish = {
-          enable = true;
-          interactiveShellInit = ''
-            set fish_greeting
-          '';
+        programs = {
+          fish = {
+            enable = true;
+            interactiveShellInit = ''
+              set fish_greeting
+            '';
+          };
+          television.builtinChannels = [ "fish-history" ];
         };
       };
 

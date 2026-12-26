@@ -26,37 +26,55 @@ _: {
           gu = "git pull --rebase";
         };
 
-        programs.git = {
-          enable = true;
-          settings = {
-            advice = {
-              addEmptyPathspec = false;
-              pushNonFastForward = false;
-              statusHints = false;
+        programs = {
+          git = {
+            enable = true;
+            settings = {
+              advice = {
+                addEmptyPathspec = false;
+                pushNonFastForward = false;
+                statusHints = false;
+              };
+              gpg.ssh = lib.mkIf osConfig.features.ssh.enable {
+                allowedSignersFile = osConfig.features.git.allowedSignersFile;
+              };
+              init.defaultBranch = "main";
+              log.abbrevCommit = true;
+              pull.default = "current";
+              push = {
+                autoSetupRemote = true;
+                default = "current";
+                followTags = true;
+              };
+              status = {
+                branch = true;
+                showStash = true;
+              };
+              url.${if osConfig.features.ssh.enable then "git@github.com:" else "https://github.com/"}.insteadOf =
+                "gh:";
             };
-            gpg.ssh = lib.mkIf osConfig.features.ssh.enable {
-              allowedSignersFile = osConfig.features.git.allowedSignersFile;
+            signing = lib.mkIf osConfig.features.ssh.enable {
+              format = "ssh";
+              key = osConfig.features.git.signingKey;
+              signByDefault = true;
             };
-            init.defaultBranch = "main";
-            log.abbrevCommit = true;
-            pull.default = "current";
-            push = {
-              autoSetupRemote = true;
-              default = "current";
-              followTags = true;
-            };
-            status = {
-              branch = true;
-              showStash = true;
-            };
-            url.${if osConfig.features.ssh.enable then "git@github.com:" else "https://github.com/"}.insteadOf =
-              "gh:";
           };
-          signing = lib.mkIf osConfig.features.ssh.enable {
-            format = "ssh";
-            key = osConfig.features.git.signingKey;
-            signByDefault = true;
-          };
+
+          television.builtinChannels = [
+            "git-branch"
+            "git-deletions"
+            "git-diff"
+            "git-files"
+            "git-log"
+            "git-reflog"
+            "git-remotes"
+            "git-repos"
+            "git-stash"
+            "git-submodules"
+            "git-tags"
+            "git-worktrees"
+            "recent-files"
+          ];
         };
       };
 

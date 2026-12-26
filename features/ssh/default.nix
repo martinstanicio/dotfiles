@@ -7,21 +7,24 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.ssh.enable {
-        programs.ssh = {
-          enable = true;
-          enableDefaultConfig = false;
-          settings."*" = {
-            AddKeysToAgent = "yes";
-            Compression = false;
-            ControlMaster = "no";
-            ControlPath = osConfig.features.ssh.controlPath;
-            ControlPersist = "no";
-            ForwardAgent = false;
-            HashKnownHosts = false;
-            ServerAliveCountMax = 3;
-            ServerAliveInterval = 0;
-            UserKnownHostsFile = osConfig.features.ssh.userKnownHostsFile;
+        programs = {
+          ssh = {
+            enable = true;
+            enableDefaultConfig = false;
+            settings."*" = {
+              AddKeysToAgent = "yes";
+              Compression = false;
+              ControlMaster = "no";
+              ControlPath = osConfig.features.ssh.controlPath;
+              ControlPersist = "no";
+              ForwardAgent = false;
+              HashKnownHosts = false;
+              ServerAliveCountMax = 3;
+              ServerAliveInterval = 0;
+              UserKnownHostsFile = osConfig.features.ssh.userKnownHostsFile;
+            };
           };
+          television.builtinChannels = [ "ssh-hosts" ];
         };
       };
 

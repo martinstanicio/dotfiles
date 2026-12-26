@@ -16,6 +16,7 @@ _: {
           gcl = "git clone";
           gcm = "git commit --message";
           gd = "git diff";
+          gf = "git fetch";
           gl = "git log --oneline";
           gm = "git merge";
           gp = "git push";

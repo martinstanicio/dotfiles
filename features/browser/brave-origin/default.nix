@@ -10,12 +10,9 @@ _: {
         ...
       }:
       lib.mkIf osConfig.features.browser.brave-origin.enable {
-        home.packages =
-          with pkgs;
-          [
-            brave-origin
-          ]
-          ++ lib.optional osConfig.features.noctalia.shell.enable (python3.withPackages (ps: [ ps.pillow ]));
+        home.packages = with pkgs; [
+          brave-origin
+        ];
 
         programs.noctalia.settings.theme.templates.community_ids = [ "brave-origin" ];
       };
@@ -42,7 +39,16 @@ _: {
           })
 
           (lib.mkIf config.features.browser.brave-origin.enable {
-            features.gnome-keyring.enable = lib.mkDefault true;
+            features = {
+              gnome-keyring.enable = lib.mkDefault true;
+              python = lib.mkIf config.features.noctalia.shell.enable {
+                enable = lib.mkDefault true;
+                packages =
+                  ps: with ps; [
+                    pillow
+                  ];
+              };
+            };
 
             preservation.preserveAt."/persist".users = config.features.preservation.perUser (
               { relativePath, user, ... }:

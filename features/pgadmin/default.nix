@@ -21,6 +21,8 @@ _: {
       }:
       {
         config = lib.mkIf config.features.pgadmin.enable {
+          features.gnome-keyring.enable = lib.mkDefault true;
+
           preservation.preserveAt."/persist".users = config.features.preservation.perUser (_: {
             directories = [
               ".pgadmin"

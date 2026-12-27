@@ -37,6 +37,8 @@ _: {
       }:
       {
         config = lib.mkIf config.features.gaming.heroic.enable {
+          features.gnome-keyring.enable = lib.mkDefault true;
+
           hardware.graphics.enable32Bit = true;
 
           preservation.preserveAt."/persist".users = config.features.preservation.perUser (

@@ -39,6 +39,8 @@
       }:
       {
         config = lib.mkIf config.features.antigravity.app.enable {
+          features.gnome-keyring.enable = lib.mkDefault true;
+
           preservation.preserveAt."/persist".users = config.features.preservation.perUser (
             { relativePath, user, ... }:
             {

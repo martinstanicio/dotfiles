@@ -21,6 +21,8 @@
       }:
       {
         config = lib.mkIf config.features.antigravity.cli.enable {
+          features.gnome-keyring.enable = lib.mkDefault true;
+
           preservation.preserveAt."/persist".users = config.features.preservation.perUser (_: {
             directories = [
               ".gemini"

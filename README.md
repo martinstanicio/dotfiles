@@ -66,19 +66,27 @@ ssh root@nixos-installer.local "nixos-generate-config --show-hardware-config" > 
 ```
 
 1. Configure `hosts/<host>/` (`default.nix`, `configuration.nix`, and any tweaks to `hardware-configuration.nix`), then stage it with `git add hosts/<host>`.
-2. Deploy with the `install` app (automatically stages the `sops-nix` age key if present):
+2. Deploy with the `install` recipe (automatically stages the `sops-nix` age key if present):
 
 ```bash
-nix run .#install -- <host> root@nixos-installer.local
+just install <host> <target> # target defaults to root@nixos-installer.local
 ```
 
 > [!tip]
-> Override the local age key path with `SOPS_AGE_KEY_FILE=/path/to/key.txt`, or dry-run in a local VM with `nix run .#install -- <host> --vm-test`.
+> Pass a custom target with `just install <host> <target>`, override the local age key path with `SOPS_AGE_KEY_FILE=/path/to/key.txt`, or dry-run in a local VM with `just install <host> --vm-test`.
 
 ### Rebuild
 
+Local host (omit `<host>` to use the current hostname):
+
 ```bash
-sudo nixos-rebuild switch --flake .#<host>
+just switch [host]
+```
+
+Remote host (omit `<target>` if it matches `<host>`):
+
+```bash
+just deploy <host> [target]
 ```
 
 ## Flake

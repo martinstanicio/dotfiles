@@ -1,0 +1,14 @@
+default:
+    @just --list
+
+boot host="" *args:
+    nixos-rebuild boot --flake .{{ if host != "" { "#" + host } else { "" } }} --sudo {{ args }}
+
+deploy host target="" *args:
+    nixos-rebuild switch --flake .#{{ host }} --target-host {{ if target != "" { target } else { host } }} --sudo --ask-sudo-password {{ args }}
+
+switch host="" *args:
+    nixos-rebuild switch --flake .{{ if host != "" { "#" + host } else { "" } }} --sudo {{ args }}
+
+test host="" *args:
+    nixos-rebuild test --flake .{{ if host != "" { "#" + host } else { "" } }} --sudo {{ args }}

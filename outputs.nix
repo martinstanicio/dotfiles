@@ -99,6 +99,7 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
           };
 
           devShellPackages = with pkgs; [
+            just
             nixos-anywhere
           ];
 

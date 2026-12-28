@@ -74,6 +74,17 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
         system,
         ...
       }:
+      let
+        installScript = pkgs.writeShellApplication {
+          name = "install";
+          runtimeInputs = with pkgs; [
+            coreutils
+            nix
+            nixos-anywhere
+          ];
+          text = builtins.readFile ./install.sh;
+        };
+      in
       {
         options.devShellPackages = nixpkgs.lib.mkOption {
           type = nixpkgs.lib.types.listOf nixpkgs.lib.types.package;
@@ -82,6 +93,15 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
         };
 
         config = {
+          apps.install = {
+            type = "app";
+            program = "${installScript}/bin/install";
+          };
+
+          devShellPackages = with pkgs; [
+            nixos-anywhere
+          ];
+
           devShells.default = pkgs.mkShell {
             packages = config.devShellPackages;
           };

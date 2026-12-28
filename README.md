@@ -46,6 +46,27 @@ sudo SOPS_AGE_KEY_FILE=/var/lib/sops-nix/key.txt sops users/<user>/secrets.yaml
 > [!note]
 > Hosts with `features.preservation.enable = true` and `features.sops.enable = false` fall back to reading the password hash from `/persist/passwords/<user>`.
 
+### Remote install (`nixos-anywhere`)
+
+#### Install a new host over SSH
+
+1. Boot the target machine from the installer ISO (and connect to Wi-Fi with `nmtui` if needed).
+2. Generate its hardware configuration from your main machine:
+
+```bash
+ssh root@nixos-installer.local "nixos-generate-config --show-hardware-config" > hosts/<host>/hardware-configuration.nix
+```
+
+1. Configure `hosts/<host>/` (`default.nix`, `configuration.nix`, and any tweaks to `hardware-configuration.nix`), then stage it with `git add hosts/<host>`.
+2. Deploy with the `install` app (automatically stages the `sops-nix` age key if present):
+
+```bash
+nix run .#install -- <host> root@nixos-installer.local
+```
+
+> [!tip]
+> Override the local age key path with `SOPS_AGE_KEY_FILE=/path/to/key.txt`, or dry-run in a local VM with `nix run .#install -- <host> --vm-test`.
+
 ### Rebuild
 
 ```bash

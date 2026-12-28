@@ -106,54 +106,107 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; } (
             packages = config.devShellPackages;
           };
 
-          packages.docs =
-            let
-              eval = nixpkgs.lib.evalModules {
-                modules = [
-                  selfConfig.flake.modules.nixos.default
-                  ./common.nix
-                  {
-                    config._module.check = false;
-                    options._module.args = nixpkgs.lib.mkOption { internal = true; };
-                  }
-                ]
-                ++ map (username: ./users/${username}) users;
-                specialArgs = {
-                  inherit inputs pkgs;
-                  modulesPath = "${nixpkgs}/nixos/modules";
+          packages = {
+            docs =
+              let
+                eval = nixpkgs.lib.evalModules {
+                  modules = [
+                    selfConfig.flake.modules.nixos.default
+                    ./common.nix
+                    {
+                      config._module.check = false;
+                      options._module.args = nixpkgs.lib.mkOption { internal = true; };
+                    }
+                  ]
+                  ++ map (username: ./users/${username}) users;
+                  specialArgs = {
+                    inherit inputs pkgs;
+                    modulesPath = "${nixpkgs}/nixos/modules";
+                  };
                 };
+                optionsJSON =
+                  (pkgs.nixosOptionsDoc {
+                    inherit (eval) options;
+                    transformOptions =
+                      opt:
+                      if
+                        opt.loc != [ ]
+                        && builtins.elem (builtins.head opt.loc) [
+                          "features"
+                          "users"
+                        ]
+                        && builtins.any (d: nixpkgs.lib.hasPrefix (toString ./.) (toString d)) opt.declarations
+                      then
+                        opt
+                        // {
+                          declarations = map (
+                            d: nixpkgs.lib.removeSuffix ", via option flake.modules.nixos.default" (toString d)
+                          ) opt.declarations;
+                        }
+                      else
+                        opt // { visible = false; };
+                    warningsAreErrors = false;
+                  }).optionsJSON
+                  + "/share/doc/nixos/options.json";
+              in
+              inputs.nuschtos-search.packages.${system}.mkSearch {
+                inherit optionsJSON;
+                hashLocation = true;
+                title = "Dotfiles";
+                urlPrefix = "https://github.com/martinstanicio/dotfiles/blob/main/";
               };
-              optionsJSON =
-                (pkgs.nixosOptionsDoc {
-                  inherit (eval) options;
-                  transformOptions =
-                    opt:
-                    if
-                      opt.loc != [ ]
-                      && builtins.elem (builtins.head opt.loc) [
-                        "features"
-                        "users"
-                      ]
-                      && builtins.any (d: nixpkgs.lib.hasPrefix (toString ./.) (toString d)) opt.declarations
-                    then
-                      opt
-                      // {
-                        declarations = map (
-                          d: nixpkgs.lib.removeSuffix ", via option flake.modules.nixos.default" (toString d)
-                        ) opt.declarations;
-                      }
-                    else
-                      opt // { visible = false; };
-                  warningsAreErrors = false;
-                }).optionsJSON
-                + "/share/doc/nixos/options.json";
-            in
-            inputs.nuschtos-search.packages.${system}.mkSearch {
-              inherit optionsJSON;
-              hashLocation = true;
-              title = "Dotfiles";
-              urlPrefix = "https://github.com/martinstanicio/dotfiles/blob/main/";
-            };
+
+            iso =
+              (nixpkgs.lib.nixosSystem {
+                inherit system;
+                modules = [
+                  "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+                  (
+                    { lib, ... }:
+                    {
+                      console.useXkbConfig = true;
+
+                      image.fileName = lib.mkForce "nixos-installer-${system}.iso";
+
+                      networking = {
+                        hostName = "nixos-installer";
+                        networkmanager.enable = true;
+                        wireless.enable = lib.mkForce false;
+                      };
+
+                      nix.settings.experimental-features = [
+                        "flakes"
+                        "nix-command"
+                      ];
+
+                      services = {
+                        avahi = {
+                          enable = true;
+                          nssmdns4 = true;
+                          openFirewall = true;
+                          settings.publish = {
+                            disable-publishing = false;
+                            publish-addresses = true;
+                          };
+                        };
+                        openssh = {
+                          enable = true;
+                          settings.PermitRootLogin = "prohibit-password";
+                        };
+                        xserver.xkb = {
+                          layout = "us";
+                          variant = "altgr-intl";
+                        };
+                      };
+
+                      users.users.root.openssh.authorizedKeys.keyFiles = builtins.filter builtins.pathExists (
+                        map (username: ./users/${username}/id_ed25519.pub) users
+                      );
+                    }
+                  )
+                ];
+              }).config.system.build.isoImage;
+          };
         };
       };
 

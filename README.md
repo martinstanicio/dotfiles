@@ -48,6 +48,14 @@ sudo SOPS_AGE_KEY_FILE=/var/lib/sops-nix/key.txt sops users/<user>/secrets.yaml
 
 ### Remote install (`nixos-anywhere`)
 
+#### Build the installer ISO
+
+Build the minimal installer ISO (pre-configured with authorized SSH keys, NetworkManager, `us`/`altgr-intl` keymap, and Avahi at `nixos-installer.local`), or download the latest build from GitHub Releases:
+
+```bash
+nix build .#iso
+```
+
 #### Install a new host over SSH
 
 1. Boot the target machine from the installer ISO (and connect to Wi-Fi with `nmtui` if needed).

@@ -28,6 +28,13 @@
       }:
       {
         config = lib.mkIf config.features.gaming.freesmlauncher.enable {
+          nix.settings = {
+            extra-substituters = [ "https://freesmlauncher.cachix.org" ];
+            extra-trusted-public-keys = [
+              "freesmlauncher.cachix.org-1:Jcp5Q9wiLL+EDv8Mh7c6L9xGk+lXr7/otpKxMOuBuDs="
+            ];
+          };
+
           preservation.preserveAt."/persist".users = config.features.preservation.perUser (
             { relativePath, user, ... }:
             {

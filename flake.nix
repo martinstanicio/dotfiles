@@ -1,7 +1,7 @@
 # DO-NOT-EDIT. This file was auto-generated using github:denful/flake-file.
 # Use `nix run .#write-flake` to regenerate it.
 {
-  outputs = inputs: import ./outputs.nix inputs;
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
     antigravity-nix = {
@@ -35,7 +35,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/main";
+      url = "github:nix-community/nixos-wsl";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -59,7 +59,7 @@
       url = "github:nubjs/nub";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nuschtos-search.url = "github:NuschtOS/search";
+    nuschtos-search.url = "github:nuschtos/search";
     preservation.url = "github:nix-community/preservation";
     sops-nix = {
       url = "github:mic92/sops-nix";

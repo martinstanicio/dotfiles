@@ -6,8 +6,8 @@ on:
     paths:
       - .github/workflows/iso.yml
       - flake.lock
-      - outputs.nix
-      - users/*/id_ed25519.pub
+      - modules/iso.nix
+      - modules/users/*/id_ed25519.pub
   workflow_dispatch:
 
 permissions:

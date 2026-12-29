@@ -1,7 +1,7 @@
 _: {
   flake-file.inputs.nixos-wsl = {
     inputs.nixpkgs.follows = "nixpkgs";
-    url = "github:nix-community/NixOS-WSL/main";
+    url = "github:nix-community/nixos-wsl";
   };
 
   flake.modules.nixos.default =

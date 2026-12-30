@@ -59,7 +59,23 @@ _: {
           sharedModules = [
             {
               home.stateVersion = lib.mkDefault config.system.stateVersion;
-              programs.umbriel.settings.output."TMN MK22X7100 000000000000".mode = "1920x1080@74.986";
+              programs.umbriel.settings = {
+                general.xwayland_primary_output = "TMN MK22X7100 000000000000";
+                output = {
+                  "TMN MK22X7100 000000000000" = {
+                    focus_at_startup = true;
+                    mode = "1920x1080@74.986";
+                    position = [
+                      0
+                      (-1080)
+                    ];
+                  };
+                  eDP-1.position = [
+                    0
+                    0
+                  ];
+                };
+              };
               xdg = {
                 enable = true;
                 userDirs = {

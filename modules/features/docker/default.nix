@@ -46,7 +46,10 @@ _: {
 
           users.groups.docker.members = config.users.enabledUsers;
 
-          virtualisation.docker.enable = true;
+          virtualisation = {
+            docker.enable = true;
+            oci-containers.backend = lib.mkIf (!config.features.podman.enable) (lib.mkDefault "docker");
+          };
         };
 
         options.features.docker.enable = lib.mkOption {

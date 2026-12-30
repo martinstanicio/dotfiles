@@ -59,11 +59,14 @@ _: {
             });
           };
 
-          virtualisation.podman = {
-            defaultNetwork.settings.dns_enabled = true;
-            dockerCompat = lib.mkDefault (!config.features.docker.enable);
-            dockerSocket.enable = lib.mkDefault (!config.features.docker.enable);
-            enable = true;
+          virtualisation = {
+            oci-containers.backend = lib.mkDefault "podman";
+            podman = {
+              defaultNetwork.settings.dns_enabled = true;
+              dockerCompat = lib.mkDefault (!config.features.docker.enable);
+              dockerSocket.enable = lib.mkDefault (!config.features.docker.enable);
+              enable = true;
+            };
           };
         };
 

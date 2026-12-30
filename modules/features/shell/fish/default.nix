@@ -51,7 +51,7 @@ _: {
         ];
 
         options.features.shell.fish.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable fish (friendly interactive shell).";
           type = lib.types.bool;
         };

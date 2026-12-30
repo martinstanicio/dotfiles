@@ -46,7 +46,7 @@ _: {
         };
 
         options.features.gh.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable GitHub CLI (gh).";
           type = lib.types.bool;
         };

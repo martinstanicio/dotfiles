@@ -23,7 +23,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.eza.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable eza (a modern replacement for ls).";
         type = lib.types.bool;
       };

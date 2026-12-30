@@ -38,7 +38,7 @@ _: {
         };
 
         options.features.vim.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable Vim (Vi IMproved, a programmers text editor).";
           type = lib.types.bool;
         };

@@ -15,7 +15,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.fastfetch.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable Fastfetch (fast system information tool).";
         type = lib.types.bool;
       };

@@ -71,7 +71,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.yazi.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable yazi (blazing fast terminal file manager written in Rust).";
         type = lib.types.bool;
       };

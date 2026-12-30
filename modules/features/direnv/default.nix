@@ -33,7 +33,7 @@ _: {
         };
 
         options.features.direnv.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable direnv (an environment switcher for the shell).";
           type = lib.types.bool;
         };

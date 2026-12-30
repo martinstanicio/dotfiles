@@ -34,7 +34,7 @@ _: {
         };
 
         options.features.zoxide.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable zoxide (a smarter cd command).";
           type = lib.types.bool;
         };

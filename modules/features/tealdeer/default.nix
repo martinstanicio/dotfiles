@@ -36,7 +36,7 @@ _: {
         };
 
         options.features.tealdeer.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable tealdeer (fast tldr client written in Rust).";
           type = lib.types.bool;
         };

@@ -46,7 +46,7 @@ _: {
         ];
 
         options.features.shell.bash.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable bash (GNU Bourne-Again SHell).";
           type = lib.types.bool;
         };

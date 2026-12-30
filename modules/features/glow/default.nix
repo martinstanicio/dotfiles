@@ -16,7 +16,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.glow.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable Glow (terminal markdown renderer).";
         type = lib.types.bool;
       };

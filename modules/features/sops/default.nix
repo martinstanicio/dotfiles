@@ -58,7 +58,7 @@ _: {
         };
 
         enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable sops-nix secrets management.";
           type = lib.types.bool;
         };

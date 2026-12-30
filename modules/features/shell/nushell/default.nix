@@ -52,7 +52,7 @@ _: {
         ];
 
         options.features.shell.nushell.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable Nushell (a new type of shell).";
           type = lib.types.bool;
         };

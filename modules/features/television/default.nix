@@ -73,7 +73,7 @@ _: {
         };
 
         options.features.television.enable = lib.mkOption {
-          default = false;
+          default = true;
           description = "Enable television (blazing fast general purpose fuzzy finder TUI) with nix-search-tv.";
           type = lib.types.bool;
         };

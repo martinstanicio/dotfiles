@@ -15,7 +15,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.starship.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable Starship (cross-shell prompt).";
         type = lib.types.bool;
       };

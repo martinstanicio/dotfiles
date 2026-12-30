@@ -23,7 +23,7 @@
 
     nixos.default = { lib, ... }: {
       options.features.comma.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable comma (run software without installing it, powered by nix-index-database).";
         type = lib.types.bool;
       };

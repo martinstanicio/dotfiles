@@ -18,7 +18,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.btop.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable btop (resource monitor).";
         type = lib.types.bool;
       };

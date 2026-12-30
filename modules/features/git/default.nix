@@ -100,7 +100,7 @@ _: {
           };
 
           enable = lib.mkOption {
-            default = false;
+            default = true;
             description = "Enable Git version control configuration.";
             type = lib.types.bool;
           };

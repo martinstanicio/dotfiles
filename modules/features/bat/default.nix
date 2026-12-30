@@ -30,7 +30,7 @@ _: {
 
     nixos.default = { lib, ... }: {
       options.features.bat.enable = lib.mkOption {
-        default = false;
+        default = true;
         description = "Enable bat (a cat clone with syntax highlighting and git integration).";
         type = lib.types.bool;
       };

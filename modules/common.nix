@@ -19,15 +19,6 @@ _: {
         console.useXkbConfig = true;
 
         features = {
-          bat.enable = lib.mkDefault true;
-          btop.enable = lib.mkDefault true;
-          comma.enable = lib.mkDefault true;
-          direnv.enable = lib.mkDefault true;
-          eza.enable = lib.mkDefault true;
-          fastfetch.enable = lib.mkDefault true;
-          gh.enable = lib.mkDefault true;
-          git.enable = lib.mkDefault true;
-          glow.enable = lib.mkDefault true;
           noctalia = {
             greeter.defaultUser = lib.mkDefault defaultUser;
             shell.displays."MK22X7100" = {
@@ -35,20 +26,8 @@ _: {
               width = 1920.0;
             };
           };
-          shell = {
-            bash.enable = lib.mkDefault true;
-            default = lib.mkDefault "fish";
-            fish.enable = lib.mkDefault true;
-            nushell.enable = lib.mkDefault true;
-          };
-          sops.enable = lib.mkDefault true;
-          starship.enable = lib.mkDefault true;
-          tealdeer.enable = lib.mkDefault true;
-          television.enable = lib.mkDefault true;
-          vim.enable = lib.mkDefault true;
+          shell.default = lib.mkDefault "fish";
           wsl.defaultUser = lib.mkDefault defaultUser;
-          yazi.enable = lib.mkDefault true;
-          zoxide.enable = lib.mkDefault true;
         };
 
         hardware.bluetooth.powerOnBoot = lib.mkDefault false;

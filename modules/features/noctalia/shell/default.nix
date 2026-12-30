@@ -51,6 +51,7 @@
               bar.default = {
                 center = [
                   "privacy"
+                  "lock_keys"
                 ];
                 end = lib.mkMerge [
                   (lib.mkBefore [
@@ -185,6 +186,10 @@
                 date = {
                   format = "{:%d/%m/%y}";
                   tooltip_format = "{:%A %d, %B %Y}";
+                };
+                lock_keys = {
+                  display = "full";
+                  hide_when_off = true;
                 };
                 media = {
                   actions = {

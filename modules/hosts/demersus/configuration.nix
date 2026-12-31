@@ -6,10 +6,7 @@ _: {
 
       features = {
         antigravity.app.enable = true;
-        browser = {
-          default = "brave-origin";
-          zen-browser.enable = true;
-        };
+        browser.default = "brave-origin";
         clipboard.enable = true;
         cursor.enable = true;
         development.enable = true;

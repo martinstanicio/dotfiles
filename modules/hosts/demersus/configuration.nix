@@ -36,6 +36,7 @@ _: {
         vesktop.enable = true;
         vscode.enable = true;
         zapfast.enable = true;
+        zed.enable = true;
       };
 
       sops.secrets.ssh-host-ed25519-key = {

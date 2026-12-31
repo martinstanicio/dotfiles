@@ -12,6 +12,8 @@ _: {
           badness
           texliveFull
         ];
+
+        programs.zed-editor.extensions = [ "latex" ];
       };
 
     nixos.default = { lib, ... }: {

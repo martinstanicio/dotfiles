@@ -11,6 +11,11 @@ _: {
         home.packages = with pkgs; [
           uv
         ];
+
+        programs.zed-editor.extensions = [
+          "ruff"
+          "ty"
+        ];
       };
 
     nixos.default =

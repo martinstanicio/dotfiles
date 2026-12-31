@@ -13,6 +13,20 @@ _: {
           nixfmt-rs
           statix
         ];
+
+        programs.zed-editor = {
+          extensions = [ "nix" ];
+          userSettings = {
+            languages.Nix = {
+              formatter.external.command = "nixfmt";
+              language_servers = [
+                "nixd"
+                "!nil"
+              ];
+            };
+            lsp.nixd.settings.formatting.command = [ "nixfmt" ];
+          };
+        };
       };
 
     nixos.default = { lib, ... }: {

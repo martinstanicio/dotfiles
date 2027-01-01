@@ -31,6 +31,7 @@ _: {
               directories = [
                 ".steam"
                 "${relativePath user.xdg.dataHome}/Steam"
+                "Games/Steam"
               ];
             }
           );
